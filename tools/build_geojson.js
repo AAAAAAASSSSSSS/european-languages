@@ -3,8 +3,8 @@
 // Run:  node tools/build_geojson.js    (tools/bundle.py runs it for you, so the file is rebuilt every time you add polygons)
 const vm=require("vm"),fs=require("fs"),path=require("path");const root=path.join(__dirname,"..");
 const ctx={};ctx.window=ctx;vm.createContext(ctx);
-for(const f of["tree","native","areas","edits","edits2"])vm.runInContext(fs.readFileSync(path.join(root,"data",f+".js"),"utf8"),ctx);
-const a=ctx.EDITS||{},b=ctx.EDITS2||{},ED={};["remove","add"].forEach(k=>ED[k]=[...(a[k]||[]),...(b[k]||[])]);["rename","parent","flags"].forEach(k=>ED[k]={...(a[k]||{}),...(b[k]||{})});
+for(const f of["tree","native","areas","edits","edits2","edits3"])vm.runInContext(fs.readFileSync(path.join(root,"data",f+".js"),"utf8"),ctx);
+const E3=[ctx.EDITS,ctx.EDITS2,ctx.EDITS3].map(x=>x||{}),ED={};["remove","add"].forEach(k=>ED[k]=E3.flatMap(e=>e[k]||[]));["rename","parent","flags","note"].forEach(k=>ED[k]=Object.assign({},...E3.map(e=>e[k]||{})));
 const rows=ctx.TREE.filter(t=>!ED.remove.includes(t[0])).map(t=>t.slice()).concat(ED.add.map(t=>t.slice())),RB={};rows.forEach(t=>RB[t[0]]=t);
 for(const[k,i]of[["rename",1],["parent",2],["flags",3]])Object.entries(ED[k]).forEach(([id,v])=>RB[id]&&(RB[id][i]=v));
 const N={};rows.forEach(([id,name,p,f])=>N[id]={id,name,p,f});

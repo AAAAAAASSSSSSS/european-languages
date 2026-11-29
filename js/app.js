@@ -1,6 +1,6 @@
 (()=>{
 const $=s=>document.querySelector(s), H=document.documentElement, esc=s=>String(s).normalize("NFC").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
-const ED=(()=>{const a=window.EDITS||{},b=window.EDITS2||{},o={};["remove","add"].forEach(k=>o[k]=[...(a[k]||[]),...(b[k]||[])]);["rename","parent","flags","note","native","info"].forEach(k=>o[k]={...(a[k]||{}),...(b[k]||{})});return o})(),INFO=ED.info||{};
+const ED=(()=>{const E=[window.EDITS,window.EDITS2,window.EDITS3].map(x=>x||{}),o={};["remove","add","xlinks"].forEach(k=>o[k]=E.flatMap(e=>e[k]||[]));["rename","parent","flags","note","native","info"].forEach(k=>o[k]=Object.assign({},...E.map(e=>e[k]||{})));return o})(),INFO=ED.info||{};
 const ROWS=TREE.filter(t=>!(ED.remove||[]).includes(t[0])).map(t=>t.slice()).concat((ED.add||[]).map(t=>t.slice()));
 const RB={};ROWS.forEach(t=>RB[t[0]]=t);
 Object.entries(ED.rename||{}).forEach(([id,v])=>RB[id]&&(RB[id][1]=v));Object.entries(ED.parent||{}).forEach(([id,v])=>RB[id]&&(RB[id][2]=v));Object.entries(ED.note||{}).forEach(([id,v])=>RB[id]&&(RB[id][4]=v));Object.entries(ED.flags||{}).forEach(([id,v])=>RB[id]&&(RB[id][3]=v));
@@ -249,6 +249,7 @@ function tree(center){hideTip();const t=$("#tree");if(!t.classList.contains("ope
   const k=ok(n),m=q&&n.name.toLowerCase().includes(q),en=W&&W.ents.get(n.id),dots=n.name==="[…]",ta=natAll(n);
   boxes+=`<button class="tb ${k?"":"ghost"} ${dots?"dots":""} ${n.id===S?"sel":""} ${q?(m?"hit":"dim"):""}" style="left:${it.x}px;top:${it.y}px;border-left-color:${col(n)}" data-id="${n.id}" ${dots?`data-tip="${esc(n.note||"Further Glottolog branches outside this project")}"`:`title="${esc(n.name)}${F(n,"x")?" (extinct)":""}"`}><span>${F(n,"x")?"† ":""}${esc(n.name)}</span>${nat(n)||en?`<small class="r"><span ${ta?`data-tip="${esc(ta)}"`:""}>${esc(nat(n))}</span>${en?`<i>(${esc(forms(en))})</i>`:""}</small>`:""}</button>`;
   if(n.kids.length)boxes+=`<button class="tg2 ${hi.has(n.id)?"hi":""}" style="left:${it.x+BW}px;top:${it.y+9}px" data-t="${n.id}" title="${OPN.has(n.id)?"Close":"Open"} the subdivisions of ${esc(n.name)}">${OPN.has(n.id)?"[-]":"[+]"}</button>`});
+ (ED.xlinks||[]).forEach(([f,t])=>{const a=its.find(i=>i.n.id===f&&!i.ph),c=its.find(i=>i.n.id===t&&!i.ph);if(a&&c){const x1=a.x+BW,xk=x1+22;pn+=`<path class="dot" d="M${x1} ${a.y+19}H${xk}V${c.y+19}H${c.x}"/>`}});   // extra dotted link (Katharevousa -> Standard Modern Greek), only while both boxes are shown
  $("#tc").style.cssText=`width:${w}px;height:${h}px`;$("#tc").innerHTML=`<svg width="${w}" height="${h}">${pn}${ph}</svg>${boxes}`;
  if(center&&S){const f=$(`#tc .tb[data-id="${S}"]`);f&&$("#tw").scrollTo({left:Math.max(0,f.offsetLeft-$("#tw").clientWidth/2+BW/2),top:Math.max(0,f.offsetTop-$("#tw").clientHeight/2+19)})}
  const hits=[...document.querySelectorAll("#tc .tb.hit")];if(MI>=hits.length)MI=0;$("#tcnt").textContent=(hits.length?MI+1:0)+"/"+hits.length;
