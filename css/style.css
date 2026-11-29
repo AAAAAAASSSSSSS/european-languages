@@ -146,3 +146,14 @@ sup a{color:var(--ac);font-size:13px;text-decoration:none;padding:0 4px}.leaflet
 #box .note a{color:var(--ac)}
 
 body[data-panel="words"] #box,body[data-panel="cpanel"] #box,body[data-panel="vpanel"] #box{z-index:1100}
+
+/* ---- round 8 ---- */
+:root{--ff:"Times New Roman","Liberation Serif","Noto Serif","DejaVu Serif",Cambria,"Segoe UI",serif}
+/* forms with combining marks (ӑ, ḱ, ṓ ...): a font that has the finished letters, so the mark is not drawn beside the letter */
+.lbl,.wl,.eb,.cg h4,#wcl h3,.leaflet-tooltip,.tb small i,#box b,#wsl,#wsec button,#tip,#cwheel text{font-family:var(--ff)}
+.tb{width:190px}
+#wsec button.na,#wsl option.na{color:var(--mu)}
+#wsl option.na{color:#8a8a8a}
+.nw{white-space:nowrap}#about p{overflow-wrap:anywhere}
+#cbody .combo{max-width:380px}
+@media(min-width:701px){#cbody.wh{display:flex;overflow:hidden;padding:6px}#cbody.wh #cwheel{flex:1;min-height:0;overflow:hidden}#cbody.wh #cwheel svg{width:100%;height:100%;display:block}}

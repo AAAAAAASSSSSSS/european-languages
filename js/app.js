@@ -1,5 +1,5 @@
 (()=>{
-const $=s=>document.querySelector(s), H=document.documentElement, esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const $=s=>document.querySelector(s), H=document.documentElement, esc=s=>String(s).normalize("NFC").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 const ED=(()=>{const a=window.EDITS||{},b=window.EDITS2||{},o={};["remove","add"].forEach(k=>o[k]=[...(a[k]||[]),...(b[k]||[])]);["rename","parent","flags","note","native","info"].forEach(k=>o[k]={...(a[k]||{}),...(b[k]||{})});return o})(),INFO=ED.info||{};
 const ROWS=TREE.filter(t=>!(ED.remove||[]).includes(t[0])).map(t=>t.slice()).concat((ED.add||[]).map(t=>t.slice()));
 const RB={};ROWS.forEach(t=>RB[t[0]]=t);
@@ -42,7 +42,7 @@ function labelOf(po){let r=LB.get(po);if(r)return r;const ring=po[0],b=bb(ring);
   xs.sort((p,q)=>p-q);for(let i=0;i+1<xs.length;i+=2)if(xs[i+1]-xs[i]>best.w)best={w:xs[i+1]-xs[i],lat:cy,lng:(xs[i]+xs[i+1])/2}}
  return LB.set(po,r={...best,area:(b[2]-b[0])*(b[3]-b[1])}),r}
 // ---- state ----
-let HINT1=false,HINT2=false,PEND2=false;const hint2=()=>{if(HINT2){$("#box").hidden=true;return}HINT2=true;showBox('<p class="mu">Word mode: each shape carries its word, shapes of one cluster share a colour, and the thick outline carries the oldest known root. A place with two words is striped.</p>')};let E=new Set(),S=null,MODE="street",HZ="F",LASTH="F",W=null,WSEL=null,items=[];
+let BK="",HINT1=false,HINT2=false,PEND2=false;const hint2=()=>{if(HINT2){$("#box").hidden=true;return}HINT2=true;showBox('<p class="mu">Word mode: each shape carries its word, shapes of one cluster share a colour, and the thick outline carries the oldest known root. A place with two words is striped.</p>')};let E=new Set(),S=null,MODE="street",HZ="F",LASTH="F",W=null,WSEL=null,items=[];
 const dark=()=>H.dataset.theme==="dark";
 // every child of a family gets its own hue (golden-angle steps from a family-specific start) and brothers alternate in lightness
 nodes.forEach(n=>n.kids.forEach((k,i)=>k.si=i));ROOTS.forEach((k,i)=>k.si=i);
@@ -97,8 +97,8 @@ function computeWS(){W.ws=new Map();W.sc=new Map();W.tc=new Map();W.entAnc=new S
  W.cls.forEach(c=>{const ps=c.ids.map(id=>W.ws.get(id)).filter(Boolean).map(s=>s.map(toGJ));
   const un=l=>{const q=l.length?safe(PC.union,...l):null;return l.length?fromGJ(q||l.flat()):null};
   c.u=un(ps);   // whole cluster (for its label); dispersed and compact members get their own outline (dotted / solid)
-  c.uD=un(c.ids.filter(id=>disp(N[id])).map(id=>W.ws.get(id)).filter(Boolean).map(s=>s.map(toGJ)));
-  c.uN=un(c.ids.filter(id=>!disp(N[id])).map(id=>W.ws.get(id)).filter(Boolean).map(s=>s.map(toGJ)))})}
+  const dl=[],nl=[];c.ids.forEach(id=>{const sh=W.ws.get(id);if(!sh)return;splitTile(N[id],sh).forEach(sp=>(sp.d?dl:nl).push(sp.mp.map(toGJ)))});   // per polygon: the dispersed part gets the dotted outline, the rest the solid one
+  c.uD=un(dl);c.uN=un(nl)})}
 // with a word selected only places that have a version of that word can be shown; a place that only has descendants with the word is cut down to those descendants
 function wshape(n){if(entFor(n))return tshape(n);if(!W.entAnc.has(n.id))return null;if(W.sc.has(n.id))return W.sc.get(n.id);
  const ps=[];W.ws.forEach((mp,id)=>{if(anc(N[id]).includes(n))ps.push(mp.map(toGJ))});const u=ps.length?safe(PC.union,...ps):null;const r=u?fromGJ(u):null;W.sc.set(n.id,r);return r}
@@ -118,20 +118,22 @@ function wtiles(){const T=[],seen=new Set(),add=(n,mp,es)=>{if(mp&&mp.length&&!s
 const ptiles=()=>nodes.filter(vis).map(n=>({n,mp:shape(n),es:null})).filter(t=>t.mp);
 function render(T){const byId=new Map(T.map(t=>[t.n.id,t]));
  const zs=MZ.filter(m=>m.ids.every(id=>byId.has(id)&&(!W||byId.get(id).es)));   // shared zones are drawn once, on their own
- const parts=[];T.forEach(t=>{const mp=cutZones(t.mp,zs.filter(m=>m.ids.includes(t.n.id)));mp&&splitTile(t.n,mp).forEach(sp=>sp.mp.forEach(po=>parts.push({t,po,d:sp.d,a:labelOf(po).area})))});parts.sort((x,y)=>y.a-x.a);
+ const parts=[];T.forEach(t=>{const mp=cutZones(t.mp,zs.filter(m=>m.ids.includes(t.n.id)));mp&&splitTile(t.n,mp).forEach(sp=>sp.mp.forEach(po=>parts.push({t,po,d:sp.d,a:labelOf(po).area})))});parts.sort((x,y)=>y.a-x.a);const best=new Map();parts.forEach(p=>{const b=best.get(p.t.n.id);if(!b||(b.d&&!p.d))best.set(p.t.n.id,p)});   // one label per place: its biggest full (not dispersed) part
  const tip=(pl,txt)=>pl.bindTooltip(txt,{sticky:true}).on("click",e=>clickAt(e.latlng));
- parts.forEach(({t,po,d})=>{const n=t.n,es=t.es,cols=es?colsOf(es):[col(n)],sel=isSel(n),dp=d,c=cols[0];
+ parts.forEach(p=>{const{t,po,d}=p,n=t.n,es=t.es,cols=es?colsOf(es):[col(n)],sel=isSel(n),dp=d,c=cols[0];
   const o=es?{weight:sel?3.6:1.6,fillOpacity:sel?.6:dp?.22:.4}:{weight:sel?3.2:1.8,fillOpacity:dp?.05:sel?.3:.13};
   tip(poly(po,{color:c,fillColor:c,opacity:.95,dashArray:dp?"5 5":null,...o},es?cols:null),n.name+(nat(n)?" "+nat(n):"")+(es?": "+forms(es):""));
-  HIT.push({ids:[n.id],po});items.push(es?{po,txt:forms(es),sub:n.name,sel}:{po,txt:n.name,sub:nat(n),sel})});
+  HIT.push({ids:[n.id],po});if(best.get(n.id)===p)items.push(es?{po,txt:forms(es),sub:n.name,sel}:{po,txt:n.name,sub:nat(n),sel})});
  zs.forEach(m=>{const ids=m.ids.slice().sort(byName),nm=ids.map(id=>N[id].name).join(" + "),sel=ids.includes(S),dash=ids.some(id=>disp(N[id])),es=W?ids.flatMap(id=>byId.get(id).es):null,
    cols=es?colsOf(es):[mixCol(ids)],c=cols[0],o=es?{weight:sel?3.6:1.6,fillOpacity:sel?.6:dash?.22:.4}:{weight:sel?3.2:1.8,fillOpacity:dash?.05:sel?.3:.13};
-  m.area.forEach(po=>{tip(poly(po,{color:c,fillColor:c,opacity:.95,dashArray:dash?"5 5":null,...o},es?cols:null),es?`${nm}: ${forms(es)}`:nm);HIT.push({ids,po});items.push({po,txt:es?forms(es):nm,sub:es?nm:"",sel:false})})});
+  const bigZ=m.area.slice().sort((x,y)=>labelOf(y).area-labelOf(x).area)[0];
+  m.area.forEach(po=>{tip(poly(po,{color:c,fillColor:c,opacity:.95,dashArray:dash?"5 5":null,...o},es?cols:null),es?`${nm}: ${forms(es)}`:nm);HIT.push({ids,po});if(po===bigZ)items.push({po,txt:es?forms(es):nm,sub:es?nm:"",sel:false})})});
  if(W){const spots=new Map();   // one thick outline per cluster, with its oldest root written on it (roots that sit on the same spot are written together)
   W.cls.forEach(c=>{if(!c.u)return;[[c.uN,null],[c.uD,"9 7"]].forEach(([u,d])=>u&&u.forEach(po=>L.polygon(po,{color:c.color,weight:4.5,fill:false,opacity:1,interactive:false,dashArray:d}).addTo(layer)));
    const big=c.u.slice().sort((x,y)=>labelOf(y).area-labelOf(x).area)[0],l=labelOf(big),key=l.lat.toFixed(2)+","+l.lng.toFixed(2),r=c.root,txt=r.form||r.lang||"?",sb=r.form?r.lang:"";
-   const g=spots.get(key)||spots.set(key,{po:big,txt:[],sub:[]}).get(key);if(!g.txt.includes(txt))g.txt.push(txt);if(sb&&!g.sub.includes(sb))g.sub.push(sb)});
-  spots.forEach(g=>items.push({po:g.po,txt:g.txt.join(", "),sub:g.sub.join(" / "),cls:"root",sel:false}))}}
+   const mult=Math.max(1,...c.ids.map(id=>c.es.filter(e=>e.id===id).length));   // a language with two words of this root: the root is written twice
+   const g=spots.get(key)||spots.set(key,{po:big,txt:[],sub:[]}).get(key);for(let i=0;i<mult;i++){g.txt.push(txt);g.sub.push(sb)}});
+  spots.forEach(g=>items.push({po:g.po,txt:g.txt.join(", "),sub:g.sub.filter(Boolean).join(" / "),cls:"root",sel:false}))}}
 // some polygons of a dialect are dispersed and some are not: dotted only while the dialect itself is on the map
 // a place made of full and dispersed polygons (Romanian = its compact dialects + the scattered Boyash): the area covered by a compact polygon is drawn full,
 // the area that only dispersed polygons cover is drawn dotted
@@ -179,8 +181,8 @@ document.addEventListener("focusin",e=>{const el=e.target.closest&&e.target.clos
 document.addEventListener("click",e=>{const el=e.target.closest&&e.target.closest("[data-tip]");
  if(lastPT==="touch"&&el&&tipFor!==el){e.preventDefault();showTip(el);return}if(!el||el!==tipFor)hideTip()},true);
 const NOTE="Borders are approximations. Where areas overlap, the less widely spoken language or dialect takes priority over the more widespread one. Dotted shapes represent scattered communities.";
-function showBox(html,bare){hideTip();const b=$("#box");b.hidden=false;b.innerHTML=html+(bare?"":`<p class="mu note">${NOTE}</p>`)+`<button id="bxc">Close</button>`;$("#bxc").onclick=closeBox}
-function closeBox(){$("#box").hidden=true;if(S){S=null;if(!HM)draw();tree()}}
+function showBox(html,bare){BK="";hideTip();const b=$("#box");b.hidden=false;b.innerHTML=html+(bare?"":`<p class="mu note">${NOTE}</p>`)+`<button id="bxc">Close</button>`;$("#bxc").onclick=closeBox}
+function closeBox(){if(BK==="h1")HINT1=true;$("#box").hidden=true;if(S){S=null;if(!HM)draw();tree()}}
 const hostOf=u=>{try{return new URL(u).hostname}catch(e){return u}};
 const defTip=u=>{try{const x=new URL(u),t=decodeURIComponent(x.pathname.split("/").pop()).replace(/_/g," ");return x.hostname.includes("wikipedia")?`Wikipedia (${x.hostname.split(".")[0]}): ${t}`:x.hostname.includes("glottolog")?`Glottolog: ${t}`:`${x.hostname}: ${t}`}catch(e){return u}};
 // every link in the box is a letter in brackets: [a], [b], [c] ... in order of appearance; the hover holds the explanation
@@ -216,7 +218,7 @@ function prune(){const keep=new Set(),walk=n=>{if(E.has(n.id)&&(!N[n.p]||keep.ha
 const hasB=new Set();nodes.filter(n=>F(n,"B")).forEach(n=>anc(n).forEach(x=>hasB.add(x.id)));
 function setH(m,b){E=new Set();nodes.forEach(n=>{if(!exp(n))return;
  if(m==="B"?hasB.has(n.id)||(!n.p&&!F(n,"L")):m==="L"?!F(n,"L")&&!F(n,"D"):m==="D")E.add(n.id)});prune();
- HZ=m;LASTH=m;S=null;draw();if(!HINT1){HINT1=true;showBox('<p class="mu">Click a shape to open it. Click one of its descendants in this box to break it up; click its ancestor to join it again.</p>')}else $("#box").hidden=true;$("#hz").classList.remove("open");
+ HZ=m;LASTH=m;S=null;draw();if(!HINT1){showBox('<p class="mu">Click a shape to open it. Click one of its descendants in this box to break it up; click its ancestor to join it again.</p>');BK="h1"}else $("#box").hidden=true;$("#hz").classList.remove("open");
  document.querySelectorAll("#hz button").forEach(x=>x.classList.toggle("on",x===b));tree()}
 [["Families","F"],["Branches","B"],["Languages","L"],["Dialects","D"]].forEach(([t,m],i)=>{const b=document.createElement("button");b.textContent=t;b.onclick=()=>setH(m,b);HB[m]=b;$("#hz").append(b);if(!i)b.classList.add("on")});
 // ---- panels: only one open at a time ----
@@ -224,7 +226,7 @@ const panels=["#tree","#words","#cpanel","#vpanel"];
 
 const isOpen=id=>$(id).classList.contains("open"), closeP=id=>$(id).classList.remove("open");
 // ---- language tree (left to right, elbow lines, [+]/[-] on every branch) ----
-const CW=224,RH=42,OPN=new Set();let TP=null,MI=0,FOCUSHIT=false;
+const BW=190,CW=BW+70,RH=42,OPN=new Set();let TP=null,MI=0,FOCUSHIT=false;
 function build(){const its=[];let row=0,md=0;
  const rec=(n,d,par,ph)=>{const it={n,d,par,ph,kids:[]};its.push(it);md=Math.max(md,d);
   if(ph){it.y=row++*RH;return it}
@@ -237,16 +239,16 @@ function tree(center){hideTip();const t=$("#tree");if(!t.classList.contains("ope
  build();const {its,w,h}=TP,q=$("#tq").value.trim().toLowerCase();
  const hi=new Set(sel?[sel.id,...anc(sel).map(a=>a.id)]:[]);let pn="",ph="",boxes="";
  its.forEach(it=>{const n=it.n;
-  if(it.par){const a=it.par,x1=a.x+154,xm=a.x+204,hl=!it.ph&&hi.has(n.id),d=`M${x1} ${a.y+19}H${xm}V${it.y+19}H${it.x}`;
+  if(it.par){const a=it.par,x1=a.x+BW,xm=a.x+BW+50,hl=!it.ph&&hi.has(n.id),d=`M${x1} ${a.y+19}H${xm}V${it.y+19}H${it.x}`;
    if(hl)ph+=`<path class="hi" d="${d}"/>`;else pn+=`<path class="${!it.ph&&F(n,"d")?"dot":""}" d="${d}"/>`}   // the pink branch is drawn last, so it always wins
   if(it.ph){boxes+=`<button class="tb ph" style="left:${it.x}px;top:${it.y}px" data-id="${n.id}" data-ph="1" data-tip="Open the subdivisions of ${esc(n.name)}"><span>[…]</span></button>`;return}
   const k=ok(n),m=q&&n.name.toLowerCase().includes(q),en=W&&W.ents.get(n.id),dots=n.name==="[…]",ta=natAll(n);
   boxes+=`<button class="tb ${k?"":"ghost"} ${dots?"dots":""} ${n.id===S?"sel":""} ${q?(m?"hit":"dim"):""}" style="left:${it.x}px;top:${it.y}px;border-left-color:${col(n)}" data-id="${n.id}" ${dots?`data-tip="${esc(n.note||"Further Glottolog branches outside this project")}"`:`title="${esc(n.name)}${F(n,"x")?" (extinct)":""}"`}><span>${F(n,"x")?"† ":""}${esc(n.name)}</span>${nat(n)||en?`<small class="r"><span ${ta?`data-tip="${esc(ta)}"`:""}>${esc(nat(n))}</span>${en?`<i>(${esc(forms(en))})</i>`:""}</small>`:""}</button>`;
-  if(n.kids.length)boxes+=`<button class="tg2 ${hi.has(n.id)?"hi":""}" style="left:${it.x+154}px;top:${it.y+9}px" data-t="${n.id}" title="${OPN.has(n.id)?"Close":"Open"} the subdivisions of ${esc(n.name)}">${OPN.has(n.id)?"[-]":"[+]"}</button>`});
+  if(n.kids.length)boxes+=`<button class="tg2 ${hi.has(n.id)?"hi":""}" style="left:${it.x+BW}px;top:${it.y+9}px" data-t="${n.id}" title="${OPN.has(n.id)?"Close":"Open"} the subdivisions of ${esc(n.name)}">${OPN.has(n.id)?"[-]":"[+]"}</button>`});
  $("#tc").style.cssText=`width:${w}px;height:${h}px`;$("#tc").innerHTML=`<svg width="${w}" height="${h}">${pn}${ph}</svg>${boxes}`;
- if(center&&S){const f=$(`#tc .tb[data-id="${S}"]`);f&&$("#tw").scrollTo({left:Math.max(0,f.offsetLeft-$("#tw").clientWidth/2+77),top:Math.max(0,f.offsetTop-$("#tw").clientHeight/2+19)})}
+ if(center&&S){const f=$(`#tc .tb[data-id="${S}"]`);f&&$("#tw").scrollTo({left:Math.max(0,f.offsetLeft-$("#tw").clientWidth/2+BW/2),top:Math.max(0,f.offsetTop-$("#tw").clientHeight/2+19)})}
  const hits=[...document.querySelectorAll("#tc .tb.hit")];if(MI>=hits.length)MI=0;$("#tcnt").textContent=(hits.length?MI+1:0)+"/"+hits.length;
- if(q&&hits[MI]){const f=hits[MI];f.classList.add("cur");if(FOCUSHIT){const w=$("#tw");w.scrollTo({left:Math.max(0,f.offsetLeft-w.clientWidth/2+77),top:Math.max(0,f.offsetTop-w.clientHeight/2+19)})}}
+ if(q&&hits[MI]){const f=hits[MI];f.classList.add("cur");if(FOCUSHIT){const w=$("#tw");w.scrollTo({left:Math.max(0,f.offsetLeft-w.clientWidth/2+BW/2),top:Math.max(0,f.offsetTop-w.clientHeight/2+19)})}}
  FOCUSHIT=false}
 $("#tc").addEventListener("click",e=>{const g=e.target.closest(".tg2");
  if(g){const id=g.dataset.t;OPN.has(id)?OPN.delete(id):OPN.add(id);return tree()}
@@ -269,8 +271,8 @@ let HAVE=new Set();
 function haveWords(){HAVE=new Set();const n=N[S];if(!n)return;const ids=new Set([n.id,...anc(n).map(x=>x.id)]);SECS.forEach(s=>s.words.forEach(w=>{if(w.entries.some(e=>ids.has(e[0])))HAVE.add(w.id)}));
  $("#wh").textContent=HAVE.size?`● marks what exists in ${n.name}.`:"The map behind this page shows the selected word."}
 function renderSecs(){haveWords();const q=$("#wq").value.trim().toLowerCase();
- $("#wsec").innerHTML=q?(SECS.flatMap(s=>s.words.filter(w=>w.name.toLowerCase().includes(q)).map(w=>`<button data-w="${w.id}">${HAVE.has(w.id)?"● ":""}${esc(w.name)}${w.na?NA:""} <small class="mu">${esc(s.name)}</small></button>`)).join("")||'<span class="mu">No word matches.</span>'):SECS.map(s=>`<button data-s="${s.id}" class="${curSec&&curSec.id===s.id?"on":""} ${s.words.some(w=>HAVE.has(w.id))?"has":""}">${s.words.some(w=>HAVE.has(w.id))?"● ":""}${esc(s.name)}${s.words.every(w=>w.na)?NA:""}</button>`).join("")||'<span class="mu">No sections yet.</span>';
- const sl=$("#wsl");sl.innerHTML=curSec?`<option value="">Choose a word…</option>`+curSec.words.map(w=>`<option value="${w.id}" ${W&&W.w===w?"selected":""}>${HAVE.has(w.id)?"● ":""}${esc(w.name)}${w.na?NA:""}</option>`).join(""):`<option value="">Choose a section on the left</option>`;sl.disabled=!curSec}
+ $("#wsec").innerHTML=q?(SECS.flatMap(s=>s.words.filter(w=>w.name.toLowerCase().includes(q)).map(w=>`<button data-w="${w.id}" class="${w.na?"na":""}">${HAVE.has(w.id)?"● ":""}${esc(w.name)}${w.na?NA:""} <small class="mu">${esc(s.name)}</small></button>`)).join("")||'<span class="mu">No word matches.</span>'):SECS.map(s=>`<button data-s="${s.id}" class="${curSec&&curSec.id===s.id?"on":""} ${s.words.every(w=>w.na)?"na":""} ${s.words.some(w=>HAVE.has(w.id))?"has":""}">${s.words.some(w=>HAVE.has(w.id))?"● ":""}${esc(s.name)}${s.words.every(w=>w.na)?NA:""}</button>`).join("")||'<span class="mu">No sections yet.</span>';
+ const sl=$("#wsl");sl.innerHTML=curSec?`<option value="">Choose a word…</option>`+curSec.words.map(w=>`<option value="${w.id}" class="${w.na?"na":""}" ${W&&W.w===w?"selected":""}>${HAVE.has(w.id)?"● ":""}${esc(w.name)}${w.na?NA:""}</option>`).join(""):`<option value="">Choose a section on the left</option>`;sl.disabled=!curSec}
 $("#wq").oninput=renderSecs;
 $("#wsec").onclick=e=>{const b=e.target.closest("button");if(!b)return;if(b.dataset.w){const w=SECS.flatMap(s=>s.words).find(x=>x.id===b.dataset.w);curSec=SECS.find(s=>s.id===w.sec);return setWord(curSec,w)}curSec=SECS.find(s=>s.id===b.dataset.s);renderSecs();if(!W||W.sec!==curSec)renderPage()};
 $("#wsl").onchange=e=>{const w=curSec&&curSec.words.find(x=>x.id===e.target.value);if(w)setWord(curSec,w)};
@@ -281,9 +283,9 @@ function setWord(sec,w){if(HM)resetHeat(true);const ents=new Map(),all=[];
  const cls=Object.entries(g).map(([key,es])=>{es.sort((x,y)=>byName(x.id,y.id)||x.form.localeCompare(y.form));return{key,es,ids:[...new Set(es.map(e=>e.id))].sort(byName),root:w.clusters[key]||{lang:"?",form:""}}});
  cls.sort((x,y)=>y.ids.length-x.ids.length||byName(x.ids[0],y.ids[0]));   // biggest cluster first, ties: whose first language comes first alphabetically
  cls.forEach((c,i)=>{c.i=i;c.color=PAL(i);const used={};c.es.forEach(e=>{used[e.id]=used[e.id]||0;e.color=shade(c.color,used[e.id]++)})});  // two words of one cluster in one place = two shades of its colour
- W={sec,w,ents,all,cls};WSEL=null;HZ=null;E=new Set();S=null;computeWS();
+ W={sec,w,ents,all,cls};WSEL=null;HZ=null;E=new Set();computeWS();   // the selected language stays selected
  document.querySelectorAll("#hz button").forEach(x=>x.classList.remove("on"));$("#rs").hidden=false;$("#wd").classList.add("on");
- draw();fitTo([...W.ws.values()]);if(isOpen("#words"))PEND2=!HINT2;else hint2();
+ syncHz();draw();fitTo([...W.ws.values()]);if(S&&N[S])box();else if(isOpen("#words"))PEND2=!HINT2;else hint2();
  renderSecs();renderPage();tree()}
 function noData(){const out=[],walk=n=>{if(!has(n)||W.ents.has(n.id))return;
  if(!W.entAnc.has(n.id)&&(F(n,"L")||F(n,"D"))){out.push(n.name);return}n.kids.forEach(walk)};
@@ -297,9 +299,9 @@ function renderPage(){const c=$("#wcl");$("#wet").innerHTML="";
 function renderEty(u){const e=W.all[u],r=W.w.clusters[e.key],st=[];
  if(r)st.push({l:r.lang,f:r.form});(e.chain||[]).forEach(([l,f,b])=>st.push({l,f,b:!!b}));st.push({l:N[e.id].name,f:e.form,b:!!e.bor,last:1});
  $("#wet").innerHTML=st.map((s,i)=>`${i?`<div class="eln ${s.b?"dot":""}"></div>`:""}<div class="eb ${s.last?"last":""}"><small>${esc(s.l)}</small><b>${esc(s.f)}</b></div>`).join("")}
-$("#wcl").onclick=e=>{const b=e.target.closest(".wl");if(!b)return;WSEL=+b.dataset.u;document.querySelectorAll(".wl").forEach(x=>x.classList.toggle("on",x===b));renderEty(WSEL)};
+$("#wcl").onclick=e=>{const b=e.target.closest(".wl");if(!b)return;WSEL=+b.dataset.u;document.querySelectorAll(".wl").forEach(x=>x.classList.toggle("on",x===b));renderEty(WSEL);const en=W.all[WSEL];if(en&&N[en.id]&&!HM)pick(en.id)};   // selects and centres the language, the Words screen stays open
 window.wordsAt=id=>{panels.forEach(closeP);$("#words").classList.add("open");WSEL=W.ents.get(id)[0].uid;curSec=W.sec;renderSecs();renderPage()};
-$("#rs").onclick=()=>{W=null;WSEL=null;$("#rs").hidden=true;$("#wd").classList.remove("on");renderSecs();renderPage();setH(LASTH,HB[LASTH])};
+$("#rs").onclick=()=>{W=null;WSEL=null;syncHz();$("#rs").hidden=true;$("#wd").classList.remove("on");renderSecs();renderPage();setH(LASTH,HB[LASTH])};
 // ---- cluster: distance between languages from the words they share ----
 const ALLW=SECS.flatMap(s=>s.words),WK=ALLW.map(w=>{const m=new Map();w.entries.forEach(e=>{if(!N[e[0]])return;if(!m.has(e[0]))m.set(e[0],new Set());m.get(e[0]).add(e[2])});return m}).filter(m=>m.size);
 const LNG=[...new Set(WK.flatMap(m=>[...m.keys()]))].sort(byName);
@@ -317,7 +319,8 @@ function heatTiles(from){const T=[];LNG.forEach(id=>{const r=id===from?{v:1}:sim
 function renderHeat(){HM.tiles.forEach(t=>{const c=heatCol(t.v),me=t.n.id===HM.from;t.mp.forEach(po=>{
   L.polygon(po,{color:me?"#111":c,fillColor:c,weight:me?3:1.5,opacity:.95,fillOpacity:.72}).addTo(layer).bindTooltip(`${t.n.name}: ${fmt(t.v)}`,{sticky:true}).on("click",e=>clickAt(e.latlng));
   HIT.push({ids:[t.n.id],po});items.push({po,txt:t.n.name,sub:fmt(t.v),sel:t.n.id===S})})})}
-const lockLevels=b=>document.querySelectorAll("#hz button,#lv").forEach(x=>x.disabled=b);
+function syncHz(){document.querySelectorAll("#hz button,#lv").forEach(x=>x.disabled=!!HM);if(W&&!HM){HB.F.disabled=true;HB.B.disabled=true}}   // with a word shown, Families and Branches are not available
+const lockLevels=()=>syncHz();
 function setHeat(id){if(W){W=null;WSEL=null;$("#rs").hidden=true;$("#wd").classList.remove("on");renderSecs();renderPage()}
  HM={from:id,tiles:heatTiles(id)};S=null;$("#box").hidden=true;$("#rs2").hidden=false;$("#cl").classList.add("on");$("#hleg").hidden=false;lockLevels(true);draw();fitTo(HM.tiles.map(t=>t.mp));tree()}
 function resetHeat(quiet){HM=null;$("#rs2").hidden=true;$("#cl").classList.remove("on");$("#hleg").hidden=true;lockLevels(false);if(!quiet)setH(LASTH,HB[LASTH])}
@@ -325,16 +328,19 @@ $("#rs2").onclick=()=>resetHeat();
 function renderC(){document.querySelectorAll("#cm button").forEach(b=>b.classList.toggle("on",b.dataset.m===CM));const c=$("#cbody");
  if(LNG.length<2){c.innerHTML='<p class="mu">There are not yet two languages with words, so there is nothing to compare.</p>';$("#chint").textContent="";return}
  if(CM==="i"){$("#chint").textContent="distance = shared roots / words both languages have";
-  const cur=LNG.includes(S)?S:LNG.includes(c.dataset.id)?c.dataset.id:LNG[0];
-  c.innerHTML=`<label>Language <select id="ci">${LNG.map(id=>`<option value="${id}" ${id===cur?"selected":""}>${esc(N[id].name)}</option>`).join("")}</select></label><div id="cr"></div>`;
-  const run=()=>{const a=$("#ci").value;c.dataset.id=a;const g={},none=[];
+  const cur=LNG.includes(S)?S:LNG.includes(c.dataset.id)?c.dataset.id:"";   // nothing is chosen until the visitor picks (or has selected) a language
+  c.innerHTML=`<div class="combo cc"><input id="cis" type="search" placeholder="Type to search a language…" autocomplete="off" aria-label="Language"><ul class="vsug" id="cil" hidden></ul></div><div id="cr"></div>`;
+  const run=a=>{c.dataset.id=a;const g={},none=[];
    LNG.filter(b=>b!==a).forEach(b=>{const r=sim(a,b);if(r.v===null)none.push(N[b].name);else(g[fmt(r.v)]=g[fmt(r.v)]||[]).push(N[b].name)});
    $("#cr").innerHTML=Object.keys(g).sort((x,y)=>y-x).map(v=>`<p>${g[v].sort((x,y)=>x.localeCompare(y)).map(esc).join(", ")}: <b>${v}</b></p>`).join("")+(none.length?`<p class="mu">No shared words: ${none.sort((x,y)=>x.localeCompare(y)).map(esc).join(", ")}</p>`:"")};
-  $("#ci").onchange=run;run()}
+  const el=$("#cis"),ul=$("#cil"),fill=()=>{const q=normQ(el.value.trim()),m=LNG.filter(id=>!q||normQ(N[id].name).includes(q));ul.innerHTML=m.map(id=>`<li data-id="${id}">${esc(N[id].name)}</li>`).join("")||'<li class="none">No match</li>';ul.hidden=false},
+   choose=li=>{el.value=N[li.dataset.id].name;ul.hidden=true;run(li.dataset.id)};
+  el.oninput=fill;el.onfocus=el.onclick=fill;el.onkeydown=e=>{if(e.key==="Enter"){e.preventDefault();const f=ul.querySelector("li[data-id]");if(f)choose(f)}};ul.onclick=e=>{const li=e.target.closest("li[data-id]");if(li)choose(li)};
+  if(cur){el.value=N[cur].name;run(cur)}else $("#cr").innerHTML='<p class="mu">Choose a language above to see how close the others are.</p>'}
  else if(CM==="h"){$("#chint").textContent="pick a language: the map is coloured by distance to it, deep blue = 0, bright red = 1";
   c.innerHTML=`<label>Draw the map from <select id="ch"><option value="">Choose a language…</option>${LNG.map(id=>`<option value="${id}" ${HM&&HM.from===id?"selected":""}>${esc(N[id].name)}</option>`).join("")}</select></label>`;
   $("#ch").onchange=e=>{if(e.target.value){closeP("#cpanel");setHeat(e.target.value)}}}
- else{$("#chint").textContent="languages joined by average distance (UPGMA); a language meets its closest relatives first";c.innerHTML=`<div id="cwheel">${wheel()}</div>`}}
+ else{$("#chint").textContent="languages joined by average distance (UPGMA); a language meets its closest relatives first";c.innerHTML=`<div id="cwheel">${wheel()}</div>`}c.classList.toggle("wh",CM==="a")}
 function upgma(ids){const n=ids.length,d=[];for(let i=0;i<n;i++){d.push([]);for(let j=0;j<n;j++){const r=i===j?{v:1}:sim(ids[i],ids[j]);d[i][j]=r.v===null?1:1-r.v}}
  const T=ids.map((id,i)=>({id,sz:1,h:0,kids:[]}));let act=ids.map((_,i)=>i);
  while(act.length>1){let bi=0,bj=1,bd=Infinity;for(let x=0;x<act.length;x++)for(let y=x+1;y<act.length;y++){const v=d[act[x]][act[y]];if(v<bd){bd=v;bi=x;bj=y}}
@@ -343,7 +349,7 @@ function upgma(ids){const n=ids.length,d=[];for(let i=0;i<n;i++){d.push([]);for(
   act=act.filter(m=>m!==i&&m!==j);act.push(k)}
  return T[act[0]]}
 function wheel(){const root=upgma(LNG),leaves=[],walk=n=>n.kids.length?n.kids.forEach(walk):leaves.push(n);walk(root);
- const n=leaves.length,R=Math.max(180,n*15/6.2832),Z=R+150,Hm=root.h||1;let gi=0;
+ const n=leaves.length,R=Math.max(180,n*15/6.2832),Z=R+Math.min(210,Math.max(...leaves.map(l=>N[l.id].name.length))*7.2+28),Hm=root.h||1;let gi=0;
  leaves.forEach((l,i)=>l.a=i/n*2*Math.PI);
  const pt=(r,a)=>[Z+r*Math.sin(a),Z-r*Math.cos(a)],f=v=>v.toFixed(1);let out="";
  const lay=(nd,cut,gc)=>{if(!nd.kids.length){nd.r=R;nd.gc=gc;return}

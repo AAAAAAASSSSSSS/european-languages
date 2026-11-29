@@ -24,6 +24,6 @@ C. Connect the site
 10. Run  python3 tools/bundle.py  (this also rebuilds data/votable.json), then upload index.html AND data/votable.json to your site (keep the folder name "data").
 11. Open the site on two phones: a vote made on phone 1 now shows on phone 2, and the same phone/IP cannot vote twice until the item is added.
 
-Each time you add polygons or words: run python3 tools/bundle.py and upload index.html + data/votable.json again. The server reads votable.json (cached up to 5 minutes), so items you added disappear from the voting lists and release their voters.
+Each time you add polygons or words: run python3 tools/bundle.py (it also rebuilds map.geojson, the file with every polygon) and upload index.html + data/votable.json again. The server reads votable.json (cached up to 5 minutes), so items you added disappear from the voting lists and release their voters.
 
 Privacy (EU/GDPR): the IP address is never stored, only a salted hash of it, together with the item voted for. Location is only country + region from Cloudflare. Add one sentence to your site saying so.
