@@ -121,12 +121,12 @@ function render(T){const byId=new Map(T.map(t=>[t.n.id,t]));
  const parts=[];T.forEach(t=>{const mp=cutZones(t.mp,zs.filter(m=>m.ids.includes(t.n.id)));mp&&splitTile(t.n,mp).forEach(sp=>sp.mp.forEach(po=>parts.push({t,po,d:sp.d,a:labelOf(po).area})))});parts.sort((x,y)=>y.a-x.a);const pA=po=>ringA(po[0])-po.slice(1).reduce((q,h)=>q+ringA(h),0),best=new Map(),done=new Set(),byT=new Map();
  parts.forEach(p=>{const id=p.t.n.id;(byT.get(id)||byT.set(id,[]).get(id)).push(p)});
  byT.forEach((ps,id)=>{let comps=ps.map(p=>p.po);if(ps.length>1){const u=safe(PC.union,...comps.map(toGJ));if(u)comps=fromGJ(u)}   // parts that share a border (dotted or not) become one group
-  best.set(id,comps.reduce((a,b)=>pA(b)>pA(a)?b:a))});   // one label per place, over its biggest group
+  best.set(id,comps)});   // one label per connected group of the place (dotted and full parts that touch are one group)
  const tip=(pl,txt)=>pl.bindTooltip(txt,{sticky:true}).on("click",e=>clickAt(e.latlng));
  parts.forEach(p=>{const{t,po,d}=p,n=t.n,es=t.es,cols=es?colsOf(es):[col(n)],sel=isSel(n),dp=d,c=cols[0];
   const o=es?{weight:sel?3.6:1.6,fillOpacity:sel?.6:dp?.22:.4}:{weight:sel?3.2:1.8,fillOpacity:dp?.05:sel?.3:.13};
   tip(poly(po,{color:c,fillColor:c,opacity:.95,dashArray:dp?"5 5":null,...o},es?cols:null),n.name+(nat(n)?" "+nat(n):"")+(es?": "+forms(es):""));
-  HIT.push({ids:[n.id],po});if(!done.has(n.id)){done.add(n.id);const bp=best.get(n.id);items.push(es?{po:bp,txt:forms(es),sub:n.name,sel}:{po:bp,txt:n.name,sub:nat(n),sel})}});
+  HIT.push({ids:[n.id],po});if(!done.has(n.id)){done.add(n.id);best.get(n.id).forEach(bp=>items.push(es?{po:bp,txt:forms(es),sub:n.name,sel}:{po:bp,txt:n.name,sub:nat(n),sel}))}});
  zs.forEach(m=>{const ids=m.ids.slice().sort(byName),nm=ids.map(id=>N[id].name).join(" + "),sel=ids.includes(S),dash=ids.some(id=>disp(N[id])),es=W?ids.flatMap(id=>byId.get(id).es):null,
    cols=es?colsOf(es):[mixCol(ids)],c=cols[0],o=es?{weight:sel?3.6:1.6,fillOpacity:sel?.6:dash?.22:.4}:{weight:sel?3.2:1.8,fillOpacity:dash?.05:sel?.3:.13};
   const bigZ=m.area.slice().sort((x,y)=>labelOf(y).area-labelOf(x).area)[0];
