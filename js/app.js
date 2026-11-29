@@ -178,7 +178,7 @@ document.addEventListener("pointerout",e=>{if(tipFor&&e.pointerType!=="touch"&&!
 document.addEventListener("focusin",e=>{const el=e.target.closest&&e.target.closest("[data-tip]");el&&showTip(el)});document.addEventListener("focusout",hideTip);
 document.addEventListener("click",e=>{const el=e.target.closest&&e.target.closest("[data-tip]");
  if(lastPT==="touch"&&el&&tipFor!==el){e.preventDefault();showTip(el);return}if(!el||el!==tipFor)hideTip()},true);
-const NOTE="Borders are approximations. Where areas overlap, the less widely spoken language or dialect takes priority over the more widespread one.";
+const NOTE="Borders are approximations. Where areas overlap, the less widely spoken language or dialect takes priority over the more widespread one. Dotted shapes represent scattered communities.";
 function showBox(html,bare){hideTip();const b=$("#box");b.hidden=false;b.innerHTML=html+(bare?"":`<p class="mu note">${NOTE}</p>`)+`<button id="bxc">Close</button>`;$("#bxc").onclick=closeBox}
 function closeBox(){$("#box").hidden=true;if(S){S=null;if(!HM)draw();tree()}}
 const hostOf=u=>{try{return new URL(u).hostname}catch(e){return u}};
