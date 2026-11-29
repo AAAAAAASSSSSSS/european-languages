@@ -163,6 +163,9 @@ body[data-panel="words"] #box,body[data-panel="cpanel"] #box,body[data-panel="vp
 .nw{white-space:nowrap}#about p{overflow-wrap:anywhere}
 #cbody .combo{max-width:380px}
 @media(min-width:701px){#cbody.wh{display:flex;overflow:hidden;padding:6px}#cbody.wh #cwheel{flex:1;min-height:0;overflow:hidden}#cbody.wh #cwheel svg{width:100%;height:100%;display:block}}
+
+/* ---- round 9 ---- */
+#about{width:min(600px,calc(100vw - 64px))}#about p.mail{text-wrap:balance}
 </style>
 </head>
 <body>
@@ -173,7 +176,7 @@ body[data-panel="words"] #box,body[data-panel="cpanel"] #box,body[data-panel="vp
  <div class="rcol"><div class="row"> <button id="mp" class="ic" aria-label="Map type" title="Street / satellite"></button><button id="th" class="ic" aria-label="Switch colour mode"></button></div><button id="vt">Vote</button></div>
 </div>
 <aside id="box"></aside><div id="hleg" hidden><span>0</span><i></i><span>1</span></div>
-<aside id="about" role="dialog" aria-label="About this project"><button id="ax" aria-label="Close">×</button><p><b>Beta version.</b></p><p>For questions, reports, correcting mistakes, contribution, sources or anything else, please write to <a class="nw" href="mailto:aaaaaaasssssss@protonmail.com">aaaaaaasssssss@protonmail.com</a>.</p><p>For information outside Europe, see <a href="https://languagemap.net/" target="_blank" rel="noopener">languagemap.net</a>.</p></aside>
+<aside id="about" role="dialog" aria-label="About this project"><button id="ax" aria-label="Close">×</button><p><b>Beta version.</b></p><p class="mail">For questions, reports, correcting mistakes, contribution, sources or anything else, please write to <a class="nw" href="mailto:aaaaaaasssssss@protonmail.com">aaaaaaasssssss@protonmail.com</a>.</p><p>For information outside Europe, see <a href="https://languagemap.net/" target="_blank" rel="noopener">languagemap.net</a>.</p></aside>
 <section id="tree" class="pnl" aria-label="Language tree"><header><input id="tq" type="search" placeholder="Search the language tree"><div id="tnav"><button id="tup" aria-label="Previous match" title="Previous match"><i class="tri up"></i></button><button id="tdn" aria-label="Next match" title="Next match"><i class="tri dn"></i></button></div><span id="tcnt" class="cnt" aria-live="polite">0/0</span><div id="tec"><button id="te" title="Open every branch">Expand all</button><button id="tf" title="Close every branch">Collapse all</button></div><button id="tx">Close</button></header><div id="tw"><div id="tc"></div></div></section>
 <section id="words" class="pnl" aria-label="Words"><header><b>Words</b><span class="mu" id="wh">The map behind this page shows the selected word.</span><button id="wx">Close</button></header>
  <div id="wb"><div id="wleft"><input id="wq" type="search" placeholder="Search words" aria-label="Search words"><nav id="wsec" aria-label="Sections"></nav></div><div id="wmain"><div id="wsel"><select id="wsl" aria-label="Word"></select></div><div id="wcols"><div id="wcl"></div><div id="wet"></div></div></div></div></section>
@@ -2476,19 +2479,22 @@ function wtiles(){const T=[],seen=new Set(),add=(n,mp,es)=>{if(mp&&mp.length&&!s
 const ptiles=()=>nodes.filter(vis).map(n=>({n,mp:shape(n),es:null})).filter(t=>t.mp);
 function render(T){const byId=new Map(T.map(t=>[t.n.id,t]));
  const zs=MZ.filter(m=>m.ids.every(id=>byId.has(id)&&(!W||byId.get(id).es)));   // shared zones are drawn once, on their own
- const parts=[];T.forEach(t=>{const mp=cutZones(t.mp,zs.filter(m=>m.ids.includes(t.n.id)));mp&&splitTile(t.n,mp).forEach(sp=>sp.mp.forEach(po=>parts.push({t,po,d:sp.d,a:labelOf(po).area})))});parts.sort((x,y)=>y.a-x.a);const best=new Map();parts.forEach(p=>{const b=best.get(p.t.n.id);if(!b||(b.d&&!p.d))best.set(p.t.n.id,p)});   // one label per place: its biggest full (not dispersed) part
+ const parts=[];T.forEach(t=>{const mp=cutZones(t.mp,zs.filter(m=>m.ids.includes(t.n.id)));mp&&splitTile(t.n,mp).forEach(sp=>sp.mp.forEach(po=>parts.push({t,po,d:sp.d,a:labelOf(po).area})))});parts.sort((x,y)=>y.a-x.a);const pA=po=>ringA(po[0])-po.slice(1).reduce((q,h)=>q+ringA(h),0),best=new Map(),done=new Set(),byT=new Map();
+ parts.forEach(p=>{const id=p.t.n.id;(byT.get(id)||byT.set(id,[]).get(id)).push(p)});
+ byT.forEach((ps,id)=>{let comps=ps.map(p=>p.po);if(ps.length>1){const u=safe(PC.union,...comps.map(toGJ));if(u)comps=fromGJ(u)}   // parts that share a border (dotted or not) become one group
+  best.set(id,comps.reduce((a,b)=>pA(b)>pA(a)?b:a))});   // one label per place, over its biggest group
  const tip=(pl,txt)=>pl.bindTooltip(txt,{sticky:true}).on("click",e=>clickAt(e.latlng));
  parts.forEach(p=>{const{t,po,d}=p,n=t.n,es=t.es,cols=es?colsOf(es):[col(n)],sel=isSel(n),dp=d,c=cols[0];
   const o=es?{weight:sel?3.6:1.6,fillOpacity:sel?.6:dp?.22:.4}:{weight:sel?3.2:1.8,fillOpacity:dp?.05:sel?.3:.13};
   tip(poly(po,{color:c,fillColor:c,opacity:.95,dashArray:dp?"5 5":null,...o},es?cols:null),n.name+(nat(n)?" "+nat(n):"")+(es?": "+forms(es):""));
-  HIT.push({ids:[n.id],po});if(best.get(n.id)===p)items.push(es?{po,txt:forms(es),sub:n.name,sel}:{po,txt:n.name,sub:nat(n),sel})});
+  HIT.push({ids:[n.id],po});if(!done.has(n.id)){done.add(n.id);const bp=best.get(n.id);items.push(es?{po:bp,txt:forms(es),sub:n.name,sel}:{po:bp,txt:n.name,sub:nat(n),sel})}});
  zs.forEach(m=>{const ids=m.ids.slice().sort(byName),nm=ids.map(id=>N[id].name).join(" + "),sel=ids.includes(S),dash=ids.some(id=>disp(N[id])),es=W?ids.flatMap(id=>byId.get(id).es):null,
    cols=es?colsOf(es):[mixCol(ids)],c=cols[0],o=es?{weight:sel?3.6:1.6,fillOpacity:sel?.6:dash?.22:.4}:{weight:sel?3.2:1.8,fillOpacity:dash?.05:sel?.3:.13};
   const bigZ=m.area.slice().sort((x,y)=>labelOf(y).area-labelOf(x).area)[0];
   m.area.forEach(po=>{tip(poly(po,{color:c,fillColor:c,opacity:.95,dashArray:dash?"5 5":null,...o},es?cols:null),es?`${nm}: ${forms(es)}`:nm);HIT.push({ids,po});if(po===bigZ)items.push({po,txt:es?forms(es):nm,sub:es?nm:"",sel:false})})});
  if(W){const spots=new Map();   // one thick outline per cluster, with its oldest root written on it (roots that sit on the same spot are written together)
   W.cls.forEach(c=>{if(!c.u)return;[[c.uN,null],[c.uD,"9 7"]].forEach(([u,d])=>u&&u.forEach(po=>L.polygon(po,{color:c.color,weight:4.5,fill:false,opacity:1,interactive:false,dashArray:d}).addTo(layer)));
-   const big=c.u.slice().sort((x,y)=>labelOf(y).area-labelOf(x).area)[0],l=labelOf(big),key=l.lat.toFixed(2)+","+l.lng.toFixed(2),r=c.root,txt=r.form||r.lang||"?",sb=r.form?r.lang:"";
+   const big=c.u.slice().sort((x,y)=>(ringA(y[0])-ringA(x[0])))[0],l=labelOf(big),key=l.lat.toFixed(2)+","+l.lng.toFixed(2),r=c.root,txt=r.form||r.lang||"?",sb=r.form?r.lang:"";
    const mult=Math.max(1,...c.ids.map(id=>c.es.filter(e=>e.id===id).length));   // a language with two words of this root: the root is written twice
    const g=spots.get(key)||spots.set(key,{po:big,txt:[],sub:[]}).get(key);for(let i=0;i<mult;i++){g.txt.push(txt);g.sub.push(sb)}});
   spots.forEach(g=>items.push({po:g.po,txt:g.txt.join(", "),sub:g.sub.filter(Boolean).join(" / "),cls:"root",sel:false}))}}
@@ -2509,7 +2515,7 @@ function splitTile(n,mp){const s=splitInfo(n);if(!s.mixed)return[{mp,d:s.allD||d
 function clickAt(ll){const hit=new Set();HIT.forEach(h=>{if(inPoly(ll,h.po))h.ids.forEach(id=>hit.add(id))});const ids=[...hit].sort(byName);
  if(ids.length>1)openMix(ids);else if(ids.length)pick(ids[0])}
 function draw(){layer.clearLayers();items=[];HIT=[];if(HM)renderHeat();else render(W?wtiles():ptiles());drawLabels()}
-function openMix(ids){S=null;if(!HM)draw();tree();showBox(`<div class="mixbox">${ids.map(id=>`<button class="mx" data-id="${id}">${esc(N[id].name)}</button>`).join("")}</div>`,true)}
+function openMix(ids){HINT1=true;S=null;if(!HM)draw();tree();showBox(`<div class="mixbox">${ids.map(id=>`<button class="mx" data-id="${id}">${esc(N[id].name)}</button>`).join("")}</div>`,true)}
 function drawLabels(){labels.clearLayers();const ppd=256*Math.pow(2,map.getZoom())/360;let selShown=0;
  items.slice().reverse().forEach(it=>{const l=labelOf(it.po),px=l.w*ppd*Math.cos(l.lat*Math.PI/180);let fs=Math.min(34,px/(it.txt.length*.56));
   if(it.sel&&selShown<12){selShown++;fs=Math.max(fs,10)}else if(fs<9)return;
@@ -2538,7 +2544,7 @@ document.addEventListener("pointerout",e=>{if(tipFor&&e.pointerType!=="touch"&&!
 document.addEventListener("focusin",e=>{const el=e.target.closest&&e.target.closest("[data-tip]");el&&showTip(el)});document.addEventListener("focusout",hideTip);
 document.addEventListener("click",e=>{const el=e.target.closest&&e.target.closest("[data-tip]");
  if(lastPT==="touch"&&el&&tipFor!==el){e.preventDefault();showTip(el);return}if(!el||el!==tipFor)hideTip()},true);
-const NOTE="Borders are approximations. Where areas overlap, the less widely spoken language or dialect takes priority over the more widespread one. Dotted shapes represent scattered communities.";
+const NOTE="Borders are approximations. Where areas overlap, the less widely spoken language or dialect takes priority over the more widespread one. Dotted shapes represent dispersed communities.";
 function showBox(html,bare){BK="";hideTip();const b=$("#box");b.hidden=false;b.innerHTML=html+(bare?"":`<p class="mu note">${NOTE}</p>`)+`<button id="bxc">Close</button>`;$("#bxc").onclick=closeBox}
 function closeBox(){if(BK==="h1")HINT1=true;$("#box").hidden=true;if(S){S=null;if(!HM)draw();tree()}}
 const hostOf=u=>{try{return new URL(u).hostname}catch(e){return u}};
@@ -2549,7 +2555,8 @@ const MD=new Map();
 function mixedDisp(n){if(MD.has(n.id))return MD.get(n.id);let dot=false,full=false;const d=DISPP[n.id]||[];
  P(n.id).forEach((q,k)=>{if(disp(n)||d.includes(k))dot=true;else full=true});   // only this very place's own polygons count, never its parents
  const r=dot&&full;MD.set(n.id,r);return r}
-function box(){const n=N[S];if(!n||n.name==="[…]")return;const up=N[n.p],bd=[],gc=F(n,"p")&&!n.code?null:gcode(n),inf=INFO[n.id]||{},K=[];
+function box(){const n=N[S];if(!n||n.name==="[…]")return;HINT1=true;if(W){HINT2=true;PEND2=false}   // selecting a place closes the how-to hints for good
+ const up=N[n.p],bd=[],gc=F(n,"p")&&!n.code?null:gcode(n),inf=INFO[n.id]||{},K=[];
  const ref=(u,t)=>{const l=String.fromCharCode(97+K.length);K.push({l,u,t});return refA(l,u,t)};
  const refA=(l,u,t)=>u?`<sup><a class="rf" href="${esc(u)}" target="_blank" rel="noopener" data-tip="${esc(t)}" aria-label="${esc(t)}">[${l}]</a></sup>`:`<sup><span class="rf" tabindex="0" data-tip="${esc(t)}">[${l}]</span></sup>`;
  const m=/^ISO 639-3: (\w{3})$/.exec(n.note||""),code=m&&m[1];

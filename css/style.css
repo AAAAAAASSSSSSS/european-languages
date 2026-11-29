@@ -157,3 +157,6 @@ body[data-panel="words"] #box,body[data-panel="cpanel"] #box,body[data-panel="vp
 .nw{white-space:nowrap}#about p{overflow-wrap:anywhere}
 #cbody .combo{max-width:380px}
 @media(min-width:701px){#cbody.wh{display:flex;overflow:hidden;padding:6px}#cbody.wh #cwheel{flex:1;min-height:0;overflow:hidden}#cbody.wh #cwheel svg{width:100%;height:100%;display:block}}
+
+/* ---- round 9 ---- */
+#about{width:min(600px,calc(100vw - 64px))}#about p.mail{text-wrap:balance}
