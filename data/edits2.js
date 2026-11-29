@@ -331,6 +331,8 @@ window.EDITS2={
 },
 "parent": {"east2323":"gael-n"},
 "flags": {
+"baya1255": "Ds",
+"gael-beu": "Dps",
 "celt1248": "B",
 "goid1240": "",
 "bryt1239": "",

@@ -144,3 +144,5 @@ sup a{color:var(--ac);font-size:13px;text-decoration:none;padding:0 4px}.leaflet
 #tec{display:flex;gap:8px}
 
 #box .note a{color:var(--ac)}
+
+body[data-panel="words"] #box,body[data-panel="cpanel"] #box,body[data-panel="vpanel"] #box{z-index:1100}
