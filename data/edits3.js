@@ -13,7 +13,7 @@ window.EDITS3={
 ],
 [
 "pl-nkr",
-"Northern Borderlands dialect",
+"Northern Borderlands",
 "poli1260",
 "Dps",
 "",
@@ -21,7 +21,7 @@ window.EDITS3={
 ],
 [
 "pl-skr",
-"Southern Borderlands dialect",
+"Southern Borderlands",
 "poli1260",
 "Dps",
 "",
@@ -37,7 +37,7 @@ window.EDITS3={
 ],
 [
 "pl-nmix-n",
-"Northern new mixed dialect",
+"Northern new mixed",
 "pl-nmix",
 "Dp",
 "",
@@ -45,7 +45,7 @@ window.EDITS3={
 ],
 [
 "pl-nmix-nw",
-"North-western new mixed dialect",
+"North-western new mixed",
 "pl-nmix",
 "Dp",
 "",
@@ -53,7 +53,7 @@ window.EDITS3={
 ],
 [
 "pl-nmix-s",
-"Southern new mixed dialect",
+"Southern new mixed",
 "pl-nmix",
 "Dp",
 "",
@@ -61,7 +61,7 @@ window.EDITS3={
 ],
 [
 "pl-gp-koc",
-"Kociewie dialect",
+"Kociewie",
 "grea1303",
 "Dp",
 "",
@@ -69,7 +69,7 @@ window.EDITS3={
 ],
 [
 "pl-gp-tuc",
-"Bory Tucholskie dialect",
+"Bory Tucholskie",
 "grea1303",
 "Dp",
 "",
@@ -77,7 +77,7 @@ window.EDITS3={
 ],
 [
 "pl-gp-kra",
-"Krajna dialect",
+"Krajna",
 "grea1303",
 "Dp",
 "",
@@ -85,7 +85,7 @@ window.EDITS3={
 ],
 [
 "pl-gp-che",
-"Chełmno-Dobrzyń dialect",
+"Chełmno-Dobrzyń",
 "grea1303",
 "Dp",
 "",
@@ -93,7 +93,7 @@ window.EDITS3={
 ],
 [
 "pl-gp-kuj",
-"Kujawy dialect",
+"Kujawy",
 "grea1303",
 "Dp",
 "",
@@ -101,7 +101,7 @@ window.EDITS3={
 ],
 [
 "pl-gp-n",
-"Northern Greater Poland dialect",
+"Northern Greater Poland",
 "grea1303",
 "Dp",
 "",
@@ -109,7 +109,7 @@ window.EDITS3={
 ],
 [
 "pl-gp-w",
-"Western Greater Poland dialect",
+"Western Greater Poland",
 "grea1303",
 "Dp",
 "",
@@ -117,7 +117,7 @@ window.EDITS3={
 ],
 [
 "pl-gp-c",
-"Central Greater Poland dialect",
+"Central Greater Poland",
 "grea1303",
 "Dp",
 "",
@@ -125,7 +125,7 @@ window.EDITS3={
 ],
 [
 "pl-gp-e",
-"Eastern Greater Poland dialect",
+"Eastern Greater Poland",
 "grea1303",
 "Dp",
 "",
@@ -133,7 +133,7 @@ window.EDITS3={
 ],
 [
 "pl-gp-s",
-"Southern Greater Poland dialect",
+"Southern Greater Poland",
 "grea1303",
 "Dp",
 "",
@@ -141,7 +141,7 @@ window.EDITS3={
 ],
 [
 "pl-lp-lec",
-"Łęczyca dialect",
+"Łęczyca",
 "litt1243",
 "Dp",
 "",
@@ -149,7 +149,7 @@ window.EDITS3={
 ],
 [
 "pl-lp-sie",
-"Sieradz dialect",
+"Sieradz",
 "litt1243",
 "Dp",
 "",
@@ -157,7 +157,7 @@ window.EDITS3={
 ],
 [
 "pl-lp-maz",
-"Masovian Borderland dialect",
+"Masovian Borderland",
 "litt1243",
 "Dp",
 "",
@@ -165,7 +165,7 @@ window.EDITS3={
 ],
 [
 "pl-lp-kie",
-"Kielce dialect",
+"Kielce",
 "litt1243",
 "Dp",
 "",
@@ -173,7 +173,7 @@ window.EDITS3={
 ],
 [
 "pl-lp-kra",
-"Kraków dialect (Western Kraków)",
+"Kraków (Western Kraków)",
 "litt1243",
 "Dp",
 "",
@@ -181,7 +181,7 @@ window.EDITS3={
 ],
 [
 "pl-lp-las",
-"Lasovia dialect",
+"Lasovia",
 "litt1243",
 "Dp",
 "",
@@ -189,7 +189,7 @@ window.EDITS3={
 ],
 [
 "pl-lp-ekr",
-"Eastern Kraków dialect",
+"Eastern Kraków",
 "litt1243",
 "Dp",
 "",
@@ -197,7 +197,7 @@ window.EDITS3={
 ],
 [
 "pl-lp-wlu",
-"Western Lublin dialect",
+"Western Lublin",
 "litt1243",
 "Dp",
 "",
@@ -205,7 +205,7 @@ window.EDITS3={
 ],
 [
 "pl-lp-elu",
-"Eastern Lublin dialect",
+"Eastern Lublin",
 "litt1243",
 "Dp",
 "",
@@ -213,7 +213,7 @@ window.EDITS3={
 ],
 [
 "pl-lp-prz",
-"Przemyśl dialect",
+"Przemyśl",
 "litt1243",
 "Dp",
 "",
@@ -221,7 +221,7 @@ window.EDITS3={
 ],
 [
 "pl-lp-lwo",
-"Lwów dialect",
+"Lwów",
 "litt1243",
 "Dps",
 "",
@@ -229,7 +229,7 @@ window.EDITS3={
 ],
 [
 "pl-lp-bie",
-"Biecz dialect",
+"Biecz",
 "litt1243",
 "Dp",
 "",
@@ -245,7 +245,7 @@ window.EDITS3={
 ],
 [
 "pl-lp-pod",
-"Podegrodzie dialect",
+"Podegrodzie",
 "pl-lp-lach",
 "Dp",
 "",
@@ -253,7 +253,7 @@ window.EDITS3={
 ],
 [
 "pl-lp-lim",
-"Limanowa dialect",
+"Limanowa",
 "pl-lp-lach",
 "Dp",
 "",
@@ -269,7 +269,7 @@ window.EDITS3={
 ],
 [
 "pl-gor-zyw",
-"Żywiec dialect",
+"Żywiec",
 "pl-gor",
 "Dp",
 "",
@@ -277,7 +277,7 @@ window.EDITS3={
 ],
 [
 "pl-gor-ora",
-"Orawa dialect",
+"Orawa",
 "pl-gor",
 "Dp",
 "",
@@ -285,7 +285,7 @@ window.EDITS3={
 ],
 [
 "pl-gor-pdh",
-"Podhale dialect",
+"Podhale",
 "pl-gor",
 "Dp",
 "",
@@ -293,7 +293,7 @@ window.EDITS3={
 ],
 [
 "pl-gor-spi",
-"Spisz dialect",
+"Spisz",
 "pl-gor",
 "Dp",
 "",
@@ -301,7 +301,7 @@ window.EDITS3={
 ],
 [
 "pl-gor-zag",
-"Zagórze dialect",
+"Zagórze",
 "pl-gor",
 "Dp",
 "",
@@ -309,7 +309,7 @@ window.EDITS3={
 ],
 [
 "pl-gor-kys",
-"Kysuce dialect",
+"Kysuce",
 "pl-gor",
 "Dp",
 "",
@@ -317,7 +317,7 @@ window.EDITS3={
 ],
 [
 "pl-gor-och",
-"Ochotnica dialect",
+"Ochotnica",
 "pl-gor",
 "Dp",
 "",
@@ -325,7 +325,7 @@ window.EDITS3={
 ],
 [
 "pl-gor-lip",
-"Liptov Goral dialect",
+"Liptov Goral",
 "pl-gor",
 "Dps",
 "",
@@ -333,7 +333,7 @@ window.EDITS3={
 ],
 [
 "pl-gor-buk",
-"Bukovinian dialect",
+"Bukovinian",
 "pl-gor",
 "Dp",
 "",
@@ -349,7 +349,7 @@ window.EDITS3={
 ],
 [
 "pl-gor-bab",
-"Babia Góra dialect",
+"Babia Góra",
 "pl-gor-cpg",
 "Dp",
 "",
@@ -357,7 +357,7 @@ window.EDITS3={
 ],
 [
 "pl-gor-kli",
-"Kliszczak dialect",
+"Kliszczak",
 "pl-gor-cpg",
 "Dp",
 "",
@@ -365,7 +365,7 @@ window.EDITS3={
 ],
 [
 "pl-gor-pie",
-"Pieniny dialect",
+"Pieniny",
 "pl-gor-cpg",
 "Dp",
 "",
@@ -373,7 +373,7 @@ window.EDITS3={
 ],
 [
 "pl-gor-lac",
-"Łącko dialect",
+"Łącko",
 "pl-gor-cpg",
 "Dp",
 "",
@@ -381,7 +381,7 @@ window.EDITS3={
 ],
 [
 "pl-gor-piw",
-"Piwniczna dialect",
+"Piwniczna",
 "pl-gor-cpg",
 "Dp",
 "",
@@ -389,7 +389,7 @@ window.EDITS3={
 ],
 [
 "pl-mz-lub",
-"Lubawa dialect",
+"Lubawa",
 "pl-maz",
 "Dp",
 "",
@@ -397,7 +397,7 @@ window.EDITS3={
 ],
 [
 "pl-mz-ost",
-"Ostróda dialect",
+"Ostróda",
 "pl-maz",
 "Dp",
 "",
@@ -405,7 +405,7 @@ window.EDITS3={
 ],
 [
 "pl-mz-war",
-"Warmian dialect",
+"Warmian",
 "pl-maz",
 "Dp",
 "",
@@ -421,7 +421,7 @@ window.EDITS3={
 ],
 [
 "pl-mz-suw",
-"Suwałki dialect",
+"Suwałki",
 "pl-maz",
 "Dp",
 "",
@@ -429,7 +429,7 @@ window.EDITS3={
 ],
 [
 "pl-mz-low",
-"Łowicz dialect",
+"Łowicz",
 "pl-maz",
 "Dp",
 "",
@@ -437,7 +437,7 @@ window.EDITS3={
 ],
 [
 "pl-mz-nea",
-"Near Masovian dialect",
+"Near Masovian",
 "pl-maz",
 "Dp",
 "",
@@ -445,7 +445,7 @@ window.EDITS3={
 ],
 [
 "pl-mz-far",
-"Far Masovian dialect",
+"Far Masovian",
 "pl-maz",
 "Dp",
 "",
@@ -453,7 +453,7 @@ window.EDITS3={
 ],
 [
 "pl-mz-kur",
-"Kurpie dialect",
+"Kurpie",
 "pl-maz",
 "Dp",
 "",
@@ -461,7 +461,7 @@ window.EDITS3={
 ],
 [
 "pl-mz-pdl",
-"Podlachian dialect",
+"Podlachian",
 "pl-maz",
 "Dp",
 "",
@@ -469,7 +469,7 @@ window.EDITS3={
 ],
 [
 "pl-mz-bia",
-"Białystok dialect",
+"Białystok",
 "pl-maz",
 "Dp",
 "",
@@ -477,7 +477,7 @@ window.EDITS3={
 ],
 [
 "pl-mz-wrs",
-"Warsaw dialect",
+"Warsaw",
 "pl-maz",
 "Dp",
 "",
@@ -533,7 +533,7 @@ window.EDITS3={
 ],
 [
 "sl-n-klu",
-"Kluczbork dialect",
+"Kluczbork",
 "sl-n",
 "Dp",
 "",
@@ -541,7 +541,7 @@ window.EDITS3={
 ],
 [
 "sl-n-opo",
-"Opole dialect",
+"Opole",
 "sl-n",
 "Dp",
 "",
@@ -549,7 +549,7 @@ window.EDITS3={
 ],
 [
 "sl-n-nie",
-"Niemodlin dialect",
+"Niemodlin",
 "sl-n",
 "Dp",
 "",
@@ -565,7 +565,7 @@ window.EDITS3={
 ],
 [
 "sl-n-chw",
-"Chwalim dialect",
+"Chwalim",
 "sl-n-low",
 "Dxp",
 "",
@@ -573,7 +573,7 @@ window.EDITS3={
 ],
 [
 "sl-n-syc",
-"Syców dialect",
+"Syców",
 "sl-n-low",
 "Dxp",
 "",
@@ -581,7 +581,7 @@ window.EDITS3={
 ],
 [
 "sl-c-pru",
-"Prudnik dialect",
+"Prudnik",
 "sl-c",
 "Dp",
 "",
@@ -589,7 +589,7 @@ window.EDITS3={
 ],
 [
 "sl-c-gli",
-"Central Gliwice dialect",
+"Central Gliwice",
 "sl-c",
 "Dp",
 "",
@@ -605,7 +605,7 @@ window.EDITS3={
 ],
 [
 "sl-c-bor1",
-"Gliwice–Opole–Lesser Poland borderland",
+"Gliwice–Opole–Lesser Polish borderland",
 "sl-c-bor",
 "Dp",
 "",
@@ -621,7 +621,7 @@ window.EDITS3={
 ],
 [
 "sl-s-cie",
-"Cieszyn (Teschen) dialect",
+"Cieszyn (Teschen)",
 "sl-s",
 "Dp",
 "",
@@ -629,7 +629,7 @@ window.EDITS3={
 ],
 [
 "sl-s-jab",
-"Jablunkov dialect",
+"Jablunkov",
 "sl-s",
 "Dp",
 "",
@@ -637,7 +637,7 @@ window.EDITS3={
 ],
 [
 "sl-s-sul",
-"Sulkovian dialect",
+"Sulkovian",
 "sl-s",
 "Dxp",
 "",
@@ -645,7 +645,7 @@ window.EDITS3={
 ],
 [
 "sl-s-bl",
-"Silesian–Lachian borderland dialect",
+"Silesian–Lachian borderland",
 "sl-s",
 "Ddp",
 "",
@@ -1525,7 +1525,7 @@ window.EDITS3={
 ],
 "facts": [
 {
-"t": "Also called the Kresy dialect",
+"t": "Also called the Kresy",
 "ref": 0
 }
 ]
@@ -1538,7 +1538,7 @@ window.EDITS3={
 ],
 "facts": [
 {
-"t": "Also called the Kresy dialect",
+"t": "Also called the Kresy",
 "ref": 0
 }
 ]

@@ -345,15 +345,16 @@ function renderC(){document.querySelectorAll("#cm button").forEach(b=>b.classLis
  else if(CM==="h"){$("#chint").textContent="pick a language: the map is coloured by distance to it, deep blue = 0, bright red = 1";
   c.innerHTML=`<label>Draw the map from <select id="ch"><option value="">Choose a language…</option>${LNG.map(id=>`<option value="${id}" ${HM&&HM.from===id?"selected":""}>${esc(N[id].name)}</option>`).join("")}</select></label>`;
   $("#ch").onchange=e=>{if(e.target.value){closeP("#cpanel");setHeat(e.target.value)}}}
- else{$("#chint").textContent="languages joined by average distance (UPGMA); a language meets its closest relatives first";c.innerHTML=`<div id="cwheel">${wheel()}</div>`}c.classList.toggle("wh",CM==="a")}
+ else{$("#chint").textContent="languages joined by average distance (UPGMA); a language meets its closest relatives first";c.innerHTML=`<div id="cwheel">${wheel()}</div>`;zoomWheel($("#cwheel svg"))}c.classList.toggle("wh",CM==="a");$("#cexp").hidden=CM!=="a";showExpl(false)}
 function upgma(ids){const n=ids.length,d=[];for(let i=0;i<n;i++){d.push([]);for(let j=0;j<n;j++){const r=i===j?{v:1}:sim(ids[i],ids[j]);d[i][j]=r.v===null?1:1-r.v}}
- const T=ids.map((id,i)=>({id,sz:1,h:0,kids:[]}));let act=ids.map((_,i)=>i);
+ const T=ids.map((id,i)=>({id,sz:1,h:0,kids:[],mem:[id]})),steps=[];let act=ids.map((_,i)=>i);
  while(act.length>1){let bi=0,bj=1,bd=Infinity;for(let x=0;x<act.length;x++)for(let y=x+1;y<act.length;y++){const v=d[act[x]][act[y]];if(v<bd){bd=v;bi=x;bj=y}}
-  const i=act[bi],j=act[bj],k=T.length;T.push({sz:T[i].sz+T[j].sz,h:bd,kids:[T[i],T[j]]});d.forEach(r=>r[k]=0);d[k]=[];
+  const i=act[bi],j=act[bj],k=T.length;T.push({sz:T[i].sz+T[j].sz,h:bd,kids:[T[i],T[j]],mem:[...T[i].mem,...T[j].mem]});steps.push({a:T[i],b:T[j],h:bd,sz:T[i].sz+T[j].sz});d.forEach(r=>r[k]=0);d[k]=[];
   act.forEach(m=>{if(m!==i&&m!==j){const v=(T[i].sz*d[i][m]+T[j].sz*d[j][m])/(T[i].sz+T[j].sz);d[k][m]=v;d[m][k]=v}});d[k][k]=0;
   act=act.filter(m=>m!==i&&m!==j);act.push(k)}
- return T[act[0]]}
-function wheel(){const root=upgma(LNG),leaves=[],walk=n=>n.kids.length?n.kids.forEach(walk):leaves.push(n);walk(root);
+ const RT=T[act[0]];RT.steps=steps;return RT}
+let LASTU=null;
+function wheel(){const root=LASTU=upgma(LNG),leaves=[],walk=n=>n.kids.length?n.kids.forEach(walk):leaves.push(n);walk(root);
  const n=leaves.length,R=Math.max(180,n*15/6.2832),Z=R+Math.min(210,Math.max(...leaves.map(l=>N[l.id].name.length))*7.2+28),Hm=root.h||1;let gi=0;
  leaves.forEach((l,i)=>l.a=i/n*2*Math.PI);
  const pt=(r,a)=>[Z+r*Math.sin(a),Z-r*Math.cos(a)],f=v=>v.toFixed(1);let out="";
@@ -367,7 +368,38 @@ function wheel(){const root=upgma(LNG),leaves=[],walk=n=>n.kids.length?n.kids.fo
  draw1(root);
  leaves.forEach(l=>{const [x,y]=pt(R+6,l.a),deg=l.a*180/Math.PI-90,fl=l.a>Math.PI;
   const me=l.id===S;out+=`<text transform="translate(${f(x)} ${f(y)}) rotate(${f(fl?deg+180:deg)})" text-anchor="${fl?"end":"start"}" dominant-baseline="middle" ${me?`style="fill:#e0182d;font-weight:700;font-size:14px;text-decoration:underline"`:l.gc==null?"":`style="fill:${PAL(l.gc)}"`}>${me?"● ":""}${esc(N[l.id].name)}<title>${esc(N[l.id].name)}</title></text>`});
- return`<svg width="${2*Z}" height="${2*Z}" viewBox="0 0 ${2*Z} ${2*Z}" role="img" aria-label="Wheel of language distances">${out}</svg>`}
+ return`<svg viewBox="0 0 ${2*Z} ${2*Z}" role="img" aria-label="Wheel of language distances">${out}</svg><div id="czb"><button id="czi" aria-label="Zoom in">+</button><button id="czo" aria-label="Zoom out">−</button><button id="czr" aria-label="Reset view">Reset</button></div>`}
+
+// ---- zoom and pan for the wheel: mouse wheel / drag on a computer, pinch / drag on a phone, buttons on both ----
+function zoomWheel(svg){if(!svg)return;const v0=svg.viewBox.baseVal,W0=v0.width,H0=v0.height;let vb={x:0,y:0,w:W0,h:H0};
+ const set=()=>svg.setAttribute("viewBox",`${vb.x.toFixed(1)} ${vb.y.toFixed(1)} ${vb.w.toFixed(1)} ${vb.h.toFixed(1)}`);
+ const toU=(cx,cy)=>{const p=svg.createSVGPoint();p.x=cx;p.y=cy;return p.matrixTransform(svg.getScreenCTM().inverse())};
+ const zoomAt=(cx,cy,k)=>{const nw=Math.min(W0*1.5,Math.max(W0/40,vb.w*k)),kk=nw/vb.w,u=toU(cx,cy);vb={x:u.x-(u.x-vb.x)*kk,y:u.y-(u.y-vb.y)*kk,w:nw,h:vb.h*kk};set()};
+ const upp=()=>{const r=svg.getBoundingClientRect();return Math.max(vb.w/r.width,vb.h/r.height)};   // viewBox units per screen pixel
+ const P=new Map();let last=0;
+ svg.addEventListener("wheel",e=>{e.preventDefault();zoomAt(e.clientX,e.clientY,Math.exp((e.deltaY>0?1:-1)*Math.min(Math.abs(e.deltaY),100)*(e.ctrlKey?.01:.0015)))},{passive:false});
+ svg.addEventListener("pointerdown",e=>{svg.setPointerCapture(e.pointerId);P.set(e.pointerId,[e.clientX,e.clientY]);last=P.size===2?Math.hypot(...[...P.values()].reduce((a,q)=>[a[0]-q[0],a[1]-q[1]],[0,0])):0;svg.classList.add("drag")});
+ svg.addEventListener("pointermove",e=>{if(!P.has(e.pointerId))return;const o=P.get(e.pointerId),n=[e.clientX,e.clientY];
+  if(P.size===1){const u=upp();vb.x-=(n[0]-o[0])*u;vb.y-=(n[1]-o[1])*u;P.set(e.pointerId,n);set()}
+  else if(P.size===2){P.set(e.pointerId,n);const [a,b]=[...P.values()],d=Math.hypot(a[0]-b[0],a[1]-b[1]);if(last>0&&d>0)zoomAt((a[0]+b[0])/2,(a[1]+b[1])/2,last/d);last=d}});
+ const up=e=>{P.delete(e.pointerId);last=0;if(!P.size)svg.classList.remove("drag")};svg.addEventListener("pointerup",up);svg.addEventListener("pointercancel",up);
+ const mid=()=>{const r=svg.getBoundingClientRect();return[r.left+r.width/2,r.top+r.height/2]};
+ $("#czi").onclick=()=>zoomAt(...mid(),.7);$("#czo").onclick=()=>zoomAt(...mid(),1/.7);$("#czr").onclick=()=>{vb={x:0,y:0,w:W0,h:H0};set()}}
+// ---- "How it's calculated": the real merge steps the app just made for the wheel ----
+let EXPL=false;
+function showExpl(on){EXPL=on;$("#cbody").hidden=on;$("#cexpl").hidden=!on;$("#cexp").textContent=on?"Back to wheel":"How it’s calculated";if(on)$("#cexpl").innerHTML=explainHTML()}
+$("#cexp").onclick=()=>showExpl(!EXPL);
+function explainHTML(){const root=LASTU||upgma(LNG),st=root.steps,nm=id=>N[id].name,dist=(a,b)=>{const r=sim(a,b);return r.v===null?1:1-r.v};
+ const lab=nd=>nd.mem.length===1?`<b>${esc(nm(nd.mem[0]))}</b>`:`cluster of ${nd.mem.length} <span class="mu">(${nd.mem.slice(0,3).map(i=>esc(nm(i))).join(", ")}${nd.mem.length>3?`, +${nd.mem.length-3} more`:""})</span>`;
+ let ex="";const k=st.findIndex(x=>x.a.mem.length+x.b.mem.length>2&&Math.min(x.a.mem.length,x.b.mem.length)>=1&&x.a.mem.length*x.b.mem.length<=8&&x.a.mem.length*x.b.mem.length>1);
+ if(k>=0){const x=st[k],pr=[];x.a.mem.forEach(a=>x.b.mem.forEach(b=>pr.push([a,b,dist(a,b)])));const avg=pr.reduce((t,q)=>t+q[2],0)/pr.length;
+  ex=`<h4>Worked example: step ${k+1}</h4><p>${lab(x.a)} and ${lab(x.b)} are joined. Their distance is the average of every pair of members, one from each side:</p><ul>${pr.map(q=>`<li>${esc(nm(q[0]))} – ${esc(nm(q[1]))}: ${fmt(q[2])}</li>`).join("")}</ul><p>${pr.length} pairs, average <b>${fmt(avg)}</b>, the height the table below shows for step ${k+1}: <b>${fmt(x.h)}</b>.</p>`}
+ const rows=st.map((x,i)=>{let how="";if(x.a.mem.length===1&&x.b.mem.length===1){const r=sim(x.a.mem[0],x.b.mem[0]);how=r.v===null?"no shared words, so distance 1":`${r.s} of ${r.n} shared words have the same root`}else how="average of all member pairs";
+  return`<tr><td>${i+1}</td><td>${lab(x.a)}</td><td>${lab(x.b)}</td><td>${fmt(x.h)}</td><td>${x.sz}</td><td class="mu">${how}</td></tr>`}).join("");
+ return`<div class="ex"><h4>1. Distance between two languages</h4><p>The app looks at every word where <b>both</b> languages have an entry. For each of those words it checks whether the two share at least one root (the same colour on the map). With <i>n</i> shared words, of which <i>s</i> have a common root: similarity = <i>s / n</i> and <b>distance = 1 − s / n</b>. Two languages with no word in common get distance 1. Currently ${LNG.length} languages from ${WK.length} words are compared.</p>
+ <h4>2. Joining (UPGMA)</h4><p>Every language starts alone. The app repeatedly takes the <b>two closest</b> groups and joins them. The height of the join is their distance. The distance from the new group to any other group is the average of the two old distances, weighted by group size: (<i>size₁ × d₁ + size₂ × d₂</i>) / (<i>size₁ + size₂</i>). This equals the plain average over all member pairs. It repeats until one group is left (${st.length} joins).</p>
+ <h4>3. Reading the wheel</h4><p>The distance from the centre shows the join height: joins near the rim are close (low), joins near the centre are distant. Branches are coloured when every member of that group joined at distance 0.5 or less. The last join is at ${fmt(root.h)}.</p>
+ ${ex}<h4>All joins in order</h4><div class="tw"><table><thead><tr><th>#</th><th>Group A</th><th>Group B</th><th>Height</th><th>Size</th><th>How</th></tr></thead><tbody>${rows}</tbody></table></div></div>`}
 $("#box").addEventListener("click",e=>{const b=e.target.closest(".mx");if(b)go(b.dataset.id)});
 $("#cl").onclick=()=>{const o=!isOpen("#cpanel");panels.forEach(closeP);if(o){$("#cpanel").classList.add("open");renderC()}};
 $("#cm").onclick=e=>{const b=e.target.closest("button");if(b){CM=b.dataset.m;renderC()}};$("#cx").onclick=()=>closeP("#cpanel");

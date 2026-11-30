@@ -162,7 +162,7 @@ body[data-panel="words"] #box,body[data-panel="cpanel"] #box,body[data-panel="vp
 #wsl option.na{color:#8a8a8a}
 .nw{white-space:nowrap}#about p{overflow-wrap:anywhere}
 #cbody .combo{max-width:380px}
-@media(min-width:701px){#cbody.wh{display:flex;overflow:hidden;padding:6px}#cbody.wh #cwheel{flex:1;min-height:0;overflow:hidden}#cbody.wh #cwheel svg{width:100%;height:100%;display:block}}
+#cbody.wh{display:flex;overflow:hidden;padding:6px}#cbody.wh #cwheel{flex:1;min-height:0;overflow:hidden;position:relative}#cbody.wh #cwheel svg{width:100%;height:100%;display:block;touch-action:none;cursor:grab;user-select:none}#cbody.wh #cwheel svg.drag{cursor:grabbing}
 
 /* ---- round 9 ---- */
 #about{width:min(600px,calc(100vw - 64px))}#about p.mail{text-wrap:balance}
@@ -175,6 +175,12 @@ body[data-panel="words"] #box,body[data-panel="cpanel"] #box,body[data-panel="vp
 #sbody textarea{resize:vertical;min-height:140px}
 .srow{display:flex;gap:14px;align-items:center;margin-top:8px}.srow a{font-size:13px;color:var(--ac)}
 body[data-panel="spanel"] #box{z-index:1100}
+
+/* wheel zoom buttons and calculation view */
+#czb{position:absolute;right:8px;bottom:8px;display:flex;gap:6px}#czb button{min-width:36px;height:36px}
+#cexpl{flex:1;overflow:auto;padding:12px 16px}#cexpl[hidden],#cbody[hidden]{display:none}
+#cexpl .ex{max-width:900px}#cexpl h4{margin:16px 0 4px}#cexpl p,#cexpl li{line-height:1.45}
+#cexpl .tw{overflow-x:auto}#cexpl table{border-collapse:collapse;font-size:13px;min-width:560px}#cexpl th,#cexpl td{border-bottom:1px solid var(--ln);padding:4px 8px;text-align:left;vertical-align:top}
 </style>
 </head>
 <body>
@@ -189,7 +195,7 @@ body[data-panel="spanel"] #box{z-index:1100}
 <section id="tree" class="pnl" aria-label="Language tree"><header><input id="tq" type="search" placeholder="Search the language tree"><div id="tnav"><button id="tup" aria-label="Previous match" title="Previous match"><i class="tri up"></i></button><button id="tdn" aria-label="Next match" title="Next match"><i class="tri dn"></i></button></div><span id="tcnt" class="cnt" aria-live="polite">0/0</span><div id="tec"><button id="te" title="Open every branch">Expand all</button><button id="tf" title="Close every branch">Collapse all</button></div><button id="tx">Close</button></header><div id="tw"><div id="tc"></div></div></section>
 <section id="words" class="pnl" aria-label="Words"><header><b>Words</b><span class="mu" id="wh">The map behind this page shows the selected word.</span><button id="wx">Close</button></header>
  <div id="wb"><div id="wleft"><input id="wq" type="search" placeholder="Search words" aria-label="Search words"><nav id="wsec" aria-label="Sections"></nav></div><div id="wmain"><div id="wsel"><select id="wsl" aria-label="Word"></select></div><div id="wcols"><div id="wcl"></div><div id="wet"></div></div></div></div></section>
-<section id="cpanel" class="pnl" aria-label="Distance"><header><div class="grp" id="cm"><button data-m="i">Individual</button><button data-m="a">Wheel (UPGMA)</button><button data-m="h">Heat map</button></div><span class="mu" id="chint"></span><button id="cx">Close</button></header><div id="cbody"></div></section>
+<section id="cpanel" class="pnl" aria-label="Distance"><header><div class="grp" id="cm"><button data-m="i">Individual</button><button data-m="a">Wheel (UPGMA)</button><button data-m="h">Heat map</button></div><span class="mu" id="chint"></span><button id="cexp" hidden>How it’s calculated</button><button id="cx">Close</button></header><div id="cbody"></div><div id="cexpl" hidden></div></section>
 <section id="vpanel" class="pnl" aria-label="Vote"><header><b>Vote</b><span class="mu" id="vhint">Vote for the languages and words you want added next.</span><button id="vx">Close</button></header>
  <div id="vbody">
   <div class="vcol" id="vin"><h3>Language, branch, family or dialect</h3><div class="combo"><input id="vls" type="search" placeholder="Type to search…" autocomplete="off" aria-label="Language to vote for"><ul class="vsug" id="vlsl" hidden></ul></div><button id="vsl">Submit</button><p class="mu vmsg" id="vml"></p>
@@ -1393,26 +1399,38 @@ window.WORDDATA2={
 }
 };
 </script><script>// WORDDATA3: generated from data/words-input.txt by tools/import_words.js. Do not edit by hand.
-window.WORDDATA3={"animals/dog":{"clusters":{"H":{"lang":"Proto-Slavic","form":"*pь̀sъ"}},
-"entries":[["nene1249","вэ̇ʼ","A",[["Proto-Tocharian","*kwän-"],["Proto-Samoyedic","*wën",1]],0,["https://en.wiktionary.org/wiki/Reconstruction:Proto-Samoyedic/w%C3%ABn","Wiktionary: вэ̇ʼ (wėh) (Tundra Nenets); listed under Proto-Samoyedic *wën, itself taken from Proto-Tocharian (partial)"]],["poli1260","pies","H",[["Old Polish","pies"]],0,["https://en.wiktionary.org/wiki/pies","Wiktionary: pies (Polish)"]],["bese1243","pə̑nə̑","F",[],0,["https://www.academia.edu/11978747/%D0%A2%D1%8E%D1%80%D0%BA%D1%81%D0%BA%D0%B8%D0%B5-%D0%B7%D0%B0%D0%B8%D0%BC%D1%81%D1%82%D0%B2%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D1%8F-%D1%80%D0%B0%D0%B7%D0%BD%D1%8B%D1%85-%D0%BF%D0%B5%D1%80%D0%B8%D0%BE%D0%B4%D0%BE%D0%B2-%D0%B2-%D0%B1%D0%B5%D1%81%D0%B5%D1%80%D0%BC%D1%8F%D0%BD%D1%81%D0%BA%D0%BE%D0%BC-%D0%B4%D0%B8%D0%B0%D0%BB%D0%B5%D0%BA%D1%82%D0%B5-%D1%83%D0%B4%D0%BC%D1%83%D1%80%D1%82%D1%81%D0%BA%D0%BE%D0%B3%D0%BE-%D1%8F%D0%B7%D1%8B%D0%BA%D0%B0","Basic vocabulary of the Besermyan dialect, section 3.1: pə̑nə̑"]],["moks1248","пине","F",[["Proto-Mordvinic","*pińə"]],0,["https://opossvm.ru/wp-content/uploads/2025/06/%D0%A0%D1%83%D1%81%D1%81%D0%BA%D0%BE-%D0%BC%D0%BE%D0%BA%D1%88%D0%B0%D0%BD%D1%81%D0%BA%D0%B8%D0%B9-%D1%81%D0%BB%D0%BE%D0%B2%D0%B0%D1%80%D1%8C-%E2%80%94-%D0%A9%D0%B0%D0%BD%D0%BA%D0%B8%D0%BD%D0%B0-%D0%98.-%D0%92.pdf","Russian–Moksha dictionary (Shchankina): пине (pine); etymology not established there"]],["cris1238","câne","A",[["Latin","canis"]],0,["https://lingv.ro/wp-content/uploads/2024/12/1-Limba-romana-la-nivel-dialectal.pdf","Limba română la nivel dialectal: câne kept in the north-western varieties"]]]},
+window.WORDDATA3={"animals/dog":{"clusters":{"H":{"lang":"Proto-Slavic","form":"*pь̀sъ"},
+"I":{"lang":"Proto-Indo-European","form":"*(s)kewH-"},
+"J":{"lang":"Old Norse","form":"gagarr"}},
+"entries":[["nene1249","вэ̇ʼ","A",[["Proto-Tocharian","*kwän-"],["Proto-Samoyedic","*wën",1]],0,["https://en.wiktionary.org/wiki/Reconstruction:Proto-Samoyedic/w%C3%ABn","Wiktionary: вэ̇ʼ (wėh) (Tundra Nenets); listed under Proto-Samoyedic *wën, itself taken from Proto-Tocharian (partial)"]],["poli1260","pies","H",[["Old Polish","pies"]],0,["https://en.wiktionary.org/wiki/pies","Wiktionary: pies (Polish)"]],["bese1243","pə̑nə̑","F",[],0,["https://www.academia.edu/11978747/%D0%A2%D1%8E%D1%80%D0%BA%D1%81%D0%BA%D0%B8%D0%B5-%D0%B7%D0%B0%D0%B8%D0%BC%D1%81%D1%82%D0%B2%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D1%8F-%D1%80%D0%B0%D0%B7%D0%BD%D1%8B%D1%85-%D0%BF%D0%B5%D1%80%D0%B8%D0%BE%D0%B4%D0%BE%D0%B2-%D0%B2-%D0%B1%D0%B5%D1%81%D0%B5%D1%80%D0%BC%D1%8F%D0%BD%D1%81%D0%BA%D0%BE%D0%BC-%D0%B4%D0%B8%D0%B0%D0%BB%D0%B5%D0%BA%D1%82%D0%B5-%D1%83%D0%B4%D0%BC%D1%83%D1%80%D1%82%D1%81%D0%BA%D0%BE%D0%B3%D0%BE-%D1%8F%D0%B7%D1%8B%D0%BA%D0%B0","Basic vocabulary of the Besermyan dialect, section 3.1: pə̑nə̑"]],["moks1248","пине","F",[["Proto-Mordvinic","*pińə"]],0,["https://opossvm.ru/wp-content/uploads/2025/06/%D0%A0%D1%83%D1%81%D1%81%D0%BA%D0%BE-%D0%BC%D0%BE%D0%BA%D1%88%D0%B0%D0%BD%D1%81%D0%BA%D0%B8%D0%B9-%D1%81%D0%BB%D0%BE%D0%B2%D0%B0%D1%80%D1%8C-%E2%80%94-%D0%A9%D0%B0%D0%BD%D0%BA%D0%B8%D0%BD%D0%B0-%D0%98.-%D0%92.pdf","Russian–Moksha dictionary (Shchankina): пине (pine); etymology not established there"]],["cris1238","câne","A",[["Latin","canis"]],0,["https://lingv.ro/wp-content/uploads/2024/12/1-Limba-romana-la-nivel-dialectal.pdf","Limba română la nivel dialectal: câne kept in the north-western varieties"]],["west2392","пи","F",[["Proto-Mari","*pi"]],0,["https://en.wiktionary.org/wiki/Reconstruction:Proto-Uralic/pen%C3%A4","Wiktionary: пи (pi) (Western Mari); descendant of Proto-Uralic *penä, meaning confirmed by Hill Mari grammar (partial)"]],["cypr1249","σ̆σ̆ύλλος","I",[["Ancient Greek","σκύλαξ"],["Medieval Greek","σκύλος"]],0,["https://iecor.clld.org/cognatesets/1470","IE-CoR: σ̆σ̆ύλλος (ššýllos) (Cypriot Greek)"]],["cypr1249","σύλλος","I",[["Ancient Greek","σκύλαξ"],["Medieval Greek","σύλλος"]],0,["https://pyli.greeklanguage.gr/mesaioniki-elliniki-glossa/analytiko-lexiko-kriara?tab=2&vr=%CE%A1%CE%B9%CE%BC.+%CE%BA%CF%8C%CF%81.+V","Medieval Greek dictionary (Kriaras): σύλλος, historical Cypriot form"]],["aspr1238","sciddho","I",[["Ancient Greek","σκύλαξ"],["Hellenistic Greek","σκύλος"]],0,["https://www.academia.edu/40512016/Changing_alignments_in_the_Greek_of_southern_Italy","Greko (Calabrian Greek) o sciddho, masculine; the chain is supported by Greek cognates, not a direct etymology of the local form (partial)"]],["aspr1238","sciddhì","I",[["Ancient Greek","σκύλαξ"],["Hellenistic Greek","σκύλος"]],0,["https://www.grecosuditalia.it/SiteGramm_nov2020/inc/gram_creer_page.inc.php?++++++dossier=morfologia&++++++fichier=442_gram_morf_pron_relativi_dimo.inc","Greko to sciddhì, the neuter form (partial)"]],["mode1248","σκύλος","I",[["Medieval Greek","σκύλος"]],0,["https://en.wiktionary.org/wiki/%CF%83%CE%BA%CF%8D%CE%BB%CE%BF%CF%82","Wiktionary: σκύλος (skýlos) (Modern Greek), masculine"]],["conn1243","madadh","E",[["Middle Irish","matad"]],0,["https://en.wiktionary.org/wiki/madadh","Wiktionary: madadh (Connacht; also Ulster, which has no map area here)"]],["iris1253","gadhar","J",[["Old Irish","gagar",1],["Middle Irish","gadar"]],0,["https://en.wiktionary.org/wiki/gadhar","Wiktionary: gadhar (Irish), masculine; from Old Norse gagarr"]],["iris1253","madadh","E",[["Middle Irish","matad"]],0,["https://en.wiktionary.org/wiki/madadh","Wiktionary: madadh (Irish), masculine"]],["kash1274","pies","H",[],0,["https://en.wiktionary.org/wiki/pies","Wiktionary: pies (Kashubian), masculine"]],["sile1253","pies","H",[["Old Polish","pies"]],0,["https://en.wiktionary.org/wiki/pies","Wiktionary: pies (Silesian), masculine"]]]},
 "animals/wolf":{"clusters":{"H":{"lang":"Proto-Samoyedic","form":"*sårmå"},
-"I":{"lang":"Proto-Permic","form":"*kȯin"}},
-"entries":[["nene1249","сармик","H",[],0,["https://en.wiktionary.org/wiki/%D1%81%D0%B0%D1%80%D0%BC%D0%B8%D0%BA","Wiktionary: сармик (sarmyik°) (Tundra Nenets)"]],["poli1260","wilk","A",[["Proto-Slavic","*vь̑lkъ"],["Old Polish","wilk"]],0,["https://en.wiktionary.org/wiki/wilk","Wiktionary: wilk (Polish)"]],["udmu1245","кион","I",[],0,["https://en.wiktionary.org/wiki/%D0%BA%D0%B8%D0%BE%D0%BD","Wiktionary: кион (kion) (Udmurt); etymology uncertain"]],["bese1243","киён","I",[],0,["https://en.wiktionary.org/wiki/%D0%BA%D0%B8%D0%BE%D0%BD","Wiktionary: киён (kijon) (Beserman)"]],["moks1248","врьгаз","G",[],0,["https://kaikki.org/dictionary/Moksha/meaning/%D0%B2/%D0%B2%D1%80/%D0%B2%D1%80%D1%8C%D0%B3%D0%B0%D0%B7.html","Kaikki (Wiktionary data): врьгаз (vŕgaz) (Moksha), Iranian loanword"]]]},
+"I":{"lang":"Proto-Permic","form":"*kȯin"},
+"J":{"lang":"Proto-Turkic","form":"*bȫrü"},
+"K":{"lang":"Chuvash","form":"кашкӑр"},
+"L":{"lang":"Mariupol Greek","form":"dʒ anavár"},
+"M":{"lang":"Old Irish","form":"fáel"},
+"N":{"lang":"Proto-Indo-European","form":"*ḱwṓ"}},
+"entries":[["nene1249","сармик","H",[],0,["https://en.wiktionary.org/wiki/%D1%81%D0%B0%D1%80%D0%BC%D0%B8%D0%BA","Wiktionary: сармик (sarmyik°) (Tundra Nenets)"]],["poli1260","wilk","A",[["Proto-Slavic","*vь̑lkъ"],["Old Polish","wilk"]],0,["https://en.wiktionary.org/wiki/wilk","Wiktionary: wilk (Polish)"]],["udmu1245","кион","I",[],0,["https://en.wiktionary.org/wiki/%D0%BA%D0%B8%D0%BE%D0%BD","Wiktionary: кион (kion) (Udmurt); etymology uncertain"]],["bese1243","киён","I",[],0,["https://en.wiktionary.org/wiki/%D0%BA%D0%B8%D0%BE%D0%BD","Wiktionary: киён (kijon) (Beserman)"]],["moks1248","врьгаз","G",[],0,["https://kaikki.org/dictionary/Moksha/meaning/%D0%B2/%D0%B2%D1%80/%D0%B2%D1%80%D1%8C%D0%B3%D0%B0%D0%B7.html","Kaikki (Wiktionary data): врьгаз (vŕgaz) (Moksha), Iranian loanword"]],["west2392","пирӹ","J",[],1,["https://en.wiktionary.org/wiki/%D0%BF%D0%B8%D1%80%D3%B9","Wiktionary: пирӹ (pirÿ) (Western Mari); Turkic loanword, the source does not name the intermediary language"]],["east2328","пире","J",[["Volga Bulgar","*pirǝ"]],1,["https://en.wiktionary.org/wiki/%D0%BF%D0%B8%D1%80%D3%B9","Wiktionary: пире (pire) (Eastern Meadow Mari); Turkic origin via Volga Bulgar is a comparative proposal (partial)"]],["chuv1255","кашкӑр","K",[],0,["https://en.wiktionary.org/wiki/%D0%BA%D0%B0%D1%88%D0%BA%D3%91%D1%80","Wiktionary: кашкӑр (kaškăr) (Chuvash); cognate with Kazakh қасқыр, root not established"]],["mode1248","λύκος","A",[["Proto-Hellenic","*lúkos"],["Ancient Greek","λύκος"]],0,["https://en.wiktionary.org/wiki/%CE%BB%CF%8D%CE%BA%CE%BF%CF%82","Wiktionary: λύκος (lýkos) (Modern Greek), masculine"]],["mari1411","dʒ anavár","L",[],0,["https://www.mdpi.com/2226-471X/7/3/174","MDPI Languages 7(3): dʒ anavár ‘wolf’ (Azov / Mariupol Greek)"]],["aspr1238","liko","A",[["Ancient Greek","λύκος"]],0,["https://www.academia.edu/40512016/Changing_alignments_in_the_Greek_of_southern_Italy","Greko (Calabrian Greek) o liko"]],["apul1237","liko","A",[["Ancient Greek","λύκος"]],0,["https://www.academia.edu/40512016/Changing_alignments_in_the_Greek_of_southern_Italy","Griko (Apulian Greek) o liko"]],["slav1254","vuk","A",[["Proto-Slavic","*vь̑lkъ"],["Serbo-Croatian","vuk"]],1,["https://en.wiktionary.org/wiki/vuk","Wiktionary: vuk (Slavomolisano), masculine; the source names Serbo-Croatian as the source"]],["logu1236","lupu","A",[["Latin","lupus"],["Italian","lupo"]],1,["https://en.wiktionary.org/wiki/lupu","Wiktionary: lupu (Logudorese Sardinian); Sardinian entry, subvariety not specified (partial)"]],["kash1274","wilk","A",[["Proto-Slavic","*vь̑lkъ"]],0,["https://en.wiktionary.org/wiki/wilk","Wiktionary: wilk (Kashubian), masculine"]],["sile1253","wilk","A",[["Proto-Balto-Slavic","*wilkás"],["Proto-Slavic","*vь̑lkъ"],["Old Polish","wilk"]],0,["https://en.wiktionary.org/wiki/wilk","Wiktionary: wilk (Silesian), inherited from Old Polish"]],["iris1253","faolchú","M",[["Middle Irish","fáelchú"]],0,["https://en.wiktionary.org/wiki/faolch%C3%BA","Wiktionary: faolchú (Irish), masculine"]],["iris1253","cú allta","N",[["Proto-Celtic","*kū"],["Old Irish","cú"]],0,["https://en.wiktionary.org/wiki/c%C3%BA_allta","Wiktionary: cú allta (Irish), literally \"wild dog\""]],["iris1253","madra alla","F",[],0,["https://en.wiktionary.org/wiki/madra_alla","Wiktionary: madra alla (Irish), masculine, \"wild dog\""]],["iris1253","madra allta","F",[],0,["https://en.wiktionary.org/wiki/madra_allta","Wiktionary: madra allta (Irish), masculine, \"wild dog\""]],["manx1243","moddey oaldey","F",[],0,["https://en.wiktionary.org/wiki/moddey_oaldey","Wiktionary: moddey oaldey (Manx), compound meaning \"wild dog\" (partial)"]],["scot1245","faol","M",[],0,["https://en.wiktionary.org/wiki/madadh-allaidh","Wiktionary: faol (Scottish Gaelic), synonym of madadh-allaidh (partial)"]],["scot1245","madadh-gul","F",[],0,["https://en.wiktionary.org/wiki/madadh-allaidh","Wiktionary: madadh-gul (Scottish Gaelic), synonym of madadh-allaidh (partial)"]],["scot1245","madadh-mór","F",[],0,["https://en.wiktionary.org/wiki/madadh-allaidh","Wiktionary: madadh-mór (Scottish Gaelic), synonym of madadh-allaidh (partial)"]],["scot1245","cù-allaidh","N",[["Proto-Celtic","*kū"],["Old Irish","cú"],["Scottish Gaelic","cù"]],0,["https://en.wiktionary.org/wiki/c%C3%B9","Wiktionary: cù-allaidh (Scottish Gaelic), derived term meaning wolf (partial)"]],["scot1245","cù-choille","N",[["Proto-Celtic","*kū"],["Old Irish","cú"],["Scottish Gaelic","cù"]],0,["https://en.wiktionary.org/wiki/c%C3%B9","Wiktionary: cù-choille (Scottish Gaelic), derived term meaning wolf (partial)"]],["scot1245","cù-faol","N",[["Proto-Celtic","*kū"],["Old Irish","cú"],["Scottish Gaelic","cù"]],0,["https://en.wiktionary.org/wiki/c%C3%B9","Wiktionary: cù-faol (Scottish Gaelic), derived term meaning wolf (partial)"]],["scot1245","cù-fàsach","N",[["Proto-Celtic","*kū"],["Old Irish","cú"],["Scottish Gaelic","cù"]],0,["https://en.wiktionary.org/wiki/c%C3%B9","Wiktionary: cù-fàsach (Scottish Gaelic), derived term meaning wolf (partial)"]],["scot1245","cù-fàsaich","N",[["Proto-Celtic","*kū"],["Old Irish","cú"],["Scottish Gaelic","cù"]],0,["https://en.wiktionary.org/wiki/c%C3%B9","Wiktionary: cù-fàsaich (Scottish Gaelic), derived term meaning wolf (partial)"]],["scot1245","cù-gearr","N",[["Proto-Celtic","*kū"],["Old Irish","cú"],["Scottish Gaelic","cù"]],0,["https://en.wiktionary.org/wiki/c%C3%B9","Wiktionary: cù-gearr (Scottish Gaelic), derived term meaning wolf (partial)"]]]},
 "animals/horse":{"clusters":{"I":{"lang":"Old Turkic","form":"*yuntā"},
-"J":{"lang":"Proto-Slavic","form":"*kòňь"}},
-"entries":[["nene1249","юно","I",[["Proto-Samoyedic","*juntă",1]],0,["https://minlang.iling-ran.ru/en/node/150","Minlang database: юно (yuno) (Tundra Nenets), also recorded as юна (yuna)"]],["poli1260","koń","J",[["Old Polish","koń"]],0,["https://en.wiktionary.org/wiki/ko%C5%84","Wiktionary: koń (Polish)"]],["pl-gp-s","kłyń","J",[],0,["https://en.wiktionary.org/wiki/ko%C5%84","Wiktionary: kłyń (Southern Greater Poland)"]],["pl-lp-kra","kuń","J",[],0,["https://en.wiktionary.org/wiki/ko%C5%84","Wiktionary: kuń (Western Kraków)"]],["pl-lp-ekr","kuń","J",[],0,["https://en.wiktionary.org/wiki/ko%C5%84","Wiktionary: kuń (Eastern Kraków)"]],["pl-lp-las","kuń","J",[],0,["https://en.wiktionary.org/wiki/ko%C5%84","Wiktionary: kuń (Lasovia)"]],["pl-lp-las","kóń","J",[],0,["https://en.wiktionary.org/wiki/ko%C5%84","Wiktionary: kóń (Lasovia, Tarnobrzeg and Nisko counties)"]],["pl-gp-kuj","koń","J",[],0,["https://en.wiktionary.org/wiki/ko%C5%84","Wiktionary: koń (Kuyavia, Lubraniec)"]],["pl-mz-nea","koń","J",[],0,["https://en.wiktionary.org/wiki/ko%C5%84","Wiktionary: koń (Near Masovian, Jagodne)"]],["pl-gp-c","koniami","J",[],0,["https://en.wiktionary.org/wiki/ko%C5%84","Wiktionary: koniami (instrumental plural) (Central Greater Poland, Ostrów Wielkopolski and Ołobok)"]],["pl-mz-mas","koniami","J",[],0,["https://en.wiktionary.org/wiki/ko%C5%84","Wiktionary: koniami (instrumental plural) (Masuria)"]],["pl-lp-kra","koniami","J",[],0,["https://en.wiktionary.org/wiki/ko%C5%84","Wiktionary: koniami (instrumental plural) (Western Kraków, Siedlec Duży)"]],["pl-gp-c","koniumi","J",[],0,["https://en.wiktionary.org/wiki/ko%C5%84","Wiktionary: koniumi (instrumental plural) (Central Greater Poland, Mielżyn)"]],["pl-gp-e","kóniami","J",[],0,["https://en.wiktionary.org/wiki/ko%C5%84","Wiktionary: kóniami (instrumental plural) (Eastern Greater Poland, Szołajdy)"]]]},
+"J":{"lang":"Proto-Slavic","form":"*kòňь"},
+"K":{"lang":"Cypriot Greek","form":"άππαρος"},
+"L":{"lang":"Arabic","form":"kadīf"}},
+"entries":[["nene1249","юно","I",[["Proto-Samoyedic","*juntă",1]],0,["https://minlang.iling-ran.ru/en/node/150","Minlang database: юно (yuno) (Tundra Nenets), also recorded as юна (yuna)"]],["poli1260","koń","J",[["Old Polish","koń"]],0,["https://en.wiktionary.org/wiki/ko%C5%84","Wiktionary: koń (Polish)"]],["pl-gp-s","kłyń","J",[],0,["https://en.wiktionary.org/wiki/ko%C5%84","Wiktionary: kłyń (Southern Greater Poland)"]],["pl-lp-kra","kuń","J",[],0,["https://en.wiktionary.org/wiki/ko%C5%84","Wiktionary: kuń (Western Kraków)"]],["pl-lp-ekr","kuń","J",[],0,["https://en.wiktionary.org/wiki/ko%C5%84","Wiktionary: kuń (Eastern Kraków)"]],["pl-lp-las","kuń","J",[],0,["https://en.wiktionary.org/wiki/ko%C5%84","Wiktionary: kuń (Lasovia)"]],["pl-lp-las","kóń","J",[],0,["https://en.wiktionary.org/wiki/ko%C5%84","Wiktionary: kóń (Lasovia, Tarnobrzeg and Nisko counties)"]],["pl-gp-kuj","koń","J",[],0,["https://en.wiktionary.org/wiki/ko%C5%84","Wiktionary: koń (Kuyavia, Lubraniec)"]],["pl-mz-nea","koń","J",[],0,["https://en.wiktionary.org/wiki/ko%C5%84","Wiktionary: koń (Near Masovian, Jagodne)"]],["pl-gp-c","koniami","J",[],0,["https://en.wiktionary.org/wiki/ko%C5%84","Wiktionary: koniami (instrumental plural) (Central Greater Poland, Ostrów Wielkopolski and Ołobok)"]],["pl-mz-mas","koniami","J",[],0,["https://en.wiktionary.org/wiki/ko%C5%84","Wiktionary: koniami (instrumental plural) (Masuria)"]],["pl-lp-kra","koniami","J",[],0,["https://en.wiktionary.org/wiki/ko%C5%84","Wiktionary: koniami (instrumental plural) (Western Kraków, Siedlec Duży)"]],["pl-gp-c","koniumi","J",[],0,["https://en.wiktionary.org/wiki/ko%C5%84","Wiktionary: koniumi (instrumental plural) (Central Greater Poland, Mielżyn)"]],["pl-gp-e","kóniami","J",[],0,["https://en.wiktionary.org/wiki/ko%C5%84","Wiktionary: kóniami (instrumental plural) (Eastern Greater Poland, Szołajdy)"]],["istr1245","că","A",[],0,["https://www.diacronia.ro/ro/indexing/details/A26357/pdf#page=4","Diacronia: că (Istro-Romanian)"]],["cypr1249","άππαρος","K",[],0,["https://en.wiktionary.org/wiki/%CE%AC%CF%80%CF%80%CE%B1%CF%81%CE%BF%CF%82","Wiktionary: άππαρος (ápparos), the Cyprus form of άλογο; etymology not given (partial)"]],["cypr1248","ydi:f","L",[],0,["https://geolinguistics.sakura.ne.jp/Monograph/SiG-mono3-LAAA-1-ebook.pdf","Cypriot Arabic ydi:f, reported as derived from kadi:f, Classical Arabic \"cart horse\""]]]},
 "animals/cat":{"clusters":{"A":{"lang":"Tundra Nenets","form":"хоска"},
 "B":{"lang":"Late Latin","form":"cattus"},
 "C":{"lang":"Romanian","form":"mâță"},
-"D":{"lang":"Romanian","form":"pisică"}},
-"entries":[["nene1249","хоска","A",[],0,["https://langmaps.com/en/wordmap/yrk","LangMaps: хоска (xoska) (Tundra Nenets); etymology not given"]],["poli1260","kot","B",[["Proto-Slavic","*kotъ"]],0,["https://en.wiktionary.org/wiki/kot","Wiktionary: kot (Polish), general term"]],["poli1260","kotka","B",[["Proto-Slavic","*kotъ"]],0,["https://en.wiktionary.org/wiki/kotka","Wiktionary: kotka (Polish), feminine equivalent, also a diminutive"]],["roma1327","mâță","C",[],0,["https://en.wiktionary.org/wiki/pisic%C4%83","Wiktionary: mâță (Romanian), listed as a synonym on the pisică page"]],["roma1327","pisică","D",[],0,["https://en.wiktionary.org/wiki/pisic%C4%83","Wiktionary: pisică (Romanian), pis + -ică; general term"]],["roma1327","cotoi","B",[],0,["https://en.wiktionary.org/wiki/cotoi","Wiktionary: cotoi (Romanian), tomcat; Late Latin cattus proposed as the origin"]]]},
-"drinks/water":{"clusters":{"H":{"lang":"Proto-Indo-European","form":"*wódr̥"}},
-"entries":[["nene1249","иˮ","F",[["Proto-Samoyedic","*wet"]],0,["https://en.wiktionary.org/wiki/%D0%B8%CB%AE","Wiktionary: иˮ (yiq) (Tundra Nenets)"]],["poli1260","woda","H",[["Proto-Balto-Slavic","*wandō"],["Proto-Slavic","*voda"],["Old Polish","woda"]],0,["https://en.wiktionary.org/wiki/woda","Wiktionary: woda (Polish)"]],["pl-mz-far","oda","H",[],0,["https://en.wiktionary.org/wiki/woda","Wiktionary: oda (Far Masovian, Ciechanów)"]],["pl-gp-e","ôda","H",[],0,["https://en.wiktionary.org/wiki/woda","Wiktionary: ôda (Eastern Greater Poland, Sompolno)"]]]},
-"drinks/wine":{"clusters":{"E":{"lang":"Tundra Nenets","form":"сярка"}},
-"entries":[["nene1249","сярка","E",[],0,["https://moodle.kubsu.ru/pluginfile.php/26662/mod_folder/content/0/Nikolaeva%2C%20I.%20%282014%29%20A%20Grammar%20of%20Tundra%20Nenets.pdf","Nikolaeva, A Grammar of Tundra Nenets (2014): сярка (sʹarka), also means alcohol"]],["poli1260","wino","A",[["Latin","vīnum"],["Proto-Slavic","*vino",1],["Old Polish","wino"]],0,["https://en.wiktionary.org/wiki/wino","Wiktionary: wino (Polish), through Proto-Slavic, ultimately from Latin"]],["pl-gp-kuj","winno","A",[],0,["https://en.wiktionary.org/wiki/wino","Wiktionary: winno (Kuyavia)"]],["mara1372","zin","A",[["Latin","vīnum"]],0,["https://www.promacedonia.org/rs/rs1_3.pdf","Maramureș sub-dialect: v became z (sin = fin, zin = vin)"]]]},
+"D":{"lang":"Romanian","form":"pisică"},
+"E":{"lang":"Istro-Romanian","form":"macică"}},
+"entries":[["nene1249","хоска","A",[],0,["https://langmaps.com/en/wordmap/yrk","LangMaps: хоска (xoska) (Tundra Nenets); etymology not given"]],["poli1260","kot","B",[["Proto-Slavic","*kotъ"]],0,["https://en.wiktionary.org/wiki/kot","Wiktionary: kot (Polish), general term"]],["poli1260","kotka","B",[["Proto-Slavic","*kotъ"]],0,["https://en.wiktionary.org/wiki/kotka","Wiktionary: kotka (Polish), feminine equivalent, also a diminutive"]],["roma1327","mâță","C",[],0,["https://en.wiktionary.org/wiki/pisic%C4%83","Wiktionary: mâță (Romanian), listed as a synonym on the pisică page"]],["roma1327","pisică","D",[],0,["https://en.wiktionary.org/wiki/pisic%C4%83","Wiktionary: pisică (Romanian), pis + -ică; general term"]],["roma1327","cotoi","B",[],0,["https://en.wiktionary.org/wiki/cotoi","Wiktionary: cotoi (Romanian), tomcat; Late Latin cattus proposed as the origin"]],["corn1251","kath","B",[["Proto-Celtic","*kattā"],["Proto-Brythonic","*kaθ"],["Old Cornish","kat"]],0,["https://en.wiktionary.org/wiki/kath","Wiktionary: kath (Cornish), feminine; cath is an alternative spelling"]],["istr1245","macică","E",[],0,["https://www.diacronia.ro/en/indexing/details/V4005/pdf#page=10","Diacronia: macică (Istro-Romanian), mentioned in passing; etymology not established (partial)"]],["cypr1249","κάττα","B",[],1,["https://el.wiktionary.org/wiki/%CE%BA%CE%AC%CF%84%CF%84%CE%B1","Greek Wiktionary: κάττα (kátta) (Cypriot Greek), feminine"]],["megl1237","mață","C",[],0,["https://www.oeaw.ac.at/fileadmin/kommissionen/vanishinglanguages/Collections/Meglen_Vlach/Bibliography_pdfs/Papahagi_P._1902_-_Megleno-romanii.pdf","Papahagi, Megleno-românii (1902): mață, expressive origin, uncertain (partial)"]]]},
+"drinks/water":{"clusters":{"H":{"lang":"Proto-Indo-European","form":"*wódr̥"},
+"I":{"lang":"Ancient Greek","form":"νεαρός"}},
+"entries":[["nene1249","иˮ","F",[["Proto-Samoyedic","*wet"]],0,["https://en.wiktionary.org/wiki/%D0%B8%CB%AE","Wiktionary: иˮ (yiq) (Tundra Nenets)"]],["poli1260","woda","H",[["Proto-Balto-Slavic","*wandō"],["Proto-Slavic","*voda"],["Old Polish","woda"]],0,["https://en.wiktionary.org/wiki/woda","Wiktionary: woda (Polish)"]],["pl-mz-far","oda","H",[],0,["https://en.wiktionary.org/wiki/woda","Wiktionary: oda (Far Masovian, Ciechanów)"]],["pl-gp-e","ôda","H",[],0,["https://en.wiktionary.org/wiki/woda","Wiktionary: ôda (Eastern Greater Poland, Sompolno)"]],["cypr1249","νερόν","I",[["Koine Greek","νηρόν"],["Medieval Greek","νερό(ν)"]],0,["https://www.cyprusfoodmuseum.com/sylloges/trofima/neroto","Cyprus Food Museum: νερόν (nerón) (Cypriot Greek)"]],["roma1240","νερό","I",[["Ancient Greek","νηρός"],["Koine Greek","νηρόν"],["Medieval Greek","νερό(ν)"]],0,["https://en.wiktionary.org/wiki/%CE%BD%CE%B5%CF%81%CF%8C","Wiktionary: νερό (neró) (Romano-Greek), neuter; from the expression for fresh water"]],["slav1254","voda","H",[["Proto-Slavic","*voda"],["Serbo-Croatian","voda"]],1,["https://en.wiktionary.org/wiki/voda","Wiktionary: voda (Slavomolisano), from Serbo-Croatian (partial)"]]]},
+"drinks/wine":{"clusters":{"E":{"lang":"Tundra Nenets","form":"сярка"},
+"F":{"lang":"Ancient Greek","form":"κρᾶσις"}},
+"entries":[["nene1249","сярка","E",[],0,["https://moodle.kubsu.ru/pluginfile.php/26662/mod_folder/content/0/Nikolaeva%2C%20I.%20%282014%29%20A%20Grammar%20of%20Tundra%20Nenets.pdf","Nikolaeva, A Grammar of Tundra Nenets (2014): сярка (sʹarka), also means alcohol"]],["poli1260","wino","A",[["Latin","vīnum"],["Proto-Slavic","*vino",1],["Old Polish","wino"]],0,["https://en.wiktionary.org/wiki/wino","Wiktionary: wino (Polish), through Proto-Slavic, ultimately from Latin"]],["pl-gp-kuj","winno","A",[],0,["https://en.wiktionary.org/wiki/wino","Wiktionary: winno (Kuyavia)"]],["mara1372","zin","A",[["Latin","vīnum"]],0,["https://www.promacedonia.org/rs/rs1_3.pdf","Maramureș sub-dialect: v became z (sin = fin, zin = vin)"]],["cypr1249","κρασίν","F",[["Medieval Greek","κρασίον"]],0,["https://www.cyprusfoodmuseum.com/en/sylloges/trofima/cypriot-wine-5500-year-old-tradition","Cyprus Food Museum: κρασίν (krasín) (Cypriot Greek); οἶνος is also attested in religious vocabulary"]],["slav1254","vino","A",[],1,["https://www.uni-konstanz.de/FuF/Philo/Sprachwiss/slavistik/acqua/Resetar_Libro_completo1.pdf","Reštar, Slavomolisano: vín(o), corresponds to Italian vino"]]]},
 "drinks/milk":{"clusters":{"A":{"lang":"Tundra Nenets","form":"ŋamę"},
 "B":{"lang":"Proto-Indo-European","form":"*melg-"}},
-"entries":[["nene1249","ŋamę","A",[],0,["https://ojs.utlib.ee/index.php/jeful/article/download/jeful.2020.11.2.08/11956","JEFUL 2020: ŋamę (Tundra Nenets), also means breast"]],["poli1260","mleko","B",[["Proto-Slavic","*melko"]],0,["https://pl.wiktionary.org/wiki/mleko","Polish Wiktionary: mleko; another etymology derives it from Proto-Slavic *mlknǫti"]],["sl-s-cie","mlyko","B",[],0,["https://pl.wiktionary.org/wiki/mleko","Polish Wiktionary: mlyko (Cieszyn Silesia)"]]]},
+"entries":[["nene1249","ŋamę","A",[],0,["https://ojs.utlib.ee/index.php/jeful/article/download/jeful.2020.11.2.08/11956","JEFUL 2020: ŋamę (Tundra Nenets), also means breast"]],["poli1260","mleko","B",[["Proto-Slavic","*melko"]],0,["https://pl.wiktionary.org/wiki/mleko","Polish Wiktionary: mleko; another etymology derives it from Proto-Slavic *mlknǫti"]],["sl-s-cie","mlyko","B",[],0,["https://pl.wiktionary.org/wiki/mleko","Polish Wiktionary: mlyko (Cieszyn Silesia)"]],["slav1254","mblika","B",[["Proto-Slavic","*melko"],["Serbo-Croatian","mliko"]],1,["https://en.wiktionary.org/wiki/mblika","Wiktionary: mblika (Slavomolisano), masculine; from Serbo-Croatian"]]]},
 "drinks/tea":{"clusters":{"A":{"lang":"Tundra Nenets","form":"сʹай°"},
 "B":{"lang":"Hokkien","form":"茶 (tê)"}},
 "entries":[["nene1249","сʹай°","A",[],0,["https://moodle.kubsu.ru/pluginfile.php/26662/mod_folder/content/0/Nikolaeva%2C%20I.%20%282014%29%20A%20Grammar%20of%20Tundra%20Nenets.pdf","Nikolaeva, A Grammar of Tundra Nenets (2014): сʹай° (sʹay°)"]],["poli1260","herbata","B",[["Dutch","thee",1],["Dutch","herba thee"]],1,["https://en.wiktionary.org/wiki/herbata","Wiktionary: herbata (Polish), Hokkien > Dutch thee > herba thee > Polish"]],["pl-gp-tuc","arbata","B",[],1,["https://en.wiktionary.org/wiki/herbata","Wiktionary: arbata (Bory Tucholskie)"]],["pl-gp-c","harbata","B",[],1,["https://en.wiktionary.org/wiki/herbata","Wiktionary: harbata (Central Greater Poland, Kalisz)"]],["pl-gp-che","arbata","B",[],1,["https://en.wiktionary.org/wiki/herbata","Wiktionary: arbata (Chełmno-Dobrzyń)"]],["pl-gp-kuj","arbata","B",[],1,["https://en.wiktionary.org/wiki/herbata","Wiktionary: arbata (Kuyavia)"]],["pl-gp-s","arbata","B",[],1,["https://en.wiktionary.org/wiki/herbata","Wiktionary: arbata (Southern Greater Poland, Miejska Górka)"]],["pl-mz-nea","arbata","B",[],1,["https://en.wiktionary.org/wiki/herbata","Wiktionary: arbata (Near Masovian, Płock Voivodeship)"]],["pl-mz-low","harbata","B",[],1,["https://en.wiktionary.org/wiki/herbata","Wiktionary: harbata (Łowicz, Bąków Górny)"]],["pl-lp-ekr","harbata","B",[],1,["https://en.wiktionary.org/wiki/herbata","Wiktionary: harbata (Eastern Kraków, Kłaj)"]],["pl-lp-maz","harbata","B",[],1,["https://en.wiktionary.org/wiki/herbata","Wiktionary: harbata (Masovian Borderland, Stanisławice)"]],["pl-lp-prz","gierbata","B",[],1,["https://en.wiktionary.org/wiki/herbata","Wiktionary: gierbata (Przemyśl, San river)"]],["pl-lp-kra","harbata","B",[],1,["https://en.wiktionary.org/wiki/herbata","Wiktionary: harbata (Western Kraków, Krzęcin)"]],["pl-nkr","arbata","B",[],1,["https://en.wiktionary.org/wiki/herbata","Wiktionary: arbata (Northern Borderlands, Latvia)"]],["pl-gor-pdh","harbata","B",[],1,["https://en.wiktionary.org/wiki/herbata","Wiktionary: harbata (Podhale, Skawa)"]],["pl-gor-zag","harbata","B",[],1,["https://en.wiktionary.org/wiki/herbata","Wiktionary: harbata (Zagórze)"]],["pl-lp-pod","harbata","B",[],1,["https://en.wiktionary.org/wiki/herbata","Wiktionary: harbata (Podegrodzie, Nowy Sącz)"]],["sile1253","tyj","B",[],1,["https://pl.wiktionary.org/wiki/tyj","Polish Wiktionary: tyj (Upper Silesia), culinary: tea"]],["sile1253","tej","B",[],1,["https://pl.wiktionary.org/wiki/tyj","Polish Wiktionary: tej (Upper Silesia)"]],["pl-gp-c","arbata","B",[],1,["https://en.wiktionary.org/wiki/herbata","Wiktionary: arbata (Poznań, Central Greater Poland)"]],["pl-gp-c","harbata","B",[],1,["https://en.wiktionary.org/wiki/herbata","Wiktionary: harbata (Poznań, Central Greater Poland)"]]]},
@@ -1428,7 +1446,7 @@ window.WORDDATA3={"animals/dog":{"clusters":{"H":{"lang":"Proto-Slavic","form":"
 "entries":[["nene1249","mʹaw°","D",[],0,["https://moodle.kubsu.ru/pluginfile.php/26662/mod_folder/content/0/Nikolaeva%2C%20I.%20%282014%29%20A%20Grammar%20of%20Tundra%20Nenets.pdf","Nikolaeva, A Grammar of Tundra Nenets (2014): mʹaw° (phonological transcription, Cyrillic spelling not verified)"]],["poli1260","miód","E",[["Proto-Balto-Slavic","*medu"],["Proto-Slavic","*medъ"],["Old Polish","miód"]],0,["https://pl.wiktionary.org/wiki/mi%C3%B3d","Polish Wiktionary: miód"]]]},
 "food/egg":{"clusters":{"A":{"lang":"Tundra Nenets","form":"сарˮню"},
 "B":{"lang":"Proto-Indo-European","form":"*h₂ōwyóm"}},
-"entries":[["nene1249","сарˮню","A",[],0,["https://glosbe.com/en/yrk/egg","Glosbe: сарˮню (sarˮnyu) (Tundra Nenets), also sārŋu \"bird's egg\"; etymology not established"]],["poli1260","jajko","B",[["Proto-Balto-Slavic","*ōjan"],["Proto-Slavic","*ȃjьko"],["Old Polish","jajko"]],0,["https://en.wiktionary.org/wiki/jajko","Wiktionary: jajko (Polish), the common word"]],["poli1260","jajo","B",[["Proto-Slavic","*ȃje"],["Old Polish","jaje"]],0,["https://en.wiktionary.org/wiki/jajko","Wiktionary: jajo (Polish), standard synonym"]],["pl-gor-zag","jaje","B",[],0,["https://en.wiktionary.org/wiki/jajo","Wiktionary: jaje (Zagórze)"]]]},
+"entries":[["nene1249","сарˮню","A",[],0,["https://glosbe.com/en/yrk/egg","Glosbe: сарˮню (sarˮnyu) (Tundra Nenets), also sārŋu \"bird's egg\"; etymology not established"]],["poli1260","jajko","B",[["Proto-Balto-Slavic","*ōjan"],["Proto-Slavic","*ȃjьko"],["Old Polish","jajko"]],0,["https://en.wiktionary.org/wiki/jajko","Wiktionary: jajko (Polish), the common word"]],["poli1260","jajo","B",[["Proto-Slavic","*ȃje"],["Old Polish","jaje"]],0,["https://en.wiktionary.org/wiki/jajko","Wiktionary: jajo (Polish), standard synonym"]],["pl-gor-zag","jaje","B",[],0,["https://en.wiktionary.org/wiki/jajo","Wiktionary: jaje (Zagórze)"]],["slav1254","jaje","B",[["Proto-Balto-Slavic","*ōjan"],["Proto-Slavic","*ȃje"]],0,["https://en.wiktionary.org/wiki/jaje","Wiktionary: jaje (Slavomolisano), attested in a Molisan Croatian proverb (partial)"]]]},
 "life/love":{"clusters":{"H":{"lang":"Proto-Indo-European","form":"*mēi-lo-"}},
 "entries":[["poli1260","miłość","H",[["Proto-Slavic","*milostь"],["Old Polish","miłość"]],0,["https://pl.wiktionary.org/wiki/mi%C5%82o%C5%9B%C4%87","Polish Wiktionary: miłość, feminine noun"]],["pl-gor-pdh","miyłość","H",[],0,["https://bibliotekacyfrowa.ujk.edu.pl/Content/3855/PDF/Ewa_Sikora.pdf","Sikora: miyłość in the Podhale dialect"]]]},
 "life/to-love":{"clusters":{"A":{"lang":"Tundra Nenets","form":"xamc°ə-"},
@@ -2408,7 +2426,7 @@ window.EDITS3={
 ],
 [
 "pl-nkr",
-"Northern Borderlands dialect",
+"Northern Borderlands",
 "poli1260",
 "Dps",
 "",
@@ -2416,7 +2434,7 @@ window.EDITS3={
 ],
 [
 "pl-skr",
-"Southern Borderlands dialect",
+"Southern Borderlands",
 "poli1260",
 "Dps",
 "",
@@ -2432,7 +2450,7 @@ window.EDITS3={
 ],
 [
 "pl-nmix-n",
-"Northern new mixed dialect",
+"Northern new mixed",
 "pl-nmix",
 "Dp",
 "",
@@ -2440,7 +2458,7 @@ window.EDITS3={
 ],
 [
 "pl-nmix-nw",
-"North-western new mixed dialect",
+"North-western new mixed",
 "pl-nmix",
 "Dp",
 "",
@@ -2448,7 +2466,7 @@ window.EDITS3={
 ],
 [
 "pl-nmix-s",
-"Southern new mixed dialect",
+"Southern new mixed",
 "pl-nmix",
 "Dp",
 "",
@@ -2456,7 +2474,7 @@ window.EDITS3={
 ],
 [
 "pl-gp-koc",
-"Kociewie dialect",
+"Kociewie",
 "grea1303",
 "Dp",
 "",
@@ -2464,7 +2482,7 @@ window.EDITS3={
 ],
 [
 "pl-gp-tuc",
-"Bory Tucholskie dialect",
+"Bory Tucholskie",
 "grea1303",
 "Dp",
 "",
@@ -2472,7 +2490,7 @@ window.EDITS3={
 ],
 [
 "pl-gp-kra",
-"Krajna dialect",
+"Krajna",
 "grea1303",
 "Dp",
 "",
@@ -2480,7 +2498,7 @@ window.EDITS3={
 ],
 [
 "pl-gp-che",
-"Chełmno-Dobrzyń dialect",
+"Chełmno-Dobrzyń",
 "grea1303",
 "Dp",
 "",
@@ -2488,7 +2506,7 @@ window.EDITS3={
 ],
 [
 "pl-gp-kuj",
-"Kujawy dialect",
+"Kujawy",
 "grea1303",
 "Dp",
 "",
@@ -2496,7 +2514,7 @@ window.EDITS3={
 ],
 [
 "pl-gp-n",
-"Northern Greater Poland dialect",
+"Northern Greater Poland",
 "grea1303",
 "Dp",
 "",
@@ -2504,7 +2522,7 @@ window.EDITS3={
 ],
 [
 "pl-gp-w",
-"Western Greater Poland dialect",
+"Western Greater Poland",
 "grea1303",
 "Dp",
 "",
@@ -2512,7 +2530,7 @@ window.EDITS3={
 ],
 [
 "pl-gp-c",
-"Central Greater Poland dialect",
+"Central Greater Poland",
 "grea1303",
 "Dp",
 "",
@@ -2520,7 +2538,7 @@ window.EDITS3={
 ],
 [
 "pl-gp-e",
-"Eastern Greater Poland dialect",
+"Eastern Greater Poland",
 "grea1303",
 "Dp",
 "",
@@ -2528,7 +2546,7 @@ window.EDITS3={
 ],
 [
 "pl-gp-s",
-"Southern Greater Poland dialect",
+"Southern Greater Poland",
 "grea1303",
 "Dp",
 "",
@@ -2536,7 +2554,7 @@ window.EDITS3={
 ],
 [
 "pl-lp-lec",
-"Łęczyca dialect",
+"Łęczyca",
 "litt1243",
 "Dp",
 "",
@@ -2544,7 +2562,7 @@ window.EDITS3={
 ],
 [
 "pl-lp-sie",
-"Sieradz dialect",
+"Sieradz",
 "litt1243",
 "Dp",
 "",
@@ -2552,7 +2570,7 @@ window.EDITS3={
 ],
 [
 "pl-lp-maz",
-"Masovian Borderland dialect",
+"Masovian Borderland",
 "litt1243",
 "Dp",
 "",
@@ -2560,7 +2578,7 @@ window.EDITS3={
 ],
 [
 "pl-lp-kie",
-"Kielce dialect",
+"Kielce",
 "litt1243",
 "Dp",
 "",
@@ -2568,7 +2586,7 @@ window.EDITS3={
 ],
 [
 "pl-lp-kra",
-"Kraków dialect (Western Kraków)",
+"Kraków (Western Kraków)",
 "litt1243",
 "Dp",
 "",
@@ -2576,7 +2594,7 @@ window.EDITS3={
 ],
 [
 "pl-lp-las",
-"Lasovia dialect",
+"Lasovia",
 "litt1243",
 "Dp",
 "",
@@ -2584,7 +2602,7 @@ window.EDITS3={
 ],
 [
 "pl-lp-ekr",
-"Eastern Kraków dialect",
+"Eastern Kraków",
 "litt1243",
 "Dp",
 "",
@@ -2592,7 +2610,7 @@ window.EDITS3={
 ],
 [
 "pl-lp-wlu",
-"Western Lublin dialect",
+"Western Lublin",
 "litt1243",
 "Dp",
 "",
@@ -2600,7 +2618,7 @@ window.EDITS3={
 ],
 [
 "pl-lp-elu",
-"Eastern Lublin dialect",
+"Eastern Lublin",
 "litt1243",
 "Dp",
 "",
@@ -2608,7 +2626,7 @@ window.EDITS3={
 ],
 [
 "pl-lp-prz",
-"Przemyśl dialect",
+"Przemyśl",
 "litt1243",
 "Dp",
 "",
@@ -2616,7 +2634,7 @@ window.EDITS3={
 ],
 [
 "pl-lp-lwo",
-"Lwów dialect",
+"Lwów",
 "litt1243",
 "Dps",
 "",
@@ -2624,7 +2642,7 @@ window.EDITS3={
 ],
 [
 "pl-lp-bie",
-"Biecz dialect",
+"Biecz",
 "litt1243",
 "Dp",
 "",
@@ -2640,7 +2658,7 @@ window.EDITS3={
 ],
 [
 "pl-lp-pod",
-"Podegrodzie dialect",
+"Podegrodzie",
 "pl-lp-lach",
 "Dp",
 "",
@@ -2648,7 +2666,7 @@ window.EDITS3={
 ],
 [
 "pl-lp-lim",
-"Limanowa dialect",
+"Limanowa",
 "pl-lp-lach",
 "Dp",
 "",
@@ -2664,7 +2682,7 @@ window.EDITS3={
 ],
 [
 "pl-gor-zyw",
-"Żywiec dialect",
+"Żywiec",
 "pl-gor",
 "Dp",
 "",
@@ -2672,7 +2690,7 @@ window.EDITS3={
 ],
 [
 "pl-gor-ora",
-"Orawa dialect",
+"Orawa",
 "pl-gor",
 "Dp",
 "",
@@ -2680,7 +2698,7 @@ window.EDITS3={
 ],
 [
 "pl-gor-pdh",
-"Podhale dialect",
+"Podhale",
 "pl-gor",
 "Dp",
 "",
@@ -2688,7 +2706,7 @@ window.EDITS3={
 ],
 [
 "pl-gor-spi",
-"Spisz dialect",
+"Spisz",
 "pl-gor",
 "Dp",
 "",
@@ -2696,7 +2714,7 @@ window.EDITS3={
 ],
 [
 "pl-gor-zag",
-"Zagórze dialect",
+"Zagórze",
 "pl-gor",
 "Dp",
 "",
@@ -2704,7 +2722,7 @@ window.EDITS3={
 ],
 [
 "pl-gor-kys",
-"Kysuce dialect",
+"Kysuce",
 "pl-gor",
 "Dp",
 "",
@@ -2712,7 +2730,7 @@ window.EDITS3={
 ],
 [
 "pl-gor-och",
-"Ochotnica dialect",
+"Ochotnica",
 "pl-gor",
 "Dp",
 "",
@@ -2720,7 +2738,7 @@ window.EDITS3={
 ],
 [
 "pl-gor-lip",
-"Liptov Goral dialect",
+"Liptov Goral",
 "pl-gor",
 "Dps",
 "",
@@ -2728,7 +2746,7 @@ window.EDITS3={
 ],
 [
 "pl-gor-buk",
-"Bukovinian dialect",
+"Bukovinian",
 "pl-gor",
 "Dp",
 "",
@@ -2744,7 +2762,7 @@ window.EDITS3={
 ],
 [
 "pl-gor-bab",
-"Babia Góra dialect",
+"Babia Góra",
 "pl-gor-cpg",
 "Dp",
 "",
@@ -2752,7 +2770,7 @@ window.EDITS3={
 ],
 [
 "pl-gor-kli",
-"Kliszczak dialect",
+"Kliszczak",
 "pl-gor-cpg",
 "Dp",
 "",
@@ -2760,7 +2778,7 @@ window.EDITS3={
 ],
 [
 "pl-gor-pie",
-"Pieniny dialect",
+"Pieniny",
 "pl-gor-cpg",
 "Dp",
 "",
@@ -2768,7 +2786,7 @@ window.EDITS3={
 ],
 [
 "pl-gor-lac",
-"Łącko dialect",
+"Łącko",
 "pl-gor-cpg",
 "Dp",
 "",
@@ -2776,7 +2794,7 @@ window.EDITS3={
 ],
 [
 "pl-gor-piw",
-"Piwniczna dialect",
+"Piwniczna",
 "pl-gor-cpg",
 "Dp",
 "",
@@ -2784,7 +2802,7 @@ window.EDITS3={
 ],
 [
 "pl-mz-lub",
-"Lubawa dialect",
+"Lubawa",
 "pl-maz",
 "Dp",
 "",
@@ -2792,7 +2810,7 @@ window.EDITS3={
 ],
 [
 "pl-mz-ost",
-"Ostróda dialect",
+"Ostróda",
 "pl-maz",
 "Dp",
 "",
@@ -2800,7 +2818,7 @@ window.EDITS3={
 ],
 [
 "pl-mz-war",
-"Warmian dialect",
+"Warmian",
 "pl-maz",
 "Dp",
 "",
@@ -2816,7 +2834,7 @@ window.EDITS3={
 ],
 [
 "pl-mz-suw",
-"Suwałki dialect",
+"Suwałki",
 "pl-maz",
 "Dp",
 "",
@@ -2824,7 +2842,7 @@ window.EDITS3={
 ],
 [
 "pl-mz-low",
-"Łowicz dialect",
+"Łowicz",
 "pl-maz",
 "Dp",
 "",
@@ -2832,7 +2850,7 @@ window.EDITS3={
 ],
 [
 "pl-mz-nea",
-"Near Masovian dialect",
+"Near Masovian",
 "pl-maz",
 "Dp",
 "",
@@ -2840,7 +2858,7 @@ window.EDITS3={
 ],
 [
 "pl-mz-far",
-"Far Masovian dialect",
+"Far Masovian",
 "pl-maz",
 "Dp",
 "",
@@ -2848,7 +2866,7 @@ window.EDITS3={
 ],
 [
 "pl-mz-kur",
-"Kurpie dialect",
+"Kurpie",
 "pl-maz",
 "Dp",
 "",
@@ -2856,7 +2874,7 @@ window.EDITS3={
 ],
 [
 "pl-mz-pdl",
-"Podlachian dialect",
+"Podlachian",
 "pl-maz",
 "Dp",
 "",
@@ -2864,7 +2882,7 @@ window.EDITS3={
 ],
 [
 "pl-mz-bia",
-"Białystok dialect",
+"Białystok",
 "pl-maz",
 "Dp",
 "",
@@ -2872,7 +2890,7 @@ window.EDITS3={
 ],
 [
 "pl-mz-wrs",
-"Warsaw dialect",
+"Warsaw",
 "pl-maz",
 "Dp",
 "",
@@ -2928,7 +2946,7 @@ window.EDITS3={
 ],
 [
 "sl-n-klu",
-"Kluczbork dialect",
+"Kluczbork",
 "sl-n",
 "Dp",
 "",
@@ -2936,7 +2954,7 @@ window.EDITS3={
 ],
 [
 "sl-n-opo",
-"Opole dialect",
+"Opole",
 "sl-n",
 "Dp",
 "",
@@ -2944,7 +2962,7 @@ window.EDITS3={
 ],
 [
 "sl-n-nie",
-"Niemodlin dialect",
+"Niemodlin",
 "sl-n",
 "Dp",
 "",
@@ -2960,7 +2978,7 @@ window.EDITS3={
 ],
 [
 "sl-n-chw",
-"Chwalim dialect",
+"Chwalim",
 "sl-n-low",
 "Dxp",
 "",
@@ -2968,7 +2986,7 @@ window.EDITS3={
 ],
 [
 "sl-n-syc",
-"Syców dialect",
+"Syców",
 "sl-n-low",
 "Dxp",
 "",
@@ -2976,7 +2994,7 @@ window.EDITS3={
 ],
 [
 "sl-c-pru",
-"Prudnik dialect",
+"Prudnik",
 "sl-c",
 "Dp",
 "",
@@ -2984,7 +3002,7 @@ window.EDITS3={
 ],
 [
 "sl-c-gli",
-"Central Gliwice dialect",
+"Central Gliwice",
 "sl-c",
 "Dp",
 "",
@@ -3000,7 +3018,7 @@ window.EDITS3={
 ],
 [
 "sl-c-bor1",
-"Gliwice–Opole–Lesser Poland borderland",
+"Gliwice–Opole–Lesser Polish borderland",
 "sl-c-bor",
 "Dp",
 "",
@@ -3016,7 +3034,7 @@ window.EDITS3={
 ],
 [
 "sl-s-cie",
-"Cieszyn (Teschen) dialect",
+"Cieszyn (Teschen)",
 "sl-s",
 "Dp",
 "",
@@ -3024,7 +3042,7 @@ window.EDITS3={
 ],
 [
 "sl-s-jab",
-"Jablunkov dialect",
+"Jablunkov",
 "sl-s",
 "Dp",
 "",
@@ -3032,7 +3050,7 @@ window.EDITS3={
 ],
 [
 "sl-s-sul",
-"Sulkovian dialect",
+"Sulkovian",
 "sl-s",
 "Dxp",
 "",
@@ -3040,7 +3058,7 @@ window.EDITS3={
 ],
 [
 "sl-s-bl",
-"Silesian–Lachian borderland dialect",
+"Silesian–Lachian borderland",
 "sl-s",
 "Ddp",
 "",
@@ -3920,7 +3938,7 @@ window.EDITS3={
 ],
 "facts": [
 {
-"t": "Also called the Kresy dialect",
+"t": "Also called the Kresy",
 "ref": 0
 }
 ]
@@ -3933,7 +3951,7 @@ window.EDITS3={
 ],
 "facts": [
 {
-"t": "Also called the Kresy dialect",
+"t": "Also called the Kresy",
 "ref": 0
 }
 ]
@@ -4832,15 +4850,16 @@ function renderC(){document.querySelectorAll("#cm button").forEach(b=>b.classLis
  else if(CM==="h"){$("#chint").textContent="pick a language: the map is coloured by distance to it, deep blue = 0, bright red = 1";
   c.innerHTML=`<label>Draw the map from <select id="ch"><option value="">Choose a language…</option>${LNG.map(id=>`<option value="${id}" ${HM&&HM.from===id?"selected":""}>${esc(N[id].name)}</option>`).join("")}</select></label>`;
   $("#ch").onchange=e=>{if(e.target.value){closeP("#cpanel");setHeat(e.target.value)}}}
- else{$("#chint").textContent="languages joined by average distance (UPGMA); a language meets its closest relatives first";c.innerHTML=`<div id="cwheel">${wheel()}</div>`}c.classList.toggle("wh",CM==="a")}
+ else{$("#chint").textContent="languages joined by average distance (UPGMA); a language meets its closest relatives first";c.innerHTML=`<div id="cwheel">${wheel()}</div>`;zoomWheel($("#cwheel svg"))}c.classList.toggle("wh",CM==="a");$("#cexp").hidden=CM!=="a";showExpl(false)}
 function upgma(ids){const n=ids.length,d=[];for(let i=0;i<n;i++){d.push([]);for(let j=0;j<n;j++){const r=i===j?{v:1}:sim(ids[i],ids[j]);d[i][j]=r.v===null?1:1-r.v}}
- const T=ids.map((id,i)=>({id,sz:1,h:0,kids:[]}));let act=ids.map((_,i)=>i);
+ const T=ids.map((id,i)=>({id,sz:1,h:0,kids:[],mem:[id]})),steps=[];let act=ids.map((_,i)=>i);
  while(act.length>1){let bi=0,bj=1,bd=Infinity;for(let x=0;x<act.length;x++)for(let y=x+1;y<act.length;y++){const v=d[act[x]][act[y]];if(v<bd){bd=v;bi=x;bj=y}}
-  const i=act[bi],j=act[bj],k=T.length;T.push({sz:T[i].sz+T[j].sz,h:bd,kids:[T[i],T[j]]});d.forEach(r=>r[k]=0);d[k]=[];
+  const i=act[bi],j=act[bj],k=T.length;T.push({sz:T[i].sz+T[j].sz,h:bd,kids:[T[i],T[j]],mem:[...T[i].mem,...T[j].mem]});steps.push({a:T[i],b:T[j],h:bd,sz:T[i].sz+T[j].sz});d.forEach(r=>r[k]=0);d[k]=[];
   act.forEach(m=>{if(m!==i&&m!==j){const v=(T[i].sz*d[i][m]+T[j].sz*d[j][m])/(T[i].sz+T[j].sz);d[k][m]=v;d[m][k]=v}});d[k][k]=0;
   act=act.filter(m=>m!==i&&m!==j);act.push(k)}
- return T[act[0]]}
-function wheel(){const root=upgma(LNG),leaves=[],walk=n=>n.kids.length?n.kids.forEach(walk):leaves.push(n);walk(root);
+ const RT=T[act[0]];RT.steps=steps;return RT}
+let LASTU=null;
+function wheel(){const root=LASTU=upgma(LNG),leaves=[],walk=n=>n.kids.length?n.kids.forEach(walk):leaves.push(n);walk(root);
  const n=leaves.length,R=Math.max(180,n*15/6.2832),Z=R+Math.min(210,Math.max(...leaves.map(l=>N[l.id].name.length))*7.2+28),Hm=root.h||1;let gi=0;
  leaves.forEach((l,i)=>l.a=i/n*2*Math.PI);
  const pt=(r,a)=>[Z+r*Math.sin(a),Z-r*Math.cos(a)],f=v=>v.toFixed(1);let out="";
@@ -4854,7 +4873,38 @@ function wheel(){const root=upgma(LNG),leaves=[],walk=n=>n.kids.length?n.kids.fo
  draw1(root);
  leaves.forEach(l=>{const [x,y]=pt(R+6,l.a),deg=l.a*180/Math.PI-90,fl=l.a>Math.PI;
   const me=l.id===S;out+=`<text transform="translate(${f(x)} ${f(y)}) rotate(${f(fl?deg+180:deg)})" text-anchor="${fl?"end":"start"}" dominant-baseline="middle" ${me?`style="fill:#e0182d;font-weight:700;font-size:14px;text-decoration:underline"`:l.gc==null?"":`style="fill:${PAL(l.gc)}"`}>${me?"● ":""}${esc(N[l.id].name)}<title>${esc(N[l.id].name)}</title></text>`});
- return`<svg width="${2*Z}" height="${2*Z}" viewBox="0 0 ${2*Z} ${2*Z}" role="img" aria-label="Wheel of language distances">${out}</svg>`}
+ return`<svg viewBox="0 0 ${2*Z} ${2*Z}" role="img" aria-label="Wheel of language distances">${out}</svg><div id="czb"><button id="czi" aria-label="Zoom in">+</button><button id="czo" aria-label="Zoom out">−</button><button id="czr" aria-label="Reset view">Reset</button></div>`}
+
+// ---- zoom and pan for the wheel: mouse wheel / drag on a computer, pinch / drag on a phone, buttons on both ----
+function zoomWheel(svg){if(!svg)return;const v0=svg.viewBox.baseVal,W0=v0.width,H0=v0.height;let vb={x:0,y:0,w:W0,h:H0};
+ const set=()=>svg.setAttribute("viewBox",`${vb.x.toFixed(1)} ${vb.y.toFixed(1)} ${vb.w.toFixed(1)} ${vb.h.toFixed(1)}`);
+ const toU=(cx,cy)=>{const p=svg.createSVGPoint();p.x=cx;p.y=cy;return p.matrixTransform(svg.getScreenCTM().inverse())};
+ const zoomAt=(cx,cy,k)=>{const nw=Math.min(W0*1.5,Math.max(W0/40,vb.w*k)),kk=nw/vb.w,u=toU(cx,cy);vb={x:u.x-(u.x-vb.x)*kk,y:u.y-(u.y-vb.y)*kk,w:nw,h:vb.h*kk};set()};
+ const upp=()=>{const r=svg.getBoundingClientRect();return Math.max(vb.w/r.width,vb.h/r.height)};   // viewBox units per screen pixel
+ const P=new Map();let last=0;
+ svg.addEventListener("wheel",e=>{e.preventDefault();zoomAt(e.clientX,e.clientY,Math.exp((e.deltaY>0?1:-1)*Math.min(Math.abs(e.deltaY),100)*(e.ctrlKey?.01:.0015)))},{passive:false});
+ svg.addEventListener("pointerdown",e=>{svg.setPointerCapture(e.pointerId);P.set(e.pointerId,[e.clientX,e.clientY]);last=P.size===2?Math.hypot(...[...P.values()].reduce((a,q)=>[a[0]-q[0],a[1]-q[1]],[0,0])):0;svg.classList.add("drag")});
+ svg.addEventListener("pointermove",e=>{if(!P.has(e.pointerId))return;const o=P.get(e.pointerId),n=[e.clientX,e.clientY];
+  if(P.size===1){const u=upp();vb.x-=(n[0]-o[0])*u;vb.y-=(n[1]-o[1])*u;P.set(e.pointerId,n);set()}
+  else if(P.size===2){P.set(e.pointerId,n);const [a,b]=[...P.values()],d=Math.hypot(a[0]-b[0],a[1]-b[1]);if(last>0&&d>0)zoomAt((a[0]+b[0])/2,(a[1]+b[1])/2,last/d);last=d}});
+ const up=e=>{P.delete(e.pointerId);last=0;if(!P.size)svg.classList.remove("drag")};svg.addEventListener("pointerup",up);svg.addEventListener("pointercancel",up);
+ const mid=()=>{const r=svg.getBoundingClientRect();return[r.left+r.width/2,r.top+r.height/2]};
+ $("#czi").onclick=()=>zoomAt(...mid(),.7);$("#czo").onclick=()=>zoomAt(...mid(),1/.7);$("#czr").onclick=()=>{vb={x:0,y:0,w:W0,h:H0};set()}}
+// ---- "How it's calculated": the real merge steps the app just made for the wheel ----
+let EXPL=false;
+function showExpl(on){EXPL=on;$("#cbody").hidden=on;$("#cexpl").hidden=!on;$("#cexp").textContent=on?"Back to wheel":"How it’s calculated";if(on)$("#cexpl").innerHTML=explainHTML()}
+$("#cexp").onclick=()=>showExpl(!EXPL);
+function explainHTML(){const root=LASTU||upgma(LNG),st=root.steps,nm=id=>N[id].name,dist=(a,b)=>{const r=sim(a,b);return r.v===null?1:1-r.v};
+ const lab=nd=>nd.mem.length===1?`<b>${esc(nm(nd.mem[0]))}</b>`:`cluster of ${nd.mem.length} <span class="mu">(${nd.mem.slice(0,3).map(i=>esc(nm(i))).join(", ")}${nd.mem.length>3?`, +${nd.mem.length-3} more`:""})</span>`;
+ let ex="";const k=st.findIndex(x=>x.a.mem.length+x.b.mem.length>2&&Math.min(x.a.mem.length,x.b.mem.length)>=1&&x.a.mem.length*x.b.mem.length<=8&&x.a.mem.length*x.b.mem.length>1);
+ if(k>=0){const x=st[k],pr=[];x.a.mem.forEach(a=>x.b.mem.forEach(b=>pr.push([a,b,dist(a,b)])));const avg=pr.reduce((t,q)=>t+q[2],0)/pr.length;
+  ex=`<h4>Worked example: step ${k+1}</h4><p>${lab(x.a)} and ${lab(x.b)} are joined. Their distance is the average of every pair of members, one from each side:</p><ul>${pr.map(q=>`<li>${esc(nm(q[0]))} – ${esc(nm(q[1]))}: ${fmt(q[2])}</li>`).join("")}</ul><p>${pr.length} pairs, average <b>${fmt(avg)}</b>, the height the table below shows for step ${k+1}: <b>${fmt(x.h)}</b>.</p>`}
+ const rows=st.map((x,i)=>{let how="";if(x.a.mem.length===1&&x.b.mem.length===1){const r=sim(x.a.mem[0],x.b.mem[0]);how=r.v===null?"no shared words, so distance 1":`${r.s} of ${r.n} shared words have the same root`}else how="average of all member pairs";
+  return`<tr><td>${i+1}</td><td>${lab(x.a)}</td><td>${lab(x.b)}</td><td>${fmt(x.h)}</td><td>${x.sz}</td><td class="mu">${how}</td></tr>`}).join("");
+ return`<div class="ex"><h4>1. Distance between two languages</h4><p>The app looks at every word where <b>both</b> languages have an entry. For each of those words it checks whether the two share at least one root (the same colour on the map). With <i>n</i> shared words, of which <i>s</i> have a common root: similarity = <i>s / n</i> and <b>distance = 1 − s / n</b>. Two languages with no word in common get distance 1. Currently ${LNG.length} languages from ${WK.length} words are compared.</p>
+ <h4>2. Joining (UPGMA)</h4><p>Every language starts alone. The app repeatedly takes the <b>two closest</b> groups and joins them. The height of the join is their distance. The distance from the new group to any other group is the average of the two old distances, weighted by group size: (<i>size₁ × d₁ + size₂ × d₂</i>) / (<i>size₁ + size₂</i>). This equals the plain average over all member pairs. It repeats until one group is left (${st.length} joins).</p>
+ <h4>3. Reading the wheel</h4><p>The distance from the centre shows the join height: joins near the rim are close (low), joins near the centre are distant. Branches are coloured when every member of that group joined at distance 0.5 or less. The last join is at ${fmt(root.h)}.</p>
+ ${ex}<h4>All joins in order</h4><div class="tw"><table><thead><tr><th>#</th><th>Group A</th><th>Group B</th><th>Height</th><th>Size</th><th>How</th></tr></thead><tbody>${rows}</tbody></table></div></div>`}
 $("#box").addEventListener("click",e=>{const b=e.target.closest(".mx");if(b)go(b.dataset.id)});
 $("#cl").onclick=()=>{const o=!isOpen("#cpanel");panels.forEach(closeP);if(o){$("#cpanel").classList.add("open");renderC()}};
 $("#cm").onclick=e=>{const b=e.target.closest("button");if(b){CM=b.dataset.m;renderC()}};$("#cx").onclick=()=>closeP("#cpanel");
