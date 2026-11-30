@@ -11,7 +11,7 @@
 <div id="bar">
  <div><button id="lv" aria-label="Map level">Level</button><div class="grp" id="hz" role="group" aria-label="Horizon"></div><button id="tg">Language tree</button>
   <div class="row"><div class="wcol"><button id="wd">Words</button><button id="rs" hidden>Reset map</button></div><div class="wcol"><button id="cl">Distance</button><button id="rs2" hidden>Reset map</button></div></div></div>
- <div class="rcol"><div class="row"> <button id="mp" class="ic" aria-label="Map type" title="Street / satellite"></button><button id="th" class="ic" aria-label="Switch colour mode"></button></div><button id="vt">Vote</button></div>
+ <div class="rcol"><div class="row"> <button id="mp" class="ic" aria-label="Map type" title="Street / satellite"></button><button id="th" class="ic" aria-label="Switch colour mode"></button></div><button id="vt">Vote</button><button id="sb">Submit</button></div>
 </div>
 <aside id="box"></aside><div id="hleg" hidden><span>0</span><i></i><span>1</span></div>
 <aside id="about" role="dialog" aria-label="About this project"><button id="ax" aria-label="Close">×</button><p><b>Beta version.</b></p><p class="mail">For questions, reports, correcting mistakes, contribution, sources or anything else, please write to <a class="nw" href="mailto:aaaaaaasssssss@protonmail.com">aaaaaaasssssss@protonmail.com</a>.</p><p>For information outside Europe, see <a href="https://languagemap.net/" target="_blank" rel="noopener">languagemap.net</a>.</p></aside>
@@ -28,8 +28,13 @@
   <div class="vcol"><h3>Top wanted languages <button class="sortb" id="vol" aria-label="Sort order" title="Descending / ascending"><i class="tri dn"></i></button></h3><ul class="vlist" id="vtl"></ul></div>
   <div class="vcol"><h3>Top wanted words <button class="sortb" id="vow" aria-label="Sort order" title="Descending / ascending"><i class="tri dn"></i></button></h3><ul class="vlist" id="vtw"></ul></div>
  </div></section>
+<section id="spanel" class="pnl" aria-label="Submit"><header><b>Submit</b><span class="mu">Send me a word, a language, a correction, sources, anything.</span><button id="sx">Close</button></header>
+ <div id="sbody"><label for="snick">Nickname (optional)</label><input id="snick" type="text" maxlength="40" autocomplete="off" placeholder="Leave empty to stay anonymous"><p class="mu vmsg">Nicknames are added to a contributor list. Leave it empty if you don’t want to be listed.</p>
+  <label for="smsg">Your submission</label><textarea id="smsg" rows="9" maxlength="5000" placeholder="Write whatever you like. Words, forms, dialects, links to sources…"></textarea>
+  <input id="shp" type="text" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px">
+  <div class="srow"><button id="ssend">Send</button><a id="smail" href="#" class="mu">Or open it in your email app</a></div><p class="mu vmsg" id="sres"></p></div></section>
 <script src="data/vote-config.js"></script><script src="data/europe-definition.js"></script><script src="data/native.js"></script>
-<script src="data/tree.js"></script><script src="data/areas.js"></script><script src="data/base.js"></script><script src="data/words.js"></script><script src="data/worddata.js"></script><script src="data/worddata2.js"></script><script src="data/edits.js"></script><script src="data/edits2.js"></script><script src="data/edits3.js"></script>
+<script src="data/tree.js"></script><script src="data/areas.js"></script><script src="data/base.js"></script><script src="data/words.js"></script><script src="data/worddata.js"></script><script src="data/worddata2.js"></script><script src="data/worddata3.js"></script><script src="data/edits.js"></script><script src="data/edits2.js"></script><script src="data/edits3.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
 <script src="js/polygon-clipping.min.js"></script>
 <script src="js/app.js"></script>

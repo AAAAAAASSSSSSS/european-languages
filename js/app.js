@@ -226,7 +226,7 @@ function setH(m,b){E=new Set();nodes.forEach(n=>{if(!exp(n))return;
  document.querySelectorAll("#hz button").forEach(x=>x.classList.toggle("on",x===b));tree()}
 [["Families","F"],["Branches","B"],["Languages","L"],["Dialects","D"]].forEach(([t,m],i)=>{const b=document.createElement("button");b.textContent=t;b.onclick=()=>setH(m,b);HB[m]=b;$("#hz").append(b);if(!i)b.classList.add("on")});
 // ---- panels: only one open at a time ----
-const panels=["#tree","#words","#cpanel","#vpanel"];
+const panels=["#tree","#words","#cpanel","#vpanel","#spanel"];
 
 const isOpen=id=>$(id).classList.contains("open"), closeP=id=>$(id).classList.remove("open");
 // ---- language tree (left to right, elbow lines, [+]/[-] on every branch) ----
@@ -269,7 +269,7 @@ addEventListener("keydown",e=>{if(e.key==="Escape"){panels.forEach(closeP)}});
 let dr=null;const tw=$("#tw");tw.addEventListener("pointerdown",e=>{if(e.target.closest(".tb,.tg2"))return;dr={x:e.clientX,y:e.clientY,l:tw.scrollLeft,t:tw.scrollTop};tw.classList.add("drag")});
 addEventListener("pointermove",e=>{if(dr){tw.scrollLeft=dr.l-(e.clientX-dr.x);tw.scrollTop=dr.t-(e.clientY-dr.y)}});addEventListener("pointerup",()=>{dr=null;tw.classList.remove("drag")});
 // ---- words page ----
-const WD=(()=>{const A=window.WORDDATA||{},B=window.WORDDATA2||{},o={};Object.keys({...A,...B}).forEach(k=>{const x=A[k]||{},y=B[k]||{};o[k]={clusters:{...(x.clusters||{}),...(y.clusters||{})},entries:[...(x.entries||[]),...(y.entries||[])]}});return o})();const NA=" (N/A)";
+const WD=(()=>{const A=window.WORDDATA||{},B=window.WORDDATA2||{},C3=window.WORDDATA3||{},o={};Object.keys({...A,...B,...C3}).forEach(k=>{const x=A[k]||{},y=B[k]||{},z=C3[k]||{};o[k]={clusters:{...(x.clusters||{}),...(y.clusters||{}),...(z.clusters||{})},entries:[...(x.entries||[]),...(y.entries||[]),...(z.entries||[])]}});return o})();const NA=" (N/A)";
 const SECS=(window.WORDS?WORDS.sections:[]).map(s=>({id:s.id,name:s.name,ordered:!!s.ordered,words:s.words.split(",").map(x=>x.trim()).filter(Boolean).map(nm=>{const id=s.id+"/"+nm.toLowerCase().replace(/[^a-z0-9]+/g,"-"),d=WD[id]||{};return{id,name:nm,sec:s.id,na:!((d.entries||[]).some(e=>N[e[0]])),clusters:d.clusters||{},entries:d.entries||[]}})})).map(s=>(s.ordered||s.words.sort((x,y)=>x.name.localeCompare(y.name)),s)).sort((x,y)=>x.name.localeCompare(y.name));
 let curSec=null;
 let HAVE=new Set();
@@ -417,6 +417,19 @@ VK.forEach(([k,b,s,l,m])=>$(b).onclick=async()=>{const item=VC[k].id;if(!item)re
  if(r&&r.error)$(m).textContent=r.error==="not_votable"?"This one was just added, so it can't be voted for any more.":"Could not reach the voting server. Try again in a moment.";
  else{$(s).value="";VC[k].id=null}
  VST=await vState(VV);vRender()});
+
+// ---- submissions: sent to my inbox through FormSubmit (no server of my own); falls back to the visitor's email app ----
+const SUBTO=window.SUBMIT_TO||"";
+const subText=()=>({nick:$("#snick").value.trim(),msg:$("#smsg").value.trim()});
+$("#sb").onclick=()=>{const o=!isOpen("#spanel");panels.forEach(closeP);if(o){$("#spanel").classList.add("open");$("#sres").textContent=""}};$("#sx").onclick=()=>closeP("#spanel");
+$("#smail").onclick=e=>{const t=subText();e.currentTarget.href="mailto:"+SUBTO+"?subject="+encodeURIComponent("Europe languages submission"+(t.nick?" from "+t.nick:""))+"&body="+encodeURIComponent((t.nick?"Nickname: "+t.nick+"\n\n":"Nickname: (none)\n\n")+t.msg)};
+$("#ssend").onclick=async()=>{const t=subText(),r=$("#sres");if(!t.msg){r.textContent="Please write something first.";return}if($("#shp").value)return;
+ if(!SUBTO){r.textContent="Sending is not set up yet.";return}
+ $("#ssend").disabled=true;r.textContent="Sending…";
+ try{const x=await fetch("https://formsubmit.co/ajax/"+SUBTO,{method:"POST",headers:{"Content-Type":"application/json",Accept:"application/json"},body:JSON.stringify({_subject:"Europe languages submission"+(t.nick?" from "+t.nick:""),_captcha:"false",_template:"box",nickname:t.nick||"(none)",message:t.msg})});
+  const j=await x.json();if(x.ok&&String(j.success)!=="false"){r.textContent="Thank you! Your submission was sent."+(t.nick?" “"+t.nick+"” will be added to the contributor list.":"");$("#smsg").value=""}else throw 0}
+ catch(e){r.textContent="Could not send it right now. You can use “Or open it in your email app” instead."}
+ $("#ssend").disabled=false};
 $("#lv").onclick=e=>{e.stopPropagation();$("#hz").classList.toggle("open")};
 document.addEventListener("click",e=>{if(!e.target.closest("#hz,#lv"))$("#hz").classList.remove("open");if(!e.target.closest(".rcol"))$(".rcol").classList.remove("cogopen")});
 // the info box sits above the language tree but behind the Words, Distance and Vote screens

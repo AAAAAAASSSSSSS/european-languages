@@ -2,6 +2,8 @@
 """Inline css, js and data into ONE index.html so it works wherever it is put (GitHub Pages root)."""
 import re, os, subprocess, shutil
 R = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+if shutil.which("node"):  # data/words-input.txt -> data/worddata3.js
+    subprocess.run(["node", os.path.join(R, "tools", "import_words.js")], check=False)
 if shutil.which("node"):  # keeps data/votable.json (what can still be voted for) in step with the data
     subprocess.run(["node", os.path.join(R, "tools", "votable.js")], check=False)
 if shutil.which("node"):  # map.geojson: every polygon of the app, rebuilt each time

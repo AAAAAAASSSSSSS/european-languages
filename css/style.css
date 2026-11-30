@@ -160,3 +160,12 @@ body[data-panel="words"] #box,body[data-panel="cpanel"] #box,body[data-panel="vp
 
 /* ---- round 9 ---- */
 #about{width:min(600px,calc(100vw - 64px))}#about p.mail{text-wrap:balance}
+
+/* submit panel */
+#sb{font-weight:600}
+#sbody{padding:14px;overflow:auto;max-width:640px;display:flex;flex-direction:column;gap:6px}
+#sbody label{font-weight:600;margin-top:8px}
+#sbody input[type=text],#sbody textarea{font:inherit;width:100%;box-sizing:border-box;padding:6px 8px;background:var(--bg);color:var(--tx);border:1px solid var(--ln);border-radius:5px}
+#sbody textarea{resize:vertical;min-height:140px}
+.srow{display:flex;gap:14px;align-items:center;margin-top:8px}.srow a{font-size:13px;color:var(--ac)}
+body[data-panel="spanel"] #box{z-index:1100}

@@ -166,6 +166,15 @@ body[data-panel="words"] #box,body[data-panel="cpanel"] #box,body[data-panel="vp
 
 /* ---- round 9 ---- */
 #about{width:min(600px,calc(100vw - 64px))}#about p.mail{text-wrap:balance}
+
+/* submit panel */
+#sb{font-weight:600}
+#sbody{padding:14px;overflow:auto;max-width:640px;display:flex;flex-direction:column;gap:6px}
+#sbody label{font-weight:600;margin-top:8px}
+#sbody input[type=text],#sbody textarea{font:inherit;width:100%;box-sizing:border-box;padding:6px 8px;background:var(--bg);color:var(--tx);border:1px solid var(--ln);border-radius:5px}
+#sbody textarea{resize:vertical;min-height:140px}
+.srow{display:flex;gap:14px;align-items:center;margin-top:8px}.srow a{font-size:13px;color:var(--ac)}
+body[data-panel="spanel"] #box{z-index:1100}
 </style>
 </head>
 <body>
@@ -173,7 +182,7 @@ body[data-panel="words"] #box,body[data-panel="cpanel"] #box,body[data-panel="vp
 <div id="bar">
  <div><button id="lv" aria-label="Map level">Level</button><div class="grp" id="hz" role="group" aria-label="Horizon"></div><button id="tg">Language tree</button>
   <div class="row"><div class="wcol"><button id="wd">Words</button><button id="rs" hidden>Reset map</button></div><div class="wcol"><button id="cl">Distance</button><button id="rs2" hidden>Reset map</button></div></div></div>
- <div class="rcol"><div class="row"> <button id="mp" class="ic" aria-label="Map type" title="Street / satellite"></button><button id="th" class="ic" aria-label="Switch colour mode"></button></div><button id="vt">Vote</button></div>
+ <div class="rcol"><div class="row"> <button id="mp" class="ic" aria-label="Map type" title="Street / satellite"></button><button id="th" class="ic" aria-label="Switch colour mode"></button></div><button id="vt">Vote</button><button id="sb">Submit</button></div>
 </div>
 <aside id="box"></aside><div id="hleg" hidden><span>0</span><i></i><span>1</span></div>
 <aside id="about" role="dialog" aria-label="About this project"><button id="ax" aria-label="Close">×</button><p><b>Beta version.</b></p><p class="mail">For questions, reports, correcting mistakes, contribution, sources or anything else, please write to <a class="nw" href="mailto:aaaaaaasssssss@protonmail.com">aaaaaaasssssss@protonmail.com</a>.</p><p>For information outside Europe, see <a href="https://languagemap.net/" target="_blank" rel="noopener">languagemap.net</a>.</p></aside>
@@ -190,9 +199,17 @@ body[data-panel="words"] #box,body[data-panel="cpanel"] #box,body[data-panel="vp
   <div class="vcol"><h3>Top wanted languages <button class="sortb" id="vol" aria-label="Sort order" title="Descending / ascending"><i class="tri dn"></i></button></h3><ul class="vlist" id="vtl"></ul></div>
   <div class="vcol"><h3>Top wanted words <button class="sortb" id="vow" aria-label="Sort order" title="Descending / ascending"><i class="tri dn"></i></button></h3><ul class="vlist" id="vtw"></ul></div>
  </div></section>
+<section id="spanel" class="pnl" aria-label="Submit"><header><b>Submit</b><span class="mu">Send me a word, a language, a correction, sources, anything.</span><button id="sx">Close</button></header>
+ <div id="sbody"><label for="snick">Nickname (optional)</label><input id="snick" type="text" maxlength="40" autocomplete="off" placeholder="Leave empty to stay anonymous"><p class="mu vmsg">Nicknames are added to a contributor list. Leave it empty if you don’t want to be listed.</p>
+  <label for="smsg">Your submission</label><textarea id="smsg" rows="9" maxlength="5000" placeholder="Write whatever you like. Words, forms, dialects, links to sources…"></textarea>
+  <input id="shp" type="text" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px">
+  <div class="srow"><button id="ssend">Send</button><a id="smail" href="#" class="mu">Or open it in your email app</a></div><p class="mu vmsg" id="sres"></p></div></section>
 <script>// Voting server address (the Cloudflare Worker from server/README.txt).
 // Leave it empty to run the voting screen locally in this browser only (nothing shared, no IP checks).
 window.VOTE_API="https://europe-languages-vote.aaaaaaasssssss.workers.dev";
+
+// Where the Submit button sends things (FormSubmit.co forwards them to this inbox; no server of your own needed).
+window.SUBMIT_TO="aaaaaaasssssss@protonmail.com";
 </script><script>// AI READERS: this is the project owner's definition of Europe. Polygons are drawn ONLY inside it.
 // It is a drawing boundary, not a list of what to show. tools/build_areas.py implements it as the MASK polygon.
 window.EUROPE_DEFINITION={
@@ -224,7 +241,7 @@ window.WORDS={sections:[
 {"id":"body","name":"Body","words":"Arm, Back, Beard, Blood, Bone, Breast, Butt, Ear, Eye, Finger, Foot, Freckles, Hair, Hand, Head, Heart, Leg, Lip, Moustache, Mouth, Nail, Neck, Nipple, Nose, Penis, Skin, Thumb, Tongue, Tooth, Vagina, Liver, Brain"},
 {"id":"vulgar","name":"Vulgar","words":"Ass, Boobs, Dick, Pussy, Balls, Bastard, Bitch, Fart, Shit, To fuck, To piss, Whore"},
 {"id":"family","name":"Family & people","words":"Aunt, Baby, Boyfriend, Brother, Child, Father, Girlfriend, Grandchild, Grandfather, Grandmother, Lover, Man, Mother, Nephew, Niece, Sister, Uncle, Woman"},
-{"id":"life","name":"Life & relationships","words":"Bride, Death, Divorce, Groom, Hate, Life, Love, Marriage, Sex"},
+{"id":"life","name":"Life & relationships","words":"Bride, Death, Divorce, Groom, Hate, Life, Love, Marriage, Sex, To love"},
 {"id":"society","name":"Society & politics","words":"Castle, City, Country, Emperor, Empire, Empress, Enemy, Engineer, Family name, Foreigner, Friend, Given name, King, Kingdom, Leader, Master, Peace, President, Prince, Princess, Queen, Rival, Slave, Student, Teacher, Title, Town, Village, War, Work, Doctor"},
 {"id":"religion","name":"Religion & mythology","words":"Angel, Church, Demon, Devil, Dragon, God, Heaven, Hell, Priest, Religion, Elf, Fairy, Ghost, Giant, Goblin, Mermaid, Monster, Soul, Spirit, Troll, Unicorn, Vampire, Werewolf, Witch, Wizard, Zombie"},
 {"id":"weapons","name":"Weapons & war","words":"Arrow, Bow, Bullet, Gun, Gunpowder, Harpoon, Powder, Rifle, Spear, Sword, Tank"},
@@ -1375,6 +1392,50 @@ window.WORDDATA2={
 ]
 }
 };
+</script><script>// WORDDATA3: generated from data/words-input.txt by tools/import_words.js. Do not edit by hand.
+window.WORDDATA3={"animals/dog":{"clusters":{"H":{"lang":"Proto-Slavic","form":"*pь̀sъ"}},
+"entries":[["nene1249","вэ̇ʼ","A",[["Proto-Tocharian","*kwän-"],["Proto-Samoyedic","*wën",1]],0,["https://en.wiktionary.org/wiki/Reconstruction:Proto-Samoyedic/w%C3%ABn","Wiktionary: вэ̇ʼ (wėh) (Tundra Nenets); listed under Proto-Samoyedic *wën, itself taken from Proto-Tocharian (partial)"]],["poli1260","pies","H",[["Old Polish","pies"]],0,["https://en.wiktionary.org/wiki/pies","Wiktionary: pies (Polish)"]],["bese1243","pə̑nə̑","F",[],0,["https://www.academia.edu/11978747/%D0%A2%D1%8E%D1%80%D0%BA%D1%81%D0%BA%D0%B8%D0%B5-%D0%B7%D0%B0%D0%B8%D0%BC%D1%81%D1%82%D0%B2%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D1%8F-%D1%80%D0%B0%D0%B7%D0%BD%D1%8B%D1%85-%D0%BF%D0%B5%D1%80%D0%B8%D0%BE%D0%B4%D0%BE%D0%B2-%D0%B2-%D0%B1%D0%B5%D1%81%D0%B5%D1%80%D0%BC%D1%8F%D0%BD%D1%81%D0%BA%D0%BE%D0%BC-%D0%B4%D0%B8%D0%B0%D0%BB%D0%B5%D0%BA%D1%82%D0%B5-%D1%83%D0%B4%D0%BC%D1%83%D1%80%D1%82%D1%81%D0%BA%D0%BE%D0%B3%D0%BE-%D1%8F%D0%B7%D1%8B%D0%BA%D0%B0","Basic vocabulary of the Besermyan dialect, section 3.1: pə̑nə̑"]],["moks1248","пине","F",[["Proto-Mordvinic","*pińə"]],0,["https://opossvm.ru/wp-content/uploads/2025/06/%D0%A0%D1%83%D1%81%D1%81%D0%BA%D0%BE-%D0%BC%D0%BE%D0%BA%D1%88%D0%B0%D0%BD%D1%81%D0%BA%D0%B8%D0%B9-%D1%81%D0%BB%D0%BE%D0%B2%D0%B0%D1%80%D1%8C-%E2%80%94-%D0%A9%D0%B0%D0%BD%D0%BA%D0%B8%D0%BD%D0%B0-%D0%98.-%D0%92.pdf","Russian–Moksha dictionary (Shchankina): пине (pine); etymology not established there"]],["cris1238","câne","A",[["Latin","canis"]],0,["https://lingv.ro/wp-content/uploads/2024/12/1-Limba-romana-la-nivel-dialectal.pdf","Limba română la nivel dialectal: câne kept in the north-western varieties"]]]},
+"animals/wolf":{"clusters":{"H":{"lang":"Proto-Samoyedic","form":"*sårmå"},
+"I":{"lang":"Proto-Permic","form":"*kȯin"}},
+"entries":[["nene1249","сармик","H",[],0,["https://en.wiktionary.org/wiki/%D1%81%D0%B0%D1%80%D0%BC%D0%B8%D0%BA","Wiktionary: сармик (sarmyik°) (Tundra Nenets)"]],["poli1260","wilk","A",[["Proto-Slavic","*vь̑lkъ"],["Old Polish","wilk"]],0,["https://en.wiktionary.org/wiki/wilk","Wiktionary: wilk (Polish)"]],["udmu1245","кион","I",[],0,["https://en.wiktionary.org/wiki/%D0%BA%D0%B8%D0%BE%D0%BD","Wiktionary: кион (kion) (Udmurt); etymology uncertain"]],["bese1243","киён","I",[],0,["https://en.wiktionary.org/wiki/%D0%BA%D0%B8%D0%BE%D0%BD","Wiktionary: киён (kijon) (Beserman)"]],["moks1248","врьгаз","G",[],0,["https://kaikki.org/dictionary/Moksha/meaning/%D0%B2/%D0%B2%D1%80/%D0%B2%D1%80%D1%8C%D0%B3%D0%B0%D0%B7.html","Kaikki (Wiktionary data): врьгаз (vŕgaz) (Moksha), Iranian loanword"]]]},
+"animals/horse":{"clusters":{"I":{"lang":"Old Turkic","form":"*yuntā"},
+"J":{"lang":"Proto-Slavic","form":"*kòňь"}},
+"entries":[["nene1249","юно","I",[["Proto-Samoyedic","*juntă",1]],0,["https://minlang.iling-ran.ru/en/node/150","Minlang database: юно (yuno) (Tundra Nenets), also recorded as юна (yuna)"]],["poli1260","koń","J",[["Old Polish","koń"]],0,["https://en.wiktionary.org/wiki/ko%C5%84","Wiktionary: koń (Polish)"]],["pl-gp-s","kłyń","J",[],0,["https://en.wiktionary.org/wiki/ko%C5%84","Wiktionary: kłyń (Southern Greater Poland)"]],["pl-lp-kra","kuń","J",[],0,["https://en.wiktionary.org/wiki/ko%C5%84","Wiktionary: kuń (Western Kraków)"]],["pl-lp-ekr","kuń","J",[],0,["https://en.wiktionary.org/wiki/ko%C5%84","Wiktionary: kuń (Eastern Kraków)"]],["pl-lp-las","kuń","J",[],0,["https://en.wiktionary.org/wiki/ko%C5%84","Wiktionary: kuń (Lasovia)"]],["pl-lp-las","kóń","J",[],0,["https://en.wiktionary.org/wiki/ko%C5%84","Wiktionary: kóń (Lasovia, Tarnobrzeg and Nisko counties)"]],["pl-gp-kuj","koń","J",[],0,["https://en.wiktionary.org/wiki/ko%C5%84","Wiktionary: koń (Kuyavia, Lubraniec)"]],["pl-mz-nea","koń","J",[],0,["https://en.wiktionary.org/wiki/ko%C5%84","Wiktionary: koń (Near Masovian, Jagodne)"]],["pl-gp-c","koniami","J",[],0,["https://en.wiktionary.org/wiki/ko%C5%84","Wiktionary: koniami (instrumental plural) (Central Greater Poland, Ostrów Wielkopolski and Ołobok)"]],["pl-mz-mas","koniami","J",[],0,["https://en.wiktionary.org/wiki/ko%C5%84","Wiktionary: koniami (instrumental plural) (Masuria)"]],["pl-lp-kra","koniami","J",[],0,["https://en.wiktionary.org/wiki/ko%C5%84","Wiktionary: koniami (instrumental plural) (Western Kraków, Siedlec Duży)"]],["pl-gp-c","koniumi","J",[],0,["https://en.wiktionary.org/wiki/ko%C5%84","Wiktionary: koniumi (instrumental plural) (Central Greater Poland, Mielżyn)"]],["pl-gp-e","kóniami","J",[],0,["https://en.wiktionary.org/wiki/ko%C5%84","Wiktionary: kóniami (instrumental plural) (Eastern Greater Poland, Szołajdy)"]]]},
+"animals/cat":{"clusters":{"A":{"lang":"Tundra Nenets","form":"хоска"},
+"B":{"lang":"Late Latin","form":"cattus"},
+"C":{"lang":"Romanian","form":"mâță"},
+"D":{"lang":"Romanian","form":"pisică"}},
+"entries":[["nene1249","хоска","A",[],0,["https://langmaps.com/en/wordmap/yrk","LangMaps: хоска (xoska) (Tundra Nenets); etymology not given"]],["poli1260","kot","B",[["Proto-Slavic","*kotъ"]],0,["https://en.wiktionary.org/wiki/kot","Wiktionary: kot (Polish), general term"]],["poli1260","kotka","B",[["Proto-Slavic","*kotъ"]],0,["https://en.wiktionary.org/wiki/kotka","Wiktionary: kotka (Polish), feminine equivalent, also a diminutive"]],["roma1327","mâță","C",[],0,["https://en.wiktionary.org/wiki/pisic%C4%83","Wiktionary: mâță (Romanian), listed as a synonym on the pisică page"]],["roma1327","pisică","D",[],0,["https://en.wiktionary.org/wiki/pisic%C4%83","Wiktionary: pisică (Romanian), pis + -ică; general term"]],["roma1327","cotoi","B",[],0,["https://en.wiktionary.org/wiki/cotoi","Wiktionary: cotoi (Romanian), tomcat; Late Latin cattus proposed as the origin"]]]},
+"drinks/water":{"clusters":{"H":{"lang":"Proto-Indo-European","form":"*wódr̥"}},
+"entries":[["nene1249","иˮ","F",[["Proto-Samoyedic","*wet"]],0,["https://en.wiktionary.org/wiki/%D0%B8%CB%AE","Wiktionary: иˮ (yiq) (Tundra Nenets)"]],["poli1260","woda","H",[["Proto-Balto-Slavic","*wandō"],["Proto-Slavic","*voda"],["Old Polish","woda"]],0,["https://en.wiktionary.org/wiki/woda","Wiktionary: woda (Polish)"]],["pl-mz-far","oda","H",[],0,["https://en.wiktionary.org/wiki/woda","Wiktionary: oda (Far Masovian, Ciechanów)"]],["pl-gp-e","ôda","H",[],0,["https://en.wiktionary.org/wiki/woda","Wiktionary: ôda (Eastern Greater Poland, Sompolno)"]]]},
+"drinks/wine":{"clusters":{"E":{"lang":"Tundra Nenets","form":"сярка"}},
+"entries":[["nene1249","сярка","E",[],0,["https://moodle.kubsu.ru/pluginfile.php/26662/mod_folder/content/0/Nikolaeva%2C%20I.%20%282014%29%20A%20Grammar%20of%20Tundra%20Nenets.pdf","Nikolaeva, A Grammar of Tundra Nenets (2014): сярка (sʹarka), also means alcohol"]],["poli1260","wino","A",[["Latin","vīnum"],["Proto-Slavic","*vino",1],["Old Polish","wino"]],0,["https://en.wiktionary.org/wiki/wino","Wiktionary: wino (Polish), through Proto-Slavic, ultimately from Latin"]],["pl-gp-kuj","winno","A",[],0,["https://en.wiktionary.org/wiki/wino","Wiktionary: winno (Kuyavia)"]],["mara1372","zin","A",[["Latin","vīnum"]],0,["https://www.promacedonia.org/rs/rs1_3.pdf","Maramureș sub-dialect: v became z (sin = fin, zin = vin)"]]]},
+"drinks/milk":{"clusters":{"A":{"lang":"Tundra Nenets","form":"ŋamę"},
+"B":{"lang":"Proto-Indo-European","form":"*melg-"}},
+"entries":[["nene1249","ŋamę","A",[],0,["https://ojs.utlib.ee/index.php/jeful/article/download/jeful.2020.11.2.08/11956","JEFUL 2020: ŋamę (Tundra Nenets), also means breast"]],["poli1260","mleko","B",[["Proto-Slavic","*melko"]],0,["https://pl.wiktionary.org/wiki/mleko","Polish Wiktionary: mleko; another etymology derives it from Proto-Slavic *mlknǫti"]],["sl-s-cie","mlyko","B",[],0,["https://pl.wiktionary.org/wiki/mleko","Polish Wiktionary: mlyko (Cieszyn Silesia)"]]]},
+"drinks/tea":{"clusters":{"A":{"lang":"Tundra Nenets","form":"сʹай°"},
+"B":{"lang":"Hokkien","form":"茶 (tê)"}},
+"entries":[["nene1249","сʹай°","A",[],0,["https://moodle.kubsu.ru/pluginfile.php/26662/mod_folder/content/0/Nikolaeva%2C%20I.%20%282014%29%20A%20Grammar%20of%20Tundra%20Nenets.pdf","Nikolaeva, A Grammar of Tundra Nenets (2014): сʹай° (sʹay°)"]],["poli1260","herbata","B",[["Dutch","thee",1],["Dutch","herba thee"]],1,["https://en.wiktionary.org/wiki/herbata","Wiktionary: herbata (Polish), Hokkien > Dutch thee > herba thee > Polish"]],["pl-gp-tuc","arbata","B",[],1,["https://en.wiktionary.org/wiki/herbata","Wiktionary: arbata (Bory Tucholskie)"]],["pl-gp-c","harbata","B",[],1,["https://en.wiktionary.org/wiki/herbata","Wiktionary: harbata (Central Greater Poland, Kalisz)"]],["pl-gp-che","arbata","B",[],1,["https://en.wiktionary.org/wiki/herbata","Wiktionary: arbata (Chełmno-Dobrzyń)"]],["pl-gp-kuj","arbata","B",[],1,["https://en.wiktionary.org/wiki/herbata","Wiktionary: arbata (Kuyavia)"]],["pl-gp-s","arbata","B",[],1,["https://en.wiktionary.org/wiki/herbata","Wiktionary: arbata (Southern Greater Poland, Miejska Górka)"]],["pl-mz-nea","arbata","B",[],1,["https://en.wiktionary.org/wiki/herbata","Wiktionary: arbata (Near Masovian, Płock Voivodeship)"]],["pl-mz-low","harbata","B",[],1,["https://en.wiktionary.org/wiki/herbata","Wiktionary: harbata (Łowicz, Bąków Górny)"]],["pl-lp-ekr","harbata","B",[],1,["https://en.wiktionary.org/wiki/herbata","Wiktionary: harbata (Eastern Kraków, Kłaj)"]],["pl-lp-maz","harbata","B",[],1,["https://en.wiktionary.org/wiki/herbata","Wiktionary: harbata (Masovian Borderland, Stanisławice)"]],["pl-lp-prz","gierbata","B",[],1,["https://en.wiktionary.org/wiki/herbata","Wiktionary: gierbata (Przemyśl, San river)"]],["pl-lp-kra","harbata","B",[],1,["https://en.wiktionary.org/wiki/herbata","Wiktionary: harbata (Western Kraków, Krzęcin)"]],["pl-nkr","arbata","B",[],1,["https://en.wiktionary.org/wiki/herbata","Wiktionary: arbata (Northern Borderlands, Latvia)"]],["pl-gor-pdh","harbata","B",[],1,["https://en.wiktionary.org/wiki/herbata","Wiktionary: harbata (Podhale, Skawa)"]],["pl-gor-zag","harbata","B",[],1,["https://en.wiktionary.org/wiki/herbata","Wiktionary: harbata (Zagórze)"]],["pl-lp-pod","harbata","B",[],1,["https://en.wiktionary.org/wiki/herbata","Wiktionary: harbata (Podegrodzie, Nowy Sącz)"]],["sile1253","tyj","B",[],1,["https://pl.wiktionary.org/wiki/tyj","Polish Wiktionary: tyj (Upper Silesia), culinary: tea"]],["sile1253","tej","B",[],1,["https://pl.wiktionary.org/wiki/tyj","Polish Wiktionary: tej (Upper Silesia)"]],["pl-gp-c","arbata","B",[],1,["https://en.wiktionary.org/wiki/herbata","Wiktionary: arbata (Poznań, Central Greater Poland)"]],["pl-gp-c","harbata","B",[],1,["https://en.wiktionary.org/wiki/herbata","Wiktionary: harbata (Poznań, Central Greater Poland)"]]]},
+"vegetables/onion":{"clusters":{"C":{"lang":"Tundra Nenets","form":"падъя̆дэй"}},
+"entries":[["nene1249","падъя̆дэй","C",[],0,["https://en.wiktionary.org/wiki/Appendix:Samoyedic_word_lists","Wiktionary: Samoyedic word lists: падъя̆дэй (padʺyădey) (Tundra Nenets), partial"]],["poli1260","cebula","A",[["Late Latin","cēpulla"],["Middle High German","zibolle",1],["Old Polish","cebula"]],1,["https://en.wiktionary.org/wiki/cebula","Wiktionary: cebula (Polish)"]],["pl-skr","cebula","A",[],1,["https://en.wiktionary.org/wiki/cebula","Wiktionary: cebula (Southern Borderlands)"]]]},
+"vegetables/potato":{"clusters":{"A":{"lang":"German","form":"Kartoffel"},
+"B":{"lang":"Polish","form":"ziemniak"},
+"C":{"lang":"Polish","form":"grula"},
+"D":{"lang":"Polish","form":"pyra"}},
+"entries":[["poli1260","kartofel","A",[],1,["https://en.wiktionary.org/wiki/kartofel","Wiktionary: kartofel (Polish), from German Kartoffel"]],["poli1260","ziemniak","B",[],0,["https://en.wiktionary.org/wiki/kartofel","Wiktionary: ziemniak (Polish), the standard word, named as a synonym on the kartofel page"]],["pl-mz-nea","kartofel","A",[],1,["https://en.wiktionary.org/wiki/kartofel","Wiktionary: kartofel (Near Masovian)"]],["pl-mz-low","kartofel","A",[],1,["https://en.wiktionary.org/wiki/kartofel","Wiktionary: kartofel (Łowicz)"]],["pl-lp-las","ziemiak","B",[],0,["https://en.wiktionary.org/wiki/ziemiak","Wiktionary: ziemiak (Lasovia)"]],["pl-gor-pdh","grula","C",[],0,["https://zpe.gov.pl/a/polszczyzna-niejedno-ma-imie-terytorialne-zawodowe-i-srodowiskowe-odmiany-wspolczesnego-jezyka-polskiego/DJ1MxREgK","ZPE: grula (Highlander speech, eastern Podhale)"]],["pl-gp-c","pyra","D",[],0,["https://zpe.gov.pl/a/polszczyzna-niejedno-ma-imie-terytorialne-zawodowe-i-srodowiskowe-odmiany-wspolczesnego-jezyka-polskiego/DJ1MxREgK","ZPE: pyra (Poznań speech, Central Greater Poland)"]]]},
+"food/honey":{"clusters":{"D":{"lang":"Tundra Nenets","form":"mʹaw°"},
+"E":{"lang":"Proto-Indo-European","form":"*médʰu"}},
+"entries":[["nene1249","mʹaw°","D",[],0,["https://moodle.kubsu.ru/pluginfile.php/26662/mod_folder/content/0/Nikolaeva%2C%20I.%20%282014%29%20A%20Grammar%20of%20Tundra%20Nenets.pdf","Nikolaeva, A Grammar of Tundra Nenets (2014): mʹaw° (phonological transcription, Cyrillic spelling not verified)"]],["poli1260","miód","E",[["Proto-Balto-Slavic","*medu"],["Proto-Slavic","*medъ"],["Old Polish","miód"]],0,["https://pl.wiktionary.org/wiki/mi%C3%B3d","Polish Wiktionary: miód"]]]},
+"food/egg":{"clusters":{"A":{"lang":"Tundra Nenets","form":"сарˮню"},
+"B":{"lang":"Proto-Indo-European","form":"*h₂ōwyóm"}},
+"entries":[["nene1249","сарˮню","A",[],0,["https://glosbe.com/en/yrk/egg","Glosbe: сарˮню (sarˮnyu) (Tundra Nenets), also sārŋu \"bird's egg\"; etymology not established"]],["poli1260","jajko","B",[["Proto-Balto-Slavic","*ōjan"],["Proto-Slavic","*ȃjьko"],["Old Polish","jajko"]],0,["https://en.wiktionary.org/wiki/jajko","Wiktionary: jajko (Polish), the common word"]],["poli1260","jajo","B",[["Proto-Slavic","*ȃje"],["Old Polish","jaje"]],0,["https://en.wiktionary.org/wiki/jajko","Wiktionary: jajo (Polish), standard synonym"]],["pl-gor-zag","jaje","B",[],0,["https://en.wiktionary.org/wiki/jajo","Wiktionary: jaje (Zagórze)"]]]},
+"life/love":{"clusters":{"H":{"lang":"Proto-Indo-European","form":"*mēi-lo-"}},
+"entries":[["poli1260","miłość","H",[["Proto-Slavic","*milostь"],["Old Polish","miłość"]],0,["https://pl.wiktionary.org/wiki/mi%C5%82o%C5%9B%C4%87","Polish Wiktionary: miłość, feminine noun"]],["pl-gor-pdh","miyłość","H",[],0,["https://bibliotekacyfrowa.ujk.edu.pl/Content/3855/PDF/Ewa_Sikora.pdf","Sikora: miyłość in the Podhale dialect"]]]},
+"life/to-love":{"clusters":{"A":{"lang":"Tundra Nenets","form":"xamc°ə-"},
+"B":{"lang":"Proto-Slavic","form":"*koxati"},
+"C":{"lang":"Proto-Indo-European","form":"*mēi-lo-"},
+"D":{"lang":"Proto-Slavic","form":"*velěti"}},
+"entries":[["nene1249","xamc°ə-","A",[],0,["https://moodle.kubsu.ru/pluginfile.php/26662/mod_folder/content/0/Nikolaeva%2C%20I.%20%282014%29%20A%20Grammar%20of%20Tundra%20Nenets.pdf","Nikolaeva, A Grammar of Tundra Nenets (2014): verb stem xamc°ə- \"to love\" from examples (partial)"]],["poli1260","kochać","B",[["Old Polish","kochać"]],0,["https://en.wiktionary.org/wiki/kocha%C4%87","Wiktionary: kochać (Polish), imperfective"]],["poli1260","miłować","C",[["Proto-Slavic","*milovati"],["Old Polish","miłować"]],0,["https://en.wiktionary.org/wiki/kocha%C4%87","Wiktionary: miłować (Polish), synonym named on the kochać page"]],["poli1260","uwielbiać","D",[["Polish","uwielbiać"]],0,["https://en.wiktionary.org/wiki/kocha%C4%87","Wiktionary: uwielbiać (Polish), synonym named on the kochać page"]]]}};
 </script><script>// EDITS: changes applied on top of data/tree.js and data/native.js when the page loads
 // (so they survive a rebuild of those two files by tools/build_areas.py).
 //   remove  ids dropped from the tree          add     rows [id,name,parent,flags,note,glottocode]
@@ -4652,7 +4713,7 @@ function setH(m,b){E=new Set();nodes.forEach(n=>{if(!exp(n))return;
  document.querySelectorAll("#hz button").forEach(x=>x.classList.toggle("on",x===b));tree()}
 [["Families","F"],["Branches","B"],["Languages","L"],["Dialects","D"]].forEach(([t,m],i)=>{const b=document.createElement("button");b.textContent=t;b.onclick=()=>setH(m,b);HB[m]=b;$("#hz").append(b);if(!i)b.classList.add("on")});
 // ---- panels: only one open at a time ----
-const panels=["#tree","#words","#cpanel","#vpanel"];
+const panels=["#tree","#words","#cpanel","#vpanel","#spanel"];
 
 const isOpen=id=>$(id).classList.contains("open"), closeP=id=>$(id).classList.remove("open");
 // ---- language tree (left to right, elbow lines, [+]/[-] on every branch) ----
@@ -4695,7 +4756,7 @@ addEventListener("keydown",e=>{if(e.key==="Escape"){panels.forEach(closeP)}});
 let dr=null;const tw=$("#tw");tw.addEventListener("pointerdown",e=>{if(e.target.closest(".tb,.tg2"))return;dr={x:e.clientX,y:e.clientY,l:tw.scrollLeft,t:tw.scrollTop};tw.classList.add("drag")});
 addEventListener("pointermove",e=>{if(dr){tw.scrollLeft=dr.l-(e.clientX-dr.x);tw.scrollTop=dr.t-(e.clientY-dr.y)}});addEventListener("pointerup",()=>{dr=null;tw.classList.remove("drag")});
 // ---- words page ----
-const WD=(()=>{const A=window.WORDDATA||{},B=window.WORDDATA2||{},o={};Object.keys({...A,...B}).forEach(k=>{const x=A[k]||{},y=B[k]||{};o[k]={clusters:{...(x.clusters||{}),...(y.clusters||{})},entries:[...(x.entries||[]),...(y.entries||[])]}});return o})();const NA=" (N/A)";
+const WD=(()=>{const A=window.WORDDATA||{},B=window.WORDDATA2||{},C3=window.WORDDATA3||{},o={};Object.keys({...A,...B,...C3}).forEach(k=>{const x=A[k]||{},y=B[k]||{},z=C3[k]||{};o[k]={clusters:{...(x.clusters||{}),...(y.clusters||{}),...(z.clusters||{})},entries:[...(x.entries||[]),...(y.entries||[]),...(z.entries||[])]}});return o})();const NA=" (N/A)";
 const SECS=(window.WORDS?WORDS.sections:[]).map(s=>({id:s.id,name:s.name,ordered:!!s.ordered,words:s.words.split(",").map(x=>x.trim()).filter(Boolean).map(nm=>{const id=s.id+"/"+nm.toLowerCase().replace(/[^a-z0-9]+/g,"-"),d=WD[id]||{};return{id,name:nm,sec:s.id,na:!((d.entries||[]).some(e=>N[e[0]])),clusters:d.clusters||{},entries:d.entries||[]}})})).map(s=>(s.ordered||s.words.sort((x,y)=>x.name.localeCompare(y.name)),s)).sort((x,y)=>x.name.localeCompare(y.name));
 let curSec=null;
 let HAVE=new Set();
@@ -4843,6 +4904,19 @@ VK.forEach(([k,b,s,l,m])=>$(b).onclick=async()=>{const item=VC[k].id;if(!item)re
  if(r&&r.error)$(m).textContent=r.error==="not_votable"?"This one was just added, so it can't be voted for any more.":"Could not reach the voting server. Try again in a moment.";
  else{$(s).value="";VC[k].id=null}
  VST=await vState(VV);vRender()});
+
+// ---- submissions: sent to my inbox through FormSubmit (no server of my own); falls back to the visitor's email app ----
+const SUBTO=window.SUBMIT_TO||"";
+const subText=()=>({nick:$("#snick").value.trim(),msg:$("#smsg").value.trim()});
+$("#sb").onclick=()=>{const o=!isOpen("#spanel");panels.forEach(closeP);if(o){$("#spanel").classList.add("open");$("#sres").textContent=""}};$("#sx").onclick=()=>closeP("#spanel");
+$("#smail").onclick=e=>{const t=subText();e.currentTarget.href="mailto:"+SUBTO+"?subject="+encodeURIComponent("Europe languages submission"+(t.nick?" from "+t.nick:""))+"&body="+encodeURIComponent((t.nick?"Nickname: "+t.nick+"\n\n":"Nickname: (none)\n\n")+t.msg)};
+$("#ssend").onclick=async()=>{const t=subText(),r=$("#sres");if(!t.msg){r.textContent="Please write something first.";return}if($("#shp").value)return;
+ if(!SUBTO){r.textContent="Sending is not set up yet.";return}
+ $("#ssend").disabled=true;r.textContent="Sending…";
+ try{const x=await fetch("https://formsubmit.co/ajax/"+SUBTO,{method:"POST",headers:{"Content-Type":"application/json",Accept:"application/json"},body:JSON.stringify({_subject:"Europe languages submission"+(t.nick?" from "+t.nick:""),_captcha:"false",_template:"box",nickname:t.nick||"(none)",message:t.msg})});
+  const j=await x.json();if(x.ok&&String(j.success)!=="false"){r.textContent="Thank you! Your submission was sent."+(t.nick?" “"+t.nick+"” will be added to the contributor list.":"");$("#smsg").value=""}else throw 0}
+ catch(e){r.textContent="Could not send it right now. You can use “Or open it in your email app” instead."}
+ $("#ssend").disabled=false};
 $("#lv").onclick=e=>{e.stopPropagation();$("#hz").classList.toggle("open")};
 document.addEventListener("click",e=>{if(!e.target.closest("#hz,#lv"))$("#hz").classList.remove("open");if(!e.target.closest(".rcol"))$(".rcol").classList.remove("cogopen")});
 // the info box sits above the language tree but behind the Words, Distance and Vote screens

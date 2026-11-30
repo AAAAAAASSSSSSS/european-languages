@@ -1,0 +1,88 @@
+# NEW WORDS, one entry per line, fields separated by " | ":
+# word | node id | form | root (Language:form) | chain (Lang:form > Lang:form, add ! after a step borrowed from the previous one) | borrowed (1/0) | source url | hover text
+# Same root text for the same word = same cluster/colour. Run: python3 tools/bundle.py   (it compiles this file into data/worddata3.js)
+# Several forms for one language = several lines. Lines starting with # are ignored.
+animals/dog | nene1249 | вэ̇ʼ | Proto-Indo-European:*ḱwṓ | Proto-Tocharian:*kwän- > Proto-Samoyedic:*wën! | 0 | https://en.wiktionary.org/wiki/Reconstruction:Proto-Samoyedic/w%C3%ABn | Wiktionary: вэ̇ʼ (wėh) (Tundra Nenets); listed under Proto-Samoyedic *wën, itself taken from Proto-Tocharian (partial)
+animals/dog | poli1260 | pies | Proto-Slavic:*pь̀sъ | Old Polish:pies | 0 | https://en.wiktionary.org/wiki/pies | Wiktionary: pies (Polish)
+animals/dog | bese1243 | pə̑nə̑ | Proto-Uralic:*penä | | 0 | https://www.academia.edu/11978747/Тюркские-заимствования-разных-периодов-в-бесермянском-диалекте-удмуртского-языка | Basic vocabulary of the Besermyan dialect, section 3.1: pə̑nə̑
+animals/dog | moks1248 | пине | Proto-Uralic:*penä | Proto-Mordvinic:*pińə | 0 | https://opossvm.ru/wp-content/uploads/2025/06/Русско-мокшанский-словарь-—-Щанкина-И.-В.pdf | Russian–Moksha dictionary (Shchankina): пине (pine); etymology not established there
+animals/dog | cris1238 | câne | Proto-Indo-European:*ḱwṓ | Latin:canis | 0 | https://lingv.ro/wp-content/uploads/2024/12/1-Limba-romana-la-nivel-dialectal.pdf | Limba română la nivel dialectal: câne kept in the north-western varieties
+animals/wolf | nene1249 | сармик | Proto-Samoyedic:*sårmå | | 0 | https://en.wiktionary.org/wiki/%D1%81%D0%B0%D1%80%D0%BC%D0%B8%D0%BA | Wiktionary: сармик (sarmyik°) (Tundra Nenets)
+animals/wolf | poli1260 | wilk | Proto-Indo-European:*wĺ̥kʷos | Proto-Slavic:*vь̑lkъ > Old Polish:wilk | 0 | https://en.wiktionary.org/wiki/wilk | Wiktionary: wilk (Polish)
+animals/wolf | udmu1245 | кион | Proto-Permic:*kȯin | | 0 | https://en.wiktionary.org/wiki/кион | Wiktionary: кион (kion) (Udmurt); etymology uncertain
+animals/wolf | bese1243 | киён | Proto-Permic:*kȯin | | 0 | https://en.wiktionary.org/wiki/кион | Wiktionary: киён (kijon) (Beserman)
+animals/wolf | moks1248 | врьгаз | Proto-Mordvinic:*vərgas | | 0 | https://kaikki.org/dictionary/Moksha/meaning/%D0%B2/%D0%B2%D1%80/%D0%B2%D1%80%D1%8C%D0%B3%D0%B0%D0%B7.html | Kaikki (Wiktionary data): врьгаз (vŕgaz) (Moksha), Iranian loanword
+animals/horse | nene1249 | юно | Old Turkic:*yuntā | Proto-Samoyedic:*juntă! | 0 | https://minlang.iling-ran.ru/en/node/150 | Minlang database: юно (yuno) (Tundra Nenets), also recorded as юна (yuna)
+animals/horse | poli1260 | koń | Proto-Slavic:*kòňь | Old Polish:koń | 0 | https://en.wiktionary.org/wiki/ko%C5%84 | Wiktionary: koń (Polish)
+animals/horse | pl-gp-s | kłyń | Proto-Slavic:*kòňь | | 0 | https://en.wiktionary.org/wiki/ko%C5%84 | Wiktionary: kłyń (Southern Greater Poland)
+animals/horse | pl-lp-kra | kuń | Proto-Slavic:*kòňь | | 0 | https://en.wiktionary.org/wiki/ko%C5%84 | Wiktionary: kuń (Western Kraków)
+animals/horse | pl-lp-ekr | kuń | Proto-Slavic:*kòňь | | 0 | https://en.wiktionary.org/wiki/ko%C5%84 | Wiktionary: kuń (Eastern Kraków)
+animals/horse | pl-lp-las | kuń | Proto-Slavic:*kòňь | | 0 | https://en.wiktionary.org/wiki/ko%C5%84 | Wiktionary: kuń (Lasovia)
+animals/horse | pl-lp-las | kóń | Proto-Slavic:*kòňь | | 0 | https://en.wiktionary.org/wiki/ko%C5%84 | Wiktionary: kóń (Lasovia, Tarnobrzeg and Nisko counties)
+animals/horse | pl-gp-kuj | koń | Proto-Slavic:*kòňь | | 0 | https://en.wiktionary.org/wiki/ko%C5%84 | Wiktionary: koń (Kuyavia, Lubraniec)
+animals/horse | pl-mz-nea | koń | Proto-Slavic:*kòňь | | 0 | https://en.wiktionary.org/wiki/ko%C5%84 | Wiktionary: koń (Near Masovian, Jagodne)
+animals/horse | pl-gp-c | koniami | Proto-Slavic:*kòňь | | 0 | https://en.wiktionary.org/wiki/ko%C5%84 | Wiktionary: koniami (instrumental plural) (Central Greater Poland, Ostrów Wielkopolski and Ołobok)
+animals/horse | pl-mz-mas | koniami | Proto-Slavic:*kòňь | | 0 | https://en.wiktionary.org/wiki/ko%C5%84 | Wiktionary: koniami (instrumental plural) (Masuria)
+animals/horse | pl-lp-kra | koniami | Proto-Slavic:*kòňь | | 0 | https://en.wiktionary.org/wiki/ko%C5%84 | Wiktionary: koniami (instrumental plural) (Western Kraków, Siedlec Duży)
+animals/horse | pl-gp-c | koniumi | Proto-Slavic:*kòňь | | 0 | https://en.wiktionary.org/wiki/ko%C5%84 | Wiktionary: koniumi (instrumental plural) (Central Greater Poland, Mielżyn)
+animals/horse | pl-gp-e | kóniami | Proto-Slavic:*kòňь | | 0 | https://en.wiktionary.org/wiki/ko%C5%84 | Wiktionary: kóniami (instrumental plural) (Eastern Greater Poland, Szołajdy)
+animals/cat | nene1249 | хоска | Tundra Nenets:хоска | | 0 | https://langmaps.com/en/wordmap/yrk | LangMaps: хоска (xoska) (Tundra Nenets); etymology not given
+animals/cat | poli1260 | kot | Late Latin:cattus | Proto-Slavic:*kotъ | 0 | https://en.wiktionary.org/wiki/kot | Wiktionary: kot (Polish), general term
+animals/cat | poli1260 | kotka | Late Latin:cattus | Proto-Slavic:*kotъ | 0 | https://en.wiktionary.org/wiki/kotka | Wiktionary: kotka (Polish), feminine equivalent, also a diminutive
+animals/cat | roma1327 | mâță | Romanian:mâță | | 0 | https://en.wiktionary.org/wiki/pisic%C4%83 | Wiktionary: mâță (Romanian), listed as a synonym on the pisică page
+animals/cat | roma1327 | pisică | Romanian:pisică | | 0 | https://en.wiktionary.org/wiki/pisic%C4%83 | Wiktionary: pisică (Romanian), pis + -ică; general term
+animals/cat | roma1327 | cotoi | Late Latin:cattus | | 0 | https://en.wiktionary.org/wiki/cotoi | Wiktionary: cotoi (Romanian), tomcat; Late Latin cattus proposed as the origin
+drinks/water | nene1249 | иˮ | Proto-Uralic:*wete | Proto-Samoyedic:*wet | 0 | https://en.wiktionary.org/wiki/%D0%B8%CB%AE | Wiktionary: иˮ (yiq) (Tundra Nenets)
+drinks/water | poli1260 | woda | Proto-Indo-European:*wódr̥ | Proto-Balto-Slavic:*wandō > Proto-Slavic:*voda > Old Polish:woda | 0 | https://en.wiktionary.org/wiki/woda | Wiktionary: woda (Polish)
+drinks/water | pl-mz-far | oda | Proto-Indo-European:*wódr̥ | | 0 | https://en.wiktionary.org/wiki/woda | Wiktionary: oda (Far Masovian, Ciechanów)
+drinks/water | pl-gp-e | ôda | Proto-Indo-European:*wódr̥ | | 0 | https://en.wiktionary.org/wiki/woda | Wiktionary: ôda (Eastern Greater Poland, Sompolno)
+drinks/wine | nene1249 | сярка | Tundra Nenets:сярка | | 0 | https://moodle.kubsu.ru/pluginfile.php/26662/mod_folder/content/0/Nikolaeva%2C%20I.%20%282014%29%20A%20Grammar%20of%20Tundra%20Nenets.pdf | Nikolaeva, A Grammar of Tundra Nenets (2014): сярка (sʹarka), also means alcohol
+drinks/wine | poli1260 | wino | Proto-Italic:*wīnom | Latin:vīnum > Proto-Slavic:*vino! > Old Polish:wino | 0 | https://en.wiktionary.org/wiki/wino | Wiktionary: wino (Polish), through Proto-Slavic, ultimately from Latin
+drinks/wine | pl-gp-kuj | winno | Proto-Italic:*wīnom | | 0 | https://en.wiktionary.org/wiki/wino | Wiktionary: winno (Kuyavia)
+drinks/wine | mara1372 | zin | Proto-Italic:*wīnom | Latin:vīnum | 0 | https://www.promacedonia.org/rs/rs1_3.pdf | Maramureș sub-dialect: v became z (sin = fin, zin = vin)
+drinks/milk | nene1249 | ŋamę | Tundra Nenets:ŋamę | | 0 | https://ojs.utlib.ee/index.php/jeful/article/download/jeful.2020.11.2.08/11956 | JEFUL 2020: ŋamę (Tundra Nenets), also means breast
+drinks/milk | poli1260 | mleko | Proto-Indo-European:*melg- | Proto-Slavic:*melko | 0 | https://pl.wiktionary.org/wiki/mleko | Polish Wiktionary: mleko; another etymology derives it from Proto-Slavic *mlknǫti
+drinks/milk | sl-s-cie | mlyko | Proto-Indo-European:*melg- | | 0 | https://pl.wiktionary.org/wiki/mleko | Polish Wiktionary: mlyko (Cieszyn Silesia)
+drinks/tea | nene1249 | сʹай° | Tundra Nenets:сʹай° | | 0 | https://moodle.kubsu.ru/pluginfile.php/26662/mod_folder/content/0/Nikolaeva%2C%20I.%20%282014%29%20A%20Grammar%20of%20Tundra%20Nenets.pdf | Nikolaeva, A Grammar of Tundra Nenets (2014): сʹай° (sʹay°)
+drinks/tea | poli1260 | herbata | Hokkien:茶 (tê) | Dutch:thee! > Dutch:herba thee | 1 | https://en.wiktionary.org/wiki/herbata | Wiktionary: herbata (Polish), Hokkien > Dutch thee > herba thee > Polish
+drinks/tea | pl-gp-tuc | arbata | Hokkien:茶 (tê) | | 1 | https://en.wiktionary.org/wiki/herbata | Wiktionary: arbata (Bory Tucholskie)
+drinks/tea | pl-gp-c | harbata | Hokkien:茶 (tê) | | 1 | https://en.wiktionary.org/wiki/herbata | Wiktionary: harbata (Central Greater Poland, Kalisz)
+drinks/tea | pl-gp-che | arbata | Hokkien:茶 (tê) | | 1 | https://en.wiktionary.org/wiki/herbata | Wiktionary: arbata (Chełmno-Dobrzyń)
+drinks/tea | pl-gp-kuj | arbata | Hokkien:茶 (tê) | | 1 | https://en.wiktionary.org/wiki/herbata | Wiktionary: arbata (Kuyavia)
+drinks/tea | pl-gp-s | arbata | Hokkien:茶 (tê) | | 1 | https://en.wiktionary.org/wiki/herbata | Wiktionary: arbata (Southern Greater Poland, Miejska Górka)
+drinks/tea | pl-mz-nea | arbata | Hokkien:茶 (tê) | | 1 | https://en.wiktionary.org/wiki/herbata | Wiktionary: arbata (Near Masovian, Płock Voivodeship)
+drinks/tea | pl-mz-low | harbata | Hokkien:茶 (tê) | | 1 | https://en.wiktionary.org/wiki/herbata | Wiktionary: harbata (Łowicz, Bąków Górny)
+drinks/tea | pl-lp-ekr | harbata | Hokkien:茶 (tê) | | 1 | https://en.wiktionary.org/wiki/herbata | Wiktionary: harbata (Eastern Kraków, Kłaj)
+drinks/tea | pl-lp-maz | harbata | Hokkien:茶 (tê) | | 1 | https://en.wiktionary.org/wiki/herbata | Wiktionary: harbata (Masovian Borderland, Stanisławice)
+drinks/tea | pl-lp-prz | gierbata | Hokkien:茶 (tê) | | 1 | https://en.wiktionary.org/wiki/herbata | Wiktionary: gierbata (Przemyśl, San river)
+drinks/tea | pl-lp-kra | harbata | Hokkien:茶 (tê) | | 1 | https://en.wiktionary.org/wiki/herbata | Wiktionary: harbata (Western Kraków, Krzęcin)
+drinks/tea | pl-nkr | arbata | Hokkien:茶 (tê) | | 1 | https://en.wiktionary.org/wiki/herbata | Wiktionary: arbata (Northern Borderlands, Latvia)
+drinks/tea | pl-gor-pdh | harbata | Hokkien:茶 (tê) | | 1 | https://en.wiktionary.org/wiki/herbata | Wiktionary: harbata (Podhale, Skawa)
+drinks/tea | pl-gor-zag | harbata | Hokkien:茶 (tê) | | 1 | https://en.wiktionary.org/wiki/herbata | Wiktionary: harbata (Zagórze)
+drinks/tea | pl-lp-pod | harbata | Hokkien:茶 (tê) | | 1 | https://en.wiktionary.org/wiki/herbata | Wiktionary: harbata (Podegrodzie, Nowy Sącz)
+drinks/tea | sile1253 | tyj | Hokkien:茶 (tê) | | 1 | https://pl.wiktionary.org/wiki/tyj | Polish Wiktionary: tyj (Upper Silesia), culinary: tea
+drinks/tea | sile1253 | tej | Hokkien:茶 (tê) | | 1 | https://pl.wiktionary.org/wiki/tyj | Polish Wiktionary: tej (Upper Silesia)
+vegetables/onion | nene1249 | падъя̆дэй | Tundra Nenets:падъя̆дэй | | 0 | https://en.wiktionary.org/wiki/Appendix:Samoyedic_word_lists | Wiktionary: Samoyedic word lists: падъя̆дэй (padʺyădey) (Tundra Nenets), partial
+vegetables/onion | poli1260 | cebula | Latin:cēpa | Late Latin:cēpulla > Middle High German:zibolle! > Old Polish:cebula | 1 | https://en.wiktionary.org/wiki/cebula | Wiktionary: cebula (Polish)
+vegetables/onion | pl-skr | cebula | Latin:cēpa | | 1 | https://en.wiktionary.org/wiki/cebula | Wiktionary: cebula (Southern Borderlands)
+vegetables/potato | poli1260 | kartofel | German:Kartoffel | | 1 | https://en.wiktionary.org/wiki/kartofel | Wiktionary: kartofel (Polish), from German Kartoffel
+vegetables/potato | poli1260 | ziemniak | Polish:ziemniak | | 0 | https://en.wiktionary.org/wiki/kartofel | Wiktionary: ziemniak (Polish), the standard word, named as a synonym on the kartofel page
+vegetables/potato | pl-mz-nea | kartofel | German:Kartoffel | | 1 | https://en.wiktionary.org/wiki/kartofel | Wiktionary: kartofel (Near Masovian)
+vegetables/potato | pl-mz-low | kartofel | German:Kartoffel | | 1 | https://en.wiktionary.org/wiki/kartofel | Wiktionary: kartofel (Łowicz)
+vegetables/potato | pl-lp-las | ziemiak | Polish:ziemniak | | 0 | https://en.wiktionary.org/wiki/ziemiak | Wiktionary: ziemiak (Lasovia)
+vegetables/potato | pl-gor-pdh | grula | Polish:grula | | 0 | https://zpe.gov.pl/a/polszczyzna-niejedno-ma-imie-terytorialne-zawodowe-i-srodowiskowe-odmiany-wspolczesnego-jezyka-polskiego/DJ1MxREgK | ZPE: grula (Highlander speech, eastern Podhale)
+food/honey | nene1249 | mʹaw° | Tundra Nenets:mʹaw° | | 0 | https://moodle.kubsu.ru/pluginfile.php/26662/mod_folder/content/0/Nikolaeva%2C%20I.%20%282014%29%20A%20Grammar%20of%20Tundra%20Nenets.pdf | Nikolaeva, A Grammar of Tundra Nenets (2014): mʹaw° (phonological transcription, Cyrillic spelling not verified)
+food/honey | poli1260 | miód | Proto-Indo-European:*médʰu | Proto-Balto-Slavic:*medu > Proto-Slavic:*medъ > Old Polish:miód | 0 | https://pl.wiktionary.org/wiki/mi%C3%B3d | Polish Wiktionary: miód
+food/egg | nene1249 | сарˮню | Tundra Nenets:сарˮню | | 0 | https://glosbe.com/en/yrk/egg | Glosbe: сарˮню (sarˮnyu) (Tundra Nenets), also sārŋu "bird's egg"; etymology not established
+food/egg | poli1260 | jajko | Proto-Indo-European:*h₂ōwyóm | Proto-Balto-Slavic:*ōjan > Proto-Slavic:*ȃjьko > Old Polish:jajko | 0 | https://en.wiktionary.org/wiki/jajko | Wiktionary: jajko (Polish), the common word
+food/egg | poli1260 | jajo | Proto-Indo-European:*h₂ōwyóm | Proto-Slavic:*ȃje > Old Polish:jaje | 0 | https://en.wiktionary.org/wiki/jajko | Wiktionary: jajo (Polish), standard synonym
+food/egg | pl-gor-zag | jaje | Proto-Indo-European:*h₂ōwyóm | | 0 | https://en.wiktionary.org/wiki/jajo | Wiktionary: jaje (Zagórze)
+life/love | poli1260 | miłość | Proto-Indo-European:*mēi-lo- | Proto-Slavic:*milostь > Old Polish:miłość | 0 | https://pl.wiktionary.org/wiki/mi%C5%82o%C5%9B%C4%87 | Polish Wiktionary: miłość, feminine noun
+life/love | pl-gor-pdh | miyłość | Proto-Indo-European:*mēi-lo- | | 0 | https://bibliotekacyfrowa.ujk.edu.pl/Content/3855/PDF/Ewa_Sikora.pdf | Sikora: miyłość in the Podhale dialect
+life/to-love | nene1249 | xamc°ə- | Tundra Nenets:xamc°ə- | | 0 | https://moodle.kubsu.ru/pluginfile.php/26662/mod_folder/content/0/Nikolaeva%2C%20I.%20%282014%29%20A%20Grammar%20of%20Tundra%20Nenets.pdf | Nikolaeva, A Grammar of Tundra Nenets (2014): verb stem xamc°ə- "to love" from examples (partial)
+life/to-love | poli1260 | kochać | Proto-Slavic:*koxati | Old Polish:kochać | 0 | https://en.wiktionary.org/wiki/kocha%C4%87 | Wiktionary: kochać (Polish), imperfective
+life/to-love | poli1260 | miłować | Proto-Indo-European:*mēi-lo- | Proto-Slavic:*milovati > Old Polish:miłować | 0 | https://en.wiktionary.org/wiki/kocha%C4%87 | Wiktionary: miłować (Polish), synonym named on the kochać page
+life/to-love | poli1260 | uwielbiać | Proto-Slavic:*velěti | Polish:uwielbiać | 0 | https://en.wiktionary.org/wiki/kocha%C4%87 | Wiktionary: uwielbiać (Polish), synonym named on the kochać page
+drinks/tea | pl-gp-c | arbata | Hokkien:茶 (tê) | | 1 | https://en.wiktionary.org/wiki/herbata | Wiktionary: arbata (Poznań, Central Greater Poland)
+drinks/tea | pl-gp-c | harbata | Hokkien:茶 (tê) | | 1 | https://en.wiktionary.org/wiki/herbata | Wiktionary: harbata (Poznań, Central Greater Poland)
+vegetables/potato | pl-gp-c | pyra | Polish:pyra | | 0 | https://zpe.gov.pl/a/polszczyzna-niejedno-ma-imie-terytorialne-zawodowe-i-srodowiskowe-odmiany-wspolczesnego-jezyka-polskiego/DJ1MxREgK | ZPE: pyra (Poznań speech, Central Greater Poland)
