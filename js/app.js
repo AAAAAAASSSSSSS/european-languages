@@ -308,7 +308,7 @@ $("#wcl").onclick=e=>{const b=e.target.closest(".wl");if(!b)return;WSEL=+b.datas
 window.wordsAt=id=>{panels.forEach(closeP);$("#words").classList.add("open");WSEL=W.ents.get(id)[0].uid;curSec=W.sec;renderSecs();renderPage()};
 $("#rs").onclick=()=>{W=null;WSEL=null;syncHz();$("#rs").hidden=true;$("#wd").classList.remove("on");renderSecs();renderPage();setH(LASTH,HB[LASTH])};
 // ---- cluster: distance between languages from the words they share ----
-const ALLW=SECS.flatMap(s=>s.words),WK=ALLW.map(w=>{const m=new Map();w.entries.forEach(e=>{if(!N[e[0]])return;if(!m.has(e[0]))m.set(e[0],new Set());m.get(e[0]).add(e[2])});return m}).filter(m=>m.size);
+const ALLW=SECS.flatMap(s=>s.words),WKW=ALLW.map(w=>{const m=new Map();w.entries.forEach(e=>{if(!N[e[0]])return;if(!m.has(e[0]))m.set(e[0],new Set());m.get(e[0]).add(e[2])});return{w,m}}).filter(x=>x.m.size),WK=WKW.map(x=>x.m);
 const LNG=[...new Set(WK.flatMap(m=>[...m.keys()]))].sort(byName);
 // A dialect with no form of its own for a word uses the form of its nearest ancestor that has one (e.g. Masovian Borderland uses the Polish word),
 // so dialects are compared on all words, not only on the few that have a regional variant.
@@ -333,22 +333,38 @@ function setHeat(id){if(W){W=null;WSEL=null;$("#rs").hidden=true;$("#wd").classL
  HM={from:id,tiles:heatTiles(id)};S=null;$("#box").hidden=true;$("#rs2").hidden=false;$("#cl").classList.add("on");$("#hleg").hidden=false;lockLevels(true);draw();fitTo(HM.tiles.map(t=>t.mp));tree()}
 function resetHeat(quiet){HM=null;$("#rs2").hidden=true;$("#cl").classList.remove("on");$("#hleg").hidden=true;lockLevels(false);if(!quiet)setH(LASTH,HB[LASTH])}
 $("#rs2").onclick=()=>resetHeat();
+// ---- shared language search box (type to filter, Enter picks the first match) ----
+function langCombo(host,cur,pick){host.innerHTML='<div class="combo cc"><input type="search" placeholder="Type to search a language…" autocomplete="off" aria-label="Language"><ul class="vsug" hidden></ul></div>';
+ const el=host.querySelector("input"),ul=host.querySelector("ul"),fill=()=>{const q=normQ(el.value.trim()),m=LNG.filter(id=>!q||normQ(N[id].name).includes(q));ul.innerHTML=m.map(id=>`<li data-id="${id}">${esc(N[id].name)}</li>`).join("")||'<li class="none">No match</li>';ul.hidden=false},
+  choose=li=>{el.value=N[li.dataset.id].name;ul.hidden=true;pick(li.dataset.id)};
+ el.oninput=fill;el.onfocus=el.onclick=fill;el.onkeydown=e=>{if(e.key==="Enter"){e.preventDefault();const f=ul.querySelector("li[data-id]");if(f)choose(f)}};ul.onclick=e=>{const li=e.target.closest("li[data-id]");if(li)choose(li)};
+ if(cur)el.value=N[cur].name}
+// ---- common words: one column per word of the chosen language, below it the other languages with the same root ----
+function commonHTML(id){const cols=[];
+ WKW.forEach(({w,m})=>{const eid=m.has(id)?id:anc(N[id]).map(a=>a.id).find(x=>m.has(x));if(!eid)return;const cl=m.get(eid),forms=[...new Set(w.entries.filter(e=>e[0]===eid).map(e=>e[1]))];
+  const others=[...m.entries()].filter(([o,set])=>o!==id&&[...set].some(k=>cl.has(k))).map(([o])=>N[o].name).sort((x,y)=>x.localeCompare(y));cols.push({w,forms,via:eid!==id?N[eid].name:"",others})});
+ if(!cols.length)return'<p class="mu">This language has no words recorded yet.</p>';
+ const R=Math.max(1,...cols.map(c=>c.others.length)),head=cols.map(c=>`<th><b>${esc(c.w.name)}</b><br><small>${c.forms.map(esc).join(", ")}${c.via?` · from ${esc(c.via)}`:""}</small></th>`).join("");
+ let rows="";for(let r=0;r<R;r++)rows+="<tr>"+cols.map(c=>`<td>${c.others[r]?esc(c.others[r]):(r===0&&!c.others.length?"-":"")}</td>`).join("")+"</tr>";
+ return`<div class="tw"><table class="ct"><thead><tr>${head}</tr></thead><tbody>${rows}</tbody></table></div><p class="mu">Each column is a word of ${esc(N[id].name)}; below it are the other languages and dialects whose word has the same root. “-” means no other language has it. A dialect without its own form uses its language’s word (“from …”).</p>`}
+let SHOWD=false;const wheelIds=()=>SHOWD?LNG:LNG.filter(id=>!F(N[id],"D"));
 function renderC(){document.querySelectorAll("#cm button").forEach(b=>b.classList.toggle("on",b.dataset.m===CM));const c=$("#cbody");
  if(LNG.length<2){c.innerHTML='<p class="mu">There are not yet two languages with words, so there is nothing to compare.</p>';$("#chint").textContent="";return}
  if(CM==="i"){$("#chint").textContent="distance = shared roots / words both languages have; a dialect without its own form uses its language’s word";
   const cur=LNG.includes(S)?S:LNG.includes(c.dataset.id)?c.dataset.id:"";   // nothing is chosen until the visitor picks (or has selected) a language
-  c.innerHTML=`<div class="combo cc"><input id="cis" type="search" placeholder="Type to search a language…" autocomplete="off" aria-label="Language"><ul class="vsug" id="cil" hidden></ul></div><div id="cr"></div>`;
+  c.innerHTML='<div id="cch"></div><div id="cr"></div>';
   const run=a=>{c.dataset.id=a;const g={},none=[];
    LNG.filter(b=>b!==a).forEach(b=>{const r=sim(a,b);if(r.v===null)none.push(N[b].name);else(g[fmt(r.v)]=g[fmt(r.v)]||[]).push(N[b].name)});
    $("#cr").innerHTML=Object.keys(g).sort((x,y)=>y-x).map(v=>`<p>${g[v].sort((x,y)=>x.localeCompare(y)).map(esc).join(", ")}: <b>${v}</b></p>`).join("")+(none.length?`<p class="mu">No shared words: ${none.sort((x,y)=>x.localeCompare(y)).map(esc).join(", ")}</p>`:"")};
-  const el=$("#cis"),ul=$("#cil"),fill=()=>{const q=normQ(el.value.trim()),m=LNG.filter(id=>!q||normQ(N[id].name).includes(q));ul.innerHTML=m.map(id=>`<li data-id="${id}">${esc(N[id].name)}</li>`).join("")||'<li class="none">No match</li>';ul.hidden=false},
-   choose=li=>{el.value=N[li.dataset.id].name;ul.hidden=true;run(li.dataset.id)};
-  el.oninput=fill;el.onfocus=el.onclick=fill;el.onkeydown=e=>{if(e.key==="Enter"){e.preventDefault();const f=ul.querySelector("li[data-id]");if(f)choose(f)}};ul.onclick=e=>{const li=e.target.closest("li[data-id]");if(li)choose(li)};
-  if(cur){el.value=N[cur].name;run(cur)}else $("#cr").innerHTML='<p class="mu">Choose a language above to see how close the others are.</p>'}
+  langCombo($("#cch"),cur,run);if(cur)run(cur);else $("#cr").innerHTML='<p class="mu">Choose a language above to see how close the others are.</p>'}
+ else if(CM==="c"){$("#chint").textContent="the words of one language, and which other languages share each word’s root";
+  const cur=LNG.includes(S)?S:LNG.includes(c.dataset.cid)?c.dataset.cid:"";
+  c.innerHTML='<div id="cch"></div><div id="cr"></div>';
+  langCombo($("#cch"),cur,id=>{c.dataset.cid=id;$("#cr").innerHTML=commonHTML(id)});
+  if(cur)$("#cr").innerHTML=commonHTML(cur);else $("#cr").innerHTML='<p class="mu">Choose a language above to see which words it shares with others.</p>'}
  else if(CM==="h"){$("#chint").textContent="pick a language: the map is coloured by distance to it, deep blue = 0, bright red = 1";
-  c.innerHTML=`<label>Draw the map from <select id="ch"><option value="">Choose a language…</option>${LNG.map(id=>`<option value="${id}" ${HM&&HM.from===id?"selected":""}>${esc(N[id].name)}</option>`).join("")}</select></label>`;
-  $("#ch").onchange=e=>{if(e.target.value){closeP("#cpanel");setHeat(e.target.value)}}}
- else{$("#chint").textContent="languages joined by average distance (UPGMA); a language meets its closest relatives first";c.innerHTML=`<div id="cwheel">${wheel()}</div>`;zoomWheel($("#cwheel svg"))}c.classList.toggle("wh",CM==="a");$("#cexp").hidden=CM!=="a";showExpl(false)}
+  c.innerHTML='<div id="cch"></div>';langCombo($("#cch"),HM?HM.from:LNG.includes(S)?S:"",id=>{closeP("#cpanel");setHeat(id)})}
+ else{$("#chint").textContent="languages joined by average distance (UPGMA); a language meets its closest relatives first"+(SHOWD?"; dialects are drawn":"; dialects are hidden");if(wheelIds().length<2){c.innerHTML='<p class="mu">There are not enough languages without dialects to draw a wheel. Use “Show dialects”.</p>'}else{c.innerHTML=`<div id="cwheel">${wheel()}</div>`;zoomWheel($("#cwheel svg"))}}c.classList.toggle("wh",CM==="a"&&wheelIds().length>=2);$("#cexp").hidden=CM!=="a";$("#cdlg").hidden=CM!=="a";$("#cdlg").textContent=SHOWD?"Hide dialects":"Show dialects";showExpl(false)}
 function upgma(ids){const n=ids.length,d=[];for(let i=0;i<n;i++){d.push([]);for(let j=0;j<n;j++){const r=i===j?{v:1}:sim(ids[i],ids[j]);d[i][j]=r.v===null?1:1-r.v}}
  const T=ids.map((id,i)=>({id,sz:1,h:0,kids:[],mem:[id]})),steps=[];let act=ids.map((_,i)=>i);
  while(act.length>1){let bi=0,bj=1,bd=Infinity;for(let x=0;x<act.length;x++)for(let y=x+1;y<act.length;y++){const v=d[act[x]][act[y]];if(v<bd){bd=v;bi=x;bj=y}}
@@ -357,7 +373,7 @@ function upgma(ids){const n=ids.length,d=[];for(let i=0;i<n;i++){d.push([]);for(
   act=act.filter(m=>m!==i&&m!==j);act.push(k)}
  const RT=T[act[0]];RT.steps=steps;return RT}
 let LASTU=null;
-function wheel(){const root=LASTU=upgma(LNG),leaves=[],walk=n=>n.kids.length?n.kids.forEach(walk):leaves.push(n);walk(root);
+function wheel(){const root=LASTU=upgma(wheelIds()),leaves=[],walk=n=>n.kids.length?n.kids.forEach(walk):leaves.push(n);walk(root);
  const n=leaves.length,R=Math.max(180,n*15/6.2832),Z=R+Math.min(210,Math.max(...leaves.map(l=>N[l.id].name.length))*7.2+28),Hm=root.h||1;let gi=0;
  leaves.forEach((l,i)=>l.a=i/n*2*Math.PI);
  const pt=(r,a)=>[Z+r*Math.sin(a),Z-r*Math.cos(a)],f=v=>v.toFixed(1);let out="";
@@ -392,6 +408,7 @@ function zoomWheel(svg){if(!svg)return;const v0=svg.viewBox.baseVal,W0=v0.width,
 let EXPL=false;
 function showExpl(on){EXPL=on;$("#cbody").hidden=on;$("#cexpl").hidden=!on;$("#cexp").textContent=on?"Back to wheel":"How it’s calculated";if(on)$("#cexpl").innerHTML=explainHTML()}
 $("#cexp").onclick=()=>showExpl(!EXPL);
+$("#cdlg").onclick=()=>{const was=EXPL;SHOWD=!SHOWD;renderC();if(was)showExpl(true)};
 function explainHTML(){const root=LASTU||upgma(LNG),st=root.steps,nm=id=>N[id].name,dist=(a,b)=>{const r=sim(a,b);return r.v===null?1:1-r.v};
  const lab=nd=>nd.mem.length===1?`<b>${esc(nm(nd.mem[0]))}</b>`:`cluster of ${nd.mem.length} <span class="mu">(${nd.mem.slice(0,3).map(i=>esc(nm(i))).join(", ")}${nd.mem.length>3?`, +${nd.mem.length-3} more`:""})</span>`;
  let ex="";const k=st.findIndex(x=>x.a.mem.length+x.b.mem.length>2&&Math.min(x.a.mem.length,x.b.mem.length)>=1&&x.a.mem.length*x.b.mem.length<=8&&x.a.mem.length*x.b.mem.length>1);
@@ -399,7 +416,7 @@ function explainHTML(){const root=LASTU||upgma(LNG),st=root.steps,nm=id=>N[id].n
   ex=`<h4>Worked example: step ${k+1}</h4><p>${lab(x.a)} and ${lab(x.b)} are joined. Their distance is the average of every pair of members, one from each side:</p><ul>${pr.map(q=>`<li>${esc(nm(q[0]))} – ${esc(nm(q[1]))}: ${fmt(q[2])}</li>`).join("")}</ul><p>${pr.length} pairs, average <b>${fmt(avg)}</b>, the height the table below shows for step ${k+1}: <b>${fmt(x.h)}</b>.</p>`}
  const rows=st.map((x,i)=>{let how="";if(x.a.mem.length===1&&x.b.mem.length===1){const r=sim(x.a.mem[0],x.b.mem[0]);how=r.v===null?"no shared words, so distance 1":`${r.s} of ${r.n} shared words have the same root`}else how="average of all member pairs";
   return`<tr><td>${i+1}</td><td>${lab(x.a)}</td><td>${lab(x.b)}</td><td>${fmt(x.h)}</td><td>${x.sz}</td><td class="mu">${how}</td></tr>`}).join("");
- return`<div class="ex"><h4>1. Distance between two languages</h4><p>The app looks at every word where <b>both</b> languages have an entry. For each of those words it checks whether the two share at least one root (the same colour on the map). With <i>n</i> shared words, of which <i>s</i> have a common root: similarity = <i>s / n</i> and <b>distance = 1 − s / n</b>. A dialect that has no form of its own for a word uses the word of its language (or the nearest ancestor that has one), so dialects are compared on every word and not only on the few with regional variants. Two languages with no word in common get distance 1. Currently ${LNG.length} languages from ${WK.length} words are compared.</p>
+ return`<div class="ex"><h4>1. Distance between two languages</h4><p>The app looks at every word where <b>both</b> languages have an entry. For each of those words it checks whether the two share at least one root (the same colour on the map). With <i>n</i> shared words, of which <i>s</i> have a common root: similarity = <i>s / n</i> and <b>distance = 1 − s / n</b>. Two languages with no word in common get distance 1. ${SHOWD?"Dialects are <b>shown</b>: a dialect that has no form of its own for a word uses the word of its language (or the nearest ancestor that has one), so dialects are compared on every word and not only on the few with regional variants.":"Dialects are <b>hidden</b>: only languages are compared, each with its own word list."} Currently ${root.mem.length} ${SHOWD?"languages and dialects":"languages"} from ${WK.length} words are compared.</p>
  <h4>2. Joining (UPGMA)</h4><p>Every language starts alone. The app repeatedly takes the <b>two closest</b> groups and joins them. The height of the join is their distance. The distance from the new group to any other group is the average of the two old distances, weighted by group size: (<i>size₁ × d₁ + size₂ × d₂</i>) / (<i>size₁ + size₂</i>). This equals the plain average over all member pairs. It repeats until one group is left (${st.length} joins).</p>
  <h4>3. Reading the wheel</h4><p>The distance from the centre shows the join height: joins near the rim are close (low), joins near the centre are distant. Branches are coloured when every member of that group joined at distance 0.5 or less. The last join is at ${fmt(root.h)}.</p>
  ${ex}<h4>All joins in order</h4><div class="tw"><table><thead><tr><th>#</th><th>Group A</th><th>Group B</th><th>Height</th><th>Size</th><th>How</th></tr></thead><tbody>${rows}</tbody></table></div></div>`}
