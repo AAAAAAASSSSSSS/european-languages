@@ -310,7 +310,10 @@ $("#rs").onclick=()=>{W=null;WSEL=null;syncHz();$("#rs").hidden=true;$("#wd").cl
 // ---- cluster: distance between languages from the words they share ----
 const ALLW=SECS.flatMap(s=>s.words),WK=ALLW.map(w=>{const m=new Map();w.entries.forEach(e=>{if(!N[e[0]])return;if(!m.has(e[0]))m.set(e[0],new Set());m.get(e[0]).add(e[2])});return m}).filter(m=>m.size);
 const LNG=[...new Set(WK.flatMap(m=>[...m.keys()]))].sort(byName);
-const sim=(a,b)=>{let n=0,s=0;WK.forEach(m=>{if(m.has(a)&&m.has(b)){n++;if([...m.get(a)].some(k=>m.get(b).has(k)))s++}});return{n,s,v:n?s/n:null}};
+// A dialect with no form of its own for a word uses the form of its nearest ancestor that has one (e.g. Masovian Borderland uses the Polish word),
+// so dialects are compared on all words, not only on the few that have a regional variant.
+const effv=(m,id)=>{if(m.has(id))return m.get(id);const n=N[id];if(!n)return;for(const a of anc(n))if(m.has(a.id))return m.get(a.id)};
+const sim=(a,b)=>{let n=0,s=0;WK.forEach(m=>{const x=effv(m,a),y=effv(m,b);if(x&&y){n++;if([...x].some(k=>y.has(k)))s++}});return{n,s,v:n?s/n:null}};
 const fmt=v=>String(Number(v.toFixed(3)));
 let CM="i";
 // ---- distance heat map: every language that shares words with the chosen one, deep blue (0) to bright red (1) ----
@@ -332,7 +335,7 @@ function resetHeat(quiet){HM=null;$("#rs2").hidden=true;$("#cl").classList.remov
 $("#rs2").onclick=()=>resetHeat();
 function renderC(){document.querySelectorAll("#cm button").forEach(b=>b.classList.toggle("on",b.dataset.m===CM));const c=$("#cbody");
  if(LNG.length<2){c.innerHTML='<p class="mu">There are not yet two languages with words, so there is nothing to compare.</p>';$("#chint").textContent="";return}
- if(CM==="i"){$("#chint").textContent="distance = shared roots / words both languages have";
+ if(CM==="i"){$("#chint").textContent="distance = shared roots / words both languages have; a dialect without its own form uses its language’s word";
   const cur=LNG.includes(S)?S:LNG.includes(c.dataset.id)?c.dataset.id:"";   // nothing is chosen until the visitor picks (or has selected) a language
   c.innerHTML=`<div class="combo cc"><input id="cis" type="search" placeholder="Type to search a language…" autocomplete="off" aria-label="Language"><ul class="vsug" id="cil" hidden></ul></div><div id="cr"></div>`;
   const run=a=>{c.dataset.id=a;const g={},none=[];
@@ -396,7 +399,7 @@ function explainHTML(){const root=LASTU||upgma(LNG),st=root.steps,nm=id=>N[id].n
   ex=`<h4>Worked example: step ${k+1}</h4><p>${lab(x.a)} and ${lab(x.b)} are joined. Their distance is the average of every pair of members, one from each side:</p><ul>${pr.map(q=>`<li>${esc(nm(q[0]))} – ${esc(nm(q[1]))}: ${fmt(q[2])}</li>`).join("")}</ul><p>${pr.length} pairs, average <b>${fmt(avg)}</b>, the height the table below shows for step ${k+1}: <b>${fmt(x.h)}</b>.</p>`}
  const rows=st.map((x,i)=>{let how="";if(x.a.mem.length===1&&x.b.mem.length===1){const r=sim(x.a.mem[0],x.b.mem[0]);how=r.v===null?"no shared words, so distance 1":`${r.s} of ${r.n} shared words have the same root`}else how="average of all member pairs";
   return`<tr><td>${i+1}</td><td>${lab(x.a)}</td><td>${lab(x.b)}</td><td>${fmt(x.h)}</td><td>${x.sz}</td><td class="mu">${how}</td></tr>`}).join("");
- return`<div class="ex"><h4>1. Distance between two languages</h4><p>The app looks at every word where <b>both</b> languages have an entry. For each of those words it checks whether the two share at least one root (the same colour on the map). With <i>n</i> shared words, of which <i>s</i> have a common root: similarity = <i>s / n</i> and <b>distance = 1 − s / n</b>. Two languages with no word in common get distance 1. Currently ${LNG.length} languages from ${WK.length} words are compared.</p>
+ return`<div class="ex"><h4>1. Distance between two languages</h4><p>The app looks at every word where <b>both</b> languages have an entry. For each of those words it checks whether the two share at least one root (the same colour on the map). With <i>n</i> shared words, of which <i>s</i> have a common root: similarity = <i>s / n</i> and <b>distance = 1 − s / n</b>. A dialect that has no form of its own for a word uses the word of its language (or the nearest ancestor that has one), so dialects are compared on every word and not only on the few with regional variants. Two languages with no word in common get distance 1. Currently ${LNG.length} languages from ${WK.length} words are compared.</p>
  <h4>2. Joining (UPGMA)</h4><p>Every language starts alone. The app repeatedly takes the <b>two closest</b> groups and joins them. The height of the join is their distance. The distance from the new group to any other group is the average of the two old distances, weighted by group size: (<i>size₁ × d₁ + size₂ × d₂</i>) / (<i>size₁ + size₂</i>). This equals the plain average over all member pairs. It repeats until one group is left (${st.length} joins).</p>
  <h4>3. Reading the wheel</h4><p>The distance from the centre shows the join height: joins near the rim are close (low), joins near the centre are distant. Branches are coloured when every member of that group joined at distance 0.5 or less. The last join is at ${fmt(root.h)}.</p>
  ${ex}<h4>All joins in order</h4><div class="tw"><table><thead><tr><th>#</th><th>Group A</th><th>Group B</th><th>Height</th><th>Size</th><th>How</th></tr></thead><tbody>${rows}</tbody></table></div></div>`}

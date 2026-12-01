@@ -137,3 +137,64 @@ drinks/wine | cypr1249 | κρασίν | Ancient Greek:κρᾶσις | Medieval G
 drinks/wine | slav1254 | vino | Proto-Italic:*wīnom | | 1 | https://www.uni-konstanz.de/FuF/Philo/Sprachwiss/slavistik/acqua/Resetar_Libro_completo1.pdf | Reštar, Slavomolisano: vín(o), corresponds to Italian vino
 drinks/milk | slav1254 | mblika | Proto-Indo-European:*melg- | Proto-Slavic:*melko > Serbo-Croatian:mliko | 1 | https://en.wiktionary.org/wiki/mblika | Wiktionary: mblika (Slavomolisano), masculine; from Serbo-Croatian
 food/egg | slav1254 | jaje | Proto-Indo-European:*h₂ōwyóm | Proto-Balto-Slavic:*ōjan > Proto-Slavic:*ȃje | 0 | https://en.wiktionary.org/wiki/jaje | Wiktionary: jaje (Slavomolisano), attested in a Molisan Croatian proverb (partial)
+# ---- batch 3 (words_0bdad7.txt): horse, cat, Romanian milk/tea/potato/love/egg, regional forms ----
+animals/horse | udmu1245 | вал | Finno-Ugric:вал (unreconstructed) | | 0 | https://journals.vsu.ru/lic/en/article/view/11464 | VSU journal: вал (val) (Udmurt)
+animals/horse | moks1248 | алаша | Moksha:алаша | | 0 | https://en.wiktionary.org/wiki/horse | Wiktionary translations: алаша (alaša) (Moksha); etymology not established (partial)
+animals/horse | chuv1255 | ут | Proto-Turkic:*at | | 0 | https://en.wiktionary.org/wiki/ут | Wiktionary: ут (ut) (Chuvash)
+animals/horse | viry1239 | ot | Proto-Turkic:*at | | 0 | https://edit.elte.hu/xmlui/bitstream/handle/10831/10030/UT%20-%208%20-%20%C3%9Cnnepi%20k%C3%B6nyv%2019.pdf#page=5 | Viryal ot corresponds to Anatri u: ot / ut ‘horse’
+animals/horse | gozo1238 | żiemel | Arabic:زَامِل (zāmil) | | 1 | https://ro.czasopisma.pan.pl/Content/124789/PDF/2021-FORI-06-Klimiuk.pdf | Klimiuk 2021: żiemel, from the questionnaire on Gozitan dialects
+animals/horse | aspr1238 | άλογο | Ancient Greek:ἄλογος (álogos) | Koine Greek:ἄλογον | 0 | https://www.uni-trier.de/fileadmin/forschung/ITZ/IZT_GREKO_Lemmario_Karanastasis.pdf | Greko-Calabrian dictionary (Karanastasis): άλογο (álogo), listed as το άλογο
+animals/horse | mode1248 | άλογο | Ancient Greek:ἄλογος (álogos) | Koine Greek:ἄλογον | 0 | https://en.wiktionary.org/wiki/άλογο | Wiktionary: άλογο (álogo) (Modern Greek), neuter
+animals/horse | bisc1236 | zaldi | Proto-Basque:*zaldi | | 0 | https://en.wiktionary.org/wiki/zaldi | Wiktionary: zaldi (Biscayan)
+animals/horse | done1238 | gearrán | Irish:gearrán | | 0 | https://en.wiktionary.org/wiki/gearr%C3%A1n | Wiktionary: gearrán (Ulster / Donegal), horse in general
+animals/horse | gael-lew | each | Proto-Indo-European:*h₁éḱwos | Proto-Celtic:*ekʷos > Old Irish:ech | 0 | https://en.wiktionary.org/wiki/each | Wiktionary: each (Ness, Lewis), pronounced /jax/
+animals/horse | nort2668 | ceffyl | Late Latin:caballus | Proto-Celtic:*kapallos > Proto-Brythonic:*kėfɨl > Middle Welsh:keffyl | 0 | https://en.wiktionary.org/wiki/ceffyl | Wiktionary: ceffyl (North Wales)
+animals/horse | sile1253 | kōń | Proto-Slavic:*kòňь | Old Polish:koń | 0 | https://en.wiktionary.org/wiki/k%C5%8D%C5%84 | Wiktionary: kōń (Silesian), masculine
+animals/horse | sl-s-cie | kóń | Proto-Slavic:*kòňь | | 0 | https://nimit.pl/wp-content/uploads/imit-old-site-assets-backup/Magdalena%20Szyndler.pdf | Szyndler: kóń (Cieszyn Silesia), with ó before a nasal consonant
+animals/horse | kash1274 | kóń | Proto-Slavic:*kòňь | | 0 | https://en.wiktionary.org/wiki/k%C3%B3%C5%84 | Wiktionary: kóń (Kashubian), masculine
+animals/horse | arom-far | cálu | Late Latin:caballus | | 0 | https://dinitrandu.com/wp-content/uploads/2018/11/3-Nevaci-Graiul-aromanilor-farseroti-din-Dobrogea.pdf | Nevaci, Graiul aromânilor fărșeroți din Dobrogea, p. 109: cálu
+animals/cat | udmu1245 | коӵыш | Udmurt:коӵыш | | 0 | https://dict.fu-lab.ru/pagesearch?dict=129449&lang=udm&word=%D0%BA%D0%BE%D3%B5%D1%8B%D1%88 | Udmurt dictionary: коӵыш (kotšyš), standard word; etymology unverified
+animals/cat | udmu1245 | мумы коӵыш | Udmurt:коӵыш | | 0 | https://dict.fu-lab.ru/pagesearch?dict=129449&lang=udm&word=%D0%BA%D0%BE%D3%B5%D1%8B%D1%88 | Udmurt dictionary: мумы коӵыш (mumy kotšyš), female cat
+animals/cat | udmu1245 | писэй | Udmurt:писэй | | 0 | https://speak.tatar/en/dict/udm-udm/pisey/ | speak.tatar: писэй (pisey), regional synonym, not standard (partial)
+animals/cat | moks1248 | ката | Moksha:ката | | 0 | https://en.wiktionary.org/wiki/ката | Wiktionary: ка́та (káta) (Moksha); etymology missing
+animals/cat | moks1248 | катоня | Moksha:ката | | 0 | https://en.wiktionary.org/wiki/Appendix:Mordvinic_word_lists | Wiktionary Mordvinic word lists: катоня (katonja) (partial)
+animals/cat | moks1248 | аваката | Moksha:ката | | 0 | https://en.wiktionary.org/wiki/Appendix:Mordvinic_word_lists | Wiktionary Mordvinic word lists: аваката (avakata) (partial)
+animals/cat | erzy1239 | псака | Turkic:псака (source word not named) | | 1 | https://en.wiktionary.org/wiki/псака | Wiktionary: псака (psaka) (Erzya); likely Turkic loanword with suffix -ка
+animals/cat | erzy1239 | катка | Erzya:катка | | 0 | https://en.wiktionary.org/wiki/псака | Wiktionary: катка (katka), synonym named on the псака page (partial)
+animals/cat | east2328 | пырыс | Eastern Mari:пырыс | | 0 | https://mari-language.univie.ac.at/dict.php?dir=0&int=0&lang=0&linked=%D0%BF%D1%8B%D1%80%D1%8B%D1%81&ord=1&ort=0&search=%D1%84%D0%B0%D1%80&spal=2&spar=0&sub=1 | Univ. of Vienna Mari-English dictionary: пырыс (pyrys), feminine ава пырыс, masculine узо пырыс
+animals/cat | west2392 | коти | Western Mari:коти | | 0 | https://iling-ran.ru/conferences/2024_smu_collection.pdf#page=72 | Hill Mari коти (kot'i) “кошка”
+animals/cat | chuv1255 | кушак | Russian:кошка | | 1 | https://www.samahsar.chuvash.org/article/162445.link | Chuvash dictionary: кушак (kušak), borrowed from Russian кошка (partial)
+animals/cat | malt1254 | qattus | Late Latin:cattus | Berber:aqaṭṭus > Maghrebi Arabic:قَطُّوس | 1 | https://en.wiktionary.org/wiki/qattus | Wiktionary: qattus (Maltese), specifically a male domestic cat
+animals/cat | aspr1238 | γάττο | Late Latin:cattus | | 0 | https://www.uni-trier.de/fileadmin/forschung/ITZ/IZT_GREKO_Lemmario_Karanastasis.pdf | Greko-Calabrian dictionary (Karanastasis): γάτ-το (γátto), feminine; etymology not provided
+animals/cat | camp1261 | gatu | Late Latin:cattus | | 0 | https://www.cambridge.org/core/journals/journal-of-the-international-phonetic-association/article/cagliari-sardinian/5B30AFE68BBB1CB462067B3C9A9CED45 | Cagliari Sardinian (JIPA): gatu, masculine
+animals/cat | logu1236 | battu | Late Latin:cattus | | 1 | https://it.wiktionary.org/wiki/gattu | Italian Wiktionary: battu (Logudorese variant), also su 'attu
+animals/cat | barb1262 | bàtu | Late Latin:cattus | | 1 | https://www.academia.edu/2094989/Fonetica_del_dialetto_sardo_campidanese | Barbaricino bàtu, with b- restored in Logudorese
+animals/cat | kash1274 | kòt | Late Latin:cattus | Proto-Slavic:*kotъ | 0 | https://en.wiktionary.org/wiki/k%C3%B2t | Wiktionary: kòt (Kashubian), masculine
+animals/cat | kash1274 | pùjk | Kashubian:pùjk | | 0 | https://en.wiktionary.org/wiki/p%C3%B9jk | Wiktionary: pùjk (Kashubian), small cat
+animals/cat | sile1253 | kot | Late Latin:cattus | Proto-Slavic:*kotъ | 0 | https://langmaps.com/en/wordmap/szl | LangMaps: kot (Silesian)
+animals/cat | megl1237 | pisă | Romanian:pisică | | 0 | https://www.oeaw.ac.at/fileadmin/kommissionen/vanishinglanguages/Collections/Meglen_Vlach/Bibliography_pdfs/Papahagi_P._1902_-_Megleno-romanii.pdf | Papahagi, Megleno-românii (1902): pisă, child-language form
+animals/cat | arom1237 | cãtushi | Late Latin:cattus | Late Latin:catta | 0 | https://en.wiktionary.org/wiki/c%C3%A3tushi | Wiktionary: cãtushi (Aromanian), feminine
+animals/cat | arom1237 | matsã | Romanian:mâță | | 0 | https://en.wiktionary.org/wiki/c%C3%A3tushi | Wiktionary: matsã (Aromanian), synonym of cãtushi (partial)
+animals/cat | arom1237 | cătușe | Late Latin:cattus | | 0 | https://vivliuteca.org/wp-content/uploads/2025/06/an-english-aromanian-macedo-romanian-dictionary-society-farsharotu.pdf | Vrabie, English-Aromanian dictionary: cătușe (partial)
+animals/cat | basq1248 | katu | Late Latin:cattus | | 1 | https://en.wiktionary.org/wiki/katu | Wiktionary: katu (Basque)
+animals/cat | mode1248 | γάτα | Late Latin:cattus | Koine Greek:κάττα > Medieval Greek:γάτα | 0 | https://en.wiktionary.org/wiki/γάτα | Wiktionary: γάτα (gáta) (Modern Greek), feminine
+animals/cat | iris1253 | cat | Late Latin:cattus | Proto-Celtic:*kattos > Old Irish:catt | 0 | https://en.wiktionary.org/wiki/cat | Wiktionary: cat (Irish), masculine
+animals/cat | manx1243 | kayt | Late Latin:cattus | Old Irish:catt | 0 | https://en.wiktionary.org/wiki/kayt | Wiktionary: kayt (Manx), masculine
+animals/cat | scot1245 | cat | Late Latin:cattus | Old Irish:catt | 1 | https://en.wiktionary.org/wiki/cat | Wiktionary: cat (Scottish Gaelic), masculine
+animals/cat | gael-col | cat | Late Latin:cattus | Old Irish:catt | 1 | https://en.wiktionary.org/wiki/cat | Wiktionary: cat (Colonsay), pronounced /kʰʏht̪/
+animals/cat | gael-isl | cat | Late Latin:cattus | Old Irish:catt | 1 | https://en.wiktionary.org/wiki/cat | Wiktionary: cat (Islay), pronounced /kʰʏht̪/
+animals/cat | wels1247 | cath | Late Latin:cattus | Proto-Celtic:*kattā > Proto-Brythonic:*kaθ | 0 | https://en.wiktionary.org/wiki/cath | Wiktionary: cath (Welsh), feminine
+drinks/milk | roma1327 | lapte | Latin:lac | Late Latin:lactem | 0 | https://en.wiktionary.org/wiki/lapte | Wiktionary: lapte (Romanian), neuter
+drinks/tea | roma1327 | ceai | Chinese:茶 (chá) | Persian:چای > Ottoman Turkish:چای | 1 | https://en.wiktionary.org/wiki/ceai | Wiktionary: ceai (Romanian), neuter; from Ottoman Turkish, possibly through Russian чай
+vegetables/potato | roma1327 | cartof | German:Kartoffel | | 1 | https://en.wiktionary.org/wiki/cartof | Wiktionary: cartof (Romanian), the standard word
+vegetables/potato | mold1248 | barabulă | Ukrainian:барабо́ля (barabólja) | | 1 | https://en.wiktionary.org/wiki/barabul%C4%83 | Wiktionary: barabulă (Moldavia, Bukovina), regional; also barabule (plural) in eastern Moldavia
+vegetables/potato | tran1277 | crump | Romanian:crump | | 0 | https://en.wiktionary.org/wiki/crump | Wiktionary: crump (Transylvania), dialectal
+vegetables/potato | bana1280 | crump | Romanian:crump | | 0 | https://en.wiktionary.org/wiki/crump | Wiktionary: crump (Banat), dialectal
+vegetables/potato | bana1280 | bramburi | Romanian:bramburi | | 0 | https://cristianmarchis.ro/?c=cartof&lang=en&page=graiuri | Marchiș: bramburi (Banat)
+life/love | roma1327 | iubire | Proto-Slavic:*ľubiti | Old Church Slavonic:любити (ljubiti) | 1 | https://en.wiktionary.org/wiki/iubire | Wiktionary: iubire (Romanian), feminine, from iubi + -re
+life/love | roma1327 | amor | Latin:amōrem | Latin:amor | 0 | https://en.wiktionary.org/wiki/amor | Wiktionary: amor (Romanian), masculine
+life/to-love | roma1327 | a iubi | Proto-Slavic:*ľubiti | Old Church Slavonic:любити (ljubiti) | 1 | https://en.wiktionary.org/wiki/iubi | Wiktionary: iubi (Romanian), fourth conjugation
+life/to-love | mara1372 | ibdí | Proto-Slavic:*ľubiti | | 0 | https://www.bjgiurgiu.ro/wp-content/uploads/2021/04/Dictionar-de-regionalisme-si-arhaisme-din-judetul-Maramures.pdf | Dicționar de regionalisme (Maramureș): ibdí, ibdesc, v.t. (dial.) “a iubi”
+food/honey | bana1280 | nère | Proto-Indo-European:*mélit | | 0 | https://ebib.inst-puscariu.ro/bibliotecadigitala/cercetarilingvistica/pdf/CL1971_2.pdf#page=29 | Cercetări lingvistice 1971: nère (Comloșu Mare, Banat), from depalatalised ńére
+food/egg | roma1327 | ou | Proto-Indo-European:*h₂ōwyóm | Latin:ōvum > Vulgar Latin:ŏvum | 0 | https://en.wiktionary.org/wiki/ou | Wiktionary: ou (Romanian), neuter
+animals/cat | wels-gwen | cɛth | Late Latin:cattus | Proto-Celtic:*kattā > Proto-Brythonic:*kaθ | 0 | https://www.kimkat.org/amryw/1_gwenhwyseg/gwenhwyseg_nodweddion_y_wenhwyseg_0926e.htm | Gwenhwyseg (Gwentian): cath [k a:θ] > cɛth [k æ:θ]
