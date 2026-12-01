@@ -344,8 +344,10 @@ function commonHTML(id){const cols=[];
  WKW.forEach(({w,m})=>{const eid=m.has(id)?id:anc(N[id]).map(a=>a.id).find(x=>m.has(x));if(!eid)return;const cl=m.get(eid),forms=[...new Set(w.entries.filter(e=>e[0]===eid).map(e=>e[1]))];
   const others=[...m.entries()].filter(([o,set])=>o!==id&&[...set].some(k=>cl.has(k))).map(([o])=>N[o].name).sort((x,y)=>x.localeCompare(y));cols.push({w,forms,via:eid!==id?N[eid].name:"",others})});
  if(!cols.length)return'<p class="mu">This language has no words recorded yet.</p>';
- const R=Math.max(1,...cols.map(c=>c.others.length)),head=cols.map(c=>`<th><b>${esc(c.w.name)}</b><br><small>${c.forms.map(esc).join(", ")}${c.via?` · from ${esc(c.via)}`:""}</small></th>`).join("");
- let rows="";for(let r=0;r<R;r++)rows+="<tr>"+cols.map(c=>`<td>${c.others[r]?esc(c.others[r]):(r===0&&!c.others.length?"-":"")}</td>`).join("")+"</tr>";
+ cols.sort((x,y)=>(!!x.via-!!y.via)||x.w.name.localeCompare(y.w.name));   // its own words first, A to Z, then the ones taken from its language, A to Z
+ const firstVia=cols.findIndex(c=>c.via),sep=i=>i===firstVia&&i>0?' class="sep"':"";
+ const R=Math.max(1,...cols.map(c=>c.others.length)),head=cols.map((c,i)=>`<th${sep(i)}><b>${esc(c.w.name)}</b><br><small>${c.forms.map(esc).join(", ")}${c.via?` · from ${esc(c.via)}`:""}</small></th>`).join("");
+ let rows="";for(let r=0;r<R;r++)rows+="<tr>"+cols.map((c,i)=>`<td${sep(i)}>${c.others[r]?esc(c.others[r]):(r===0&&!c.others.length?"-":"")}</td>`).join("")+"</tr>";
  return`<div class="tw"><table class="ct"><thead><tr>${head}</tr></thead><tbody>${rows}</tbody></table></div><p class="mu">Each column is a word of ${esc(N[id].name)}; below it are the other languages and dialects whose word has the same root. “-” means no other language has it. A dialect without its own form uses its language’s word (“from …”).</p>`}
 let SHOWD=false;const wheelIds=()=>SHOWD?LNG:LNG.filter(id=>!F(N[id],"D"));
 function renderC(){document.querySelectorAll("#cm button").forEach(b=>b.classList.toggle("on",b.dataset.m===CM));const c=$("#cbody");
