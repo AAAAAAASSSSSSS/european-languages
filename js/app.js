@@ -112,7 +112,7 @@ const inPoly=(ll,po)=>inRing(ll,po[0])&&!po.slice(1).some(h=>inRing(ll,h));
 const isSel=n=>n.id===S;
 let HIT=[];
 function wtiles(){const T=[],seen=new Set(),add=(n,mp,es)=>{if(mp&&mp.length&&!seen.has(n.id)){seen.add(n.id);T.push({n,mp,es})}};
- if(HZ){nodes.filter(vis).forEach(n=>{const es=entFor(n);add(n,es?tshape(n):wshape(n),es)});return T}
+ if(HZ){nodes.filter(vis).forEach(n=>{if(n.id===GRP[0]&&GRP.slice(1).some(c=>W.ents.has(c))){GRP.slice(1).forEach(c=>{const es=W.ents.get(c);if(es&&N[c])add(N[c],tshape(N[c]),es)});return}const es=entFor(n);add(n,es?tshape(n):wshape(n),es)});return T}
  W.ents.forEach((es,id)=>{const n=N[id];if(!E.has(id))return add(n,W.ws.get(id),es);
   const rec=c=>{if(W.ents.has(c.id))return;if(E.has(c.id)&&c.kids.length)return c.kids.forEach(rec);add(c,tshape(c),es)};n.kids.forEach(rec)});   // a broken-up word area shows its dialects
  return T}
@@ -208,7 +208,7 @@ function box(){const n=N[S];if(!n||n.name==="[…]")return;HINT1=true;if(W){HINT
  if(F(n,"x"))bd.push("extinct");if(F(n,"d"))bd.push("disputed");if(disp(n))bd.push("dispersed");
  (inf.badges||[]).forEach(b=>bd.push(b));
  const e=W&&W.ents.get(n.id),facts=(inf.facts||[]).map(f=>{const rs=[].concat(f.ref==null?[]:f.ref).map(lnk).filter(Boolean);return`<p>${esc(f.t)}${rs.map(r=>refA(r.l,r.u,r.t)).join("")}</p>`}).join("");
- const wl=e?`<p>${esc(W.w.name)}: <b>${esc(forms(e))}</b>${[...new Map(e.filter(x=>x.src).map(x=>[x.src[0],x.src])).values()].map(s=>{const k=K.find(q=>q.u===s[0]);return k?refA(k.l,k.u,k.t):ref(s[0],s[1])}).join("")} <button onclick="wordsAt('${n.id}')">Etymology</button></p>`:"";
+ const wl=e?`<p>${esc(W.w.name)}: <b>${esc(forms(e))}</b>${[...new Map(e.flatMap(x=>[x.src,...((x.ex&&x.ex.more)||[])]).filter(Boolean).map(s=>[s[0],s])).values()].map(s=>{const k=K.find(q=>q.u===s[0]);return k?refA(k.l,k.u,k.t):ref(s[0],s[1])}).join("")} <button onclick="wordsAt('${n.id}')">Etymology</button></p>`:"";
  showBox(`<h2>${esc(n.name)}${refs}</h2>${nat(n)?`<div class="nat mu" ${natAll(n)?`data-tip="${esc(natAll(n))}" tabindex="0"`:""}>${esc(nat(n))}</div>`:""}
  <p>${bd.map(b=>`<span class="badge">${esc(b)}</span>`).join("")}</p>${facts}
  ${wl}
@@ -283,11 +283,13 @@ $("#wq").oninput=renderSecs;
 $("#wsec").onclick=e=>{const b=e.target.closest("button");if(!b)return;if(b.dataset.w){const w=SECS.flatMap(s=>s.words).find(x=>x.id===b.dataset.w);curSec=SECS.find(s=>s.id===w.sec);return setWord(curSec,w)}curSec=SECS.find(s=>s.id===b.dataset.s);renderSecs();if(!W||W.sec!==curSec)renderPage()};
 $("#wsl").onchange=e=>{const w=curSec&&curSec.words.find(x=>x.id===e.target.value);if(w)setWord(curSec,w)};
 $("#wd").onclick=()=>{const o=!isOpen("#words");panels.forEach(closeP);if(o){$("#words").classList.add("open");renderSecs();renderPage()}};$("#wx").onclick=()=>{closeP("#words");if(PEND2&&W){PEND2=false;hint2()}};
+const GRP=["apul1236","apul1237","aspr1238"];
 function setWord(sec,w){if(HM)resetHeat(true);const ents=new Map(),all=[];
- w.entries.forEach(([id,form,key,chain,bor,src])=>{if(!N[id])return;const e={id,form,key,chain,bor,src,uid:all.length};all.push(e);if(!ents.has(id))ents.set(id,[]);ents.get(id).push(e)});
+ w.entries.forEach(([id,form,key,chain,bor,src,ex])=>{if(!N[id])return;const e={id,form,key,chain,bor,src,ex:ex||{},uid:all.length};all.push(e);if(!ents.has(id))ents.set(id,[]);ents.get(id).push(e)});
  const g={};all.forEach(e=>(g[e.key]=g[e.key]||[]).push(e));
  const cls=Object.entries(g).map(([key,es])=>{es.sort((x,y)=>byName(x.id,y.id)||x.form.localeCompare(y.form));return{key,es,ids:[...new Set(es.map(e=>e.id))].sort(byName),root:w.clusters[key]||{lang:"?",form:""}}});
- cls.sort((x,y)=>y.ids.length-x.ids.length||byName(x.ids[0],y.ids[0]));   // biggest cluster first, ties: whose first language comes first alphabetically
+ cls.sort((x,y)=>y.ids.length-x.ids.length||y.es.length-x.es.length||byName(x.ids[0],y.ids[0]));   // most languages first; equal: most terms; equal: first language A to Z
+ const gu=GRP.flatMap(id=>ents.get(id)||[]);if(gu.length)GRP.slice(1).forEach(id=>{if(N[id]&&!ents.has(id))ents.set(id,gu)});   // Apulian-Calabrian Greek is one language: a dialect without its own word shows the other dialect's
  cls.forEach((c,i)=>{c.i=i;c.color=PAL(i);c.es.forEach(e=>e.color=c.color)});
  W={sec,w,ents,all,cls};WSEL=null;HZ=null;E=new Set();computeWS();   // the selected language stays selected
  document.querySelectorAll("#hz button").forEach(x=>x.classList.remove("on"));$("#rs").hidden=false;$("#wd").classList.add("on");
@@ -302,14 +304,26 @@ function renderPage(){const c=$("#wcl");$("#wet").innerHTML="";
  c.innerHTML=`<h3>${esc(w.name)}</h3>`+(W.cls.map(k=>`<div class="cg" style="border-left-color:${k.color}"><h4>${esc(k.root.form||k.root.lang||"?")} <small>${esc(k.root.form?k.root.lang:"")} · ${k.ids.length}</small></h4>${k.es.map(e=>`<button class="wl ${e.uid===WSEL?"on":""}" data-u="${e.uid}">${esc(N[e.id].name)}: ${esc(e.form)}</button>`).join("")}</div>`).join("")||'<p class="mu">No words recorded yet.</p>')
   +(nd.length?`<p class="mu">No data: ${nd.map(esc).join(", ")}</p>`:"");
  if(WSEL!=null)renderEty(WSEL)}
-function renderEty(u){const e=W.all[u],r=W.w.clusters[e.key],st=[];
- if(r)st.push({l:r.lang,f:r.form});(e.chain||[]).forEach(([l,f,b])=>st.push({l,f,b:!!b}));st.push({l:N[e.id].name,f:e.form,b:!!e.bor,last:1});
- $("#wet").innerHTML=st.map((s,i)=>`${i?`<div class="eln ${s.b?"dot":""}"></div>`:""}<div class="eb ${s.last?"last":""}"><small>${esc(s.l)}</small><b>${esc(s.f)}</b></div>`).join("")}
+function srcLabel(u){try{const x=new URL(u),h=x.hostname.replace(/^www\./,""),t=decodeURIComponent(x.pathname.split("/").pop()||"");return /wiktionary/.test(h)?"Wiktionary: "+t.replace(/_/g," ")+(x.hash?" ("+decodeURIComponent(x.hash.slice(1)).replace(/_/g," ")+")":""):h}catch(_){return u}}
+function renderEty(u){const e=W.all[u],r=W.w.clusters[e.key],ex=e.ex||{},B=(s,last)=>`<div class="eb ${last?"last":""}"><small>${esc(s.l)}</small><b>${esc(s.f)}</b></div>`,
+  LN=s=>`<div class="eln ${s.b?"dot":""}">${s.d?'<span class="dsp">disputed</span>':""}</div>`,
+  stack=st=>st.map((s,i)=>(i?LN(s):"")+B(s)).join(""),
+  mk=(root,chain)=>{const st=[];if(root)st.push({l:root[0],f:root[1]});(chain||[]).forEach(([l,f,b,d])=>st.push({l,f,b:!!b,d:!!d}));return st},
+  word={l:N[e.id].name,f:e.form};let h;
+ if(r&&r.ne)h=B(word,1)+'<div class="ene">No etymology given</div>';
+ else if(ex.alt){const a=mk(r&&[r.lang,r.form],e.chain),b=mk(ex.alt.root,ex.alt.chain);
+  h=`<div class="ealt"><div class="ecol">${stack(a)}${LN({b:!!e.bor,d:!!ex.dl})}</div><div class="edsp"><span class="dsp s">disputed</span></div><div class="ecol">${stack(b)}${LN({b:!!ex.alt.b})}</div><div class="jl ${e.bor?"dot":""}"></div><div class="jm"></div><div class="jr ${ex.alt.b?"dot":""}"></div></div><div class="eln"></div>${B(word,1)}`}
+ else{const st=mk(r&&[r.lang,r.form],e.chain);st.push({...word,b:!!e.bor,d:!!ex.dl});h=st.map((s,i)=>(i?LN(s):"")+B(s,i===st.length-1)).join("")}
+ const srcs=[...new Map([e.src,...(ex.more||[])].filter(Boolean).map(s=>[s[0],s])).values()];
+ if(srcs.length)h+=`<div class="esrc">${srcs.map(s=>`<a href="${esc(s[0])}" target="_blank" rel="noopener">${esc(srcLabel(s[0]))}</a>`).join("")}</div>`;
+ $("#wet").innerHTML=h}
 $("#wcl").onclick=e=>{const b=e.target.closest(".wl");if(!b)return;WSEL=+b.dataset.u;document.querySelectorAll(".wl").forEach(x=>x.classList.toggle("on",x===b));renderEty(WSEL);const en=W.all[WSEL];if(en&&N[en.id]&&!HM)pick(en.id)};   // selects and centres the language, the Words screen stays open
 window.wordsAt=id=>{panels.forEach(closeP);$("#words").classList.add("open");WSEL=W.ents.get(id)[0].uid;curSec=W.sec;renderSecs();renderPage()};
 $("#rs").onclick=()=>{W=null;WSEL=null;syncHz();$("#rs").hidden=true;$("#wd").classList.remove("on");renderSecs();renderPage();setH(LASTH,HB[LASTH])};
 // ---- cluster: distance between languages from the words they share ----
-const ALLW=SECS.flatMap(s=>s.words),WKW=ALLW.map(w=>{const m=new Map();w.entries.forEach(e=>{if(!N[e[0]])return;if(!m.has(e[0]))m.set(e[0],new Set());m.get(e[0]).add(e[2])});return{w,m}}).filter(x=>x.m.size),WK=WKW.map(x=>x.m);
+const ALLW=SECS.flatMap(s=>s.words),WKW=ALLW.map(w=>{const m=new Map();w.entries.forEach(e=>{if(!N[e[0]])return;if(!m.has(e[0]))m.set(e[0],new Set());m.get(e[0]).add(e[2])});
+ const gs=new Set();GRP.forEach(id=>m.has(id)&&m.get(id).forEach(k=>gs.add(k)));if(gs.size)GRP.forEach(id=>{if(N[id])m.set(id,new Set(gs))});   // Apulian-Calabrian Greek: Griko, Greko and the language share their words
+ return{w,m}}).filter(x=>x.m.size),WK=WKW.map(x=>x.m);
 const LNG=[...new Set(WK.flatMap(m=>[...m.keys()]))].sort(byName);
 // A dialect with no form of its own for a word uses the form of its nearest ancestor that has one (e.g. Masovian Borderland uses the Polish word),
 // so dialects are compared on all words, not only on the few that have a regional variant.
