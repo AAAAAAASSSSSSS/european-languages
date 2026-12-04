@@ -8,13 +8,13 @@ for(const raw of fs.readFileSync(path.join(R,"data","words-input.txt"),"utf8").s
  const[key,node,form,root,chain,bor,url,tip,extra]=raw.split(" | ").map(x=>(x||"").trim());
  const ex=extra?JSON.parse(extra):{};
  const d=out[key]=out[key]||{clusters:{},entries:[]};
- let rl,rf;if(ex.ne){rl="No etymology given";rf=form}else[rl,rf]=sp(root);
+ let rl,rf;if(ex.ne){rl="No etymology given";rf=ex.grp||form}else[rl,rf]=sp(root);
  const same=c=>c.lang===rl&&c.form===rf&&!!c.ne===!!ex.ne;
- let letter=Object.keys(d.clusters).find(l=>same(d.clusters[l])&&(!ex.ne||d.clusters[l].node===node));
+ let letter=Object.keys(d.clusters).find(l=>same(d.clusters[l])&&(!ex.ne||ex.grp||d.clusters[l].node===node));
  if(!letter){letter=[...L].find(l=>!d.clusters[l]);d.clusters[letter]=ex.ne?{lang:rl,form:rf,ne:1,node}:{lang:rl,form:rf}}
  const ch=chain?chain.split(" > ").map(step):[];
  const x={};if(ex.ne)x.ne=1;if(ex.dl)x.dl=1;if(ex.more)x.more=ex.more;
- if(ex.alt)x.alt={root:ex.alt.root,chain:(ex.alt.chain||[]).map(c=>c.d?[c.l,c.f,c.b?1:0,1]:c.b?[c.l,c.f,1]:[c.l,c.f]),b:ex.alt.b?1:0};
+ if(ex.alts){x.alts=ex.alts.map(a=>({root:a.root,chain:(a.chain||[]).map(c=>c.d?[c.l,c.f,c.b?1:0,1]:c.b?[c.l,c.f,1]:[c.l,c.f]),b:a.b?1:0}));x.tag=ex.tag||"disputed"}
  const e=[node,form,letter,ch,+bor||0,[new URL(url).href,tip]];if(Object.keys(x).length)e.push(x);
  d.entries.push(e);
 }

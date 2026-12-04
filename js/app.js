@@ -135,7 +135,7 @@ function render(T){const byId=new Map(T.map(t=>[t.n.id,t]));
  if(W){const spots=new Map();   // one thick outline per cluster, with its oldest root written on it (roots that sit on the same spot are written together)
   W.cls.forEach(c=>{if(!c.u)return;[[c.uN,null],[c.uD,"9 7"]].forEach(([u,d])=>u&&u.forEach(po=>L.polygon(po,{color:c.color,weight:4.5,fill:false,opacity:1,interactive:false,dashArray:d}).addTo(layer)));
    const big=c.u.slice().sort((x,y)=>(ringA(y[0])-ringA(x[0])))[0],l=labelOf(big),key=l.lat.toFixed(2)+","+l.lng.toFixed(2),r=c.root,txt=r.form||r.lang||"?",sb=r.form?r.lang:"";
-   const mult=Math.max(1,...c.ids.map(id=>c.es.filter(e=>e.id===id).length));   // a language with two words of this root: the root is written twice
+   const mult=1;   // one root per cluster, written once
    const g=spots.get(key)||spots.set(key,{po:big,txt:[],sub:[]}).get(key);for(let i=0;i<mult;i++){g.txt.push(txt);g.sub.push(sb)}});
   spots.forEach(g=>items.push({po:g.po,txt:g.txt.join(", "),sub:g.sub.filter(Boolean).join(" / "),cls:"root",sel:false}))}}
 // some polygons of a dialect are dispersed and some are not: dotted only while the dialect itself is on the map
@@ -310,9 +310,9 @@ function renderEty(u){const e=W.all[u],r=W.w.clusters[e.key],ex=e.ex||{},B=(s,la
   stack=st=>st.map((s,i)=>(i?LN(s):"")+B(s)).join(""),
   mk=(root,chain)=>{const st=[];if(root)st.push({l:root[0],f:root[1]});(chain||[]).forEach(([l,f,b,d])=>st.push({l,f,b:!!b,d:!!d}));return st},
   word={l:N[e.id].name,f:e.form};let h;
- if(r&&r.ne)h=B(word,1)+'<div class="ene">No etymology given</div>';
- else if(ex.alt){const a=mk(r&&[r.lang,r.form],e.chain),b=mk(ex.alt.root,ex.alt.chain);
-  h=`<div class="ealt"><div class="ecol">${stack(a)}${LN({b:!!e.bor,d:!!ex.dl})}</div><div class="edsp"><span class="dsp s">disputed</span></div><div class="ecol">${stack(b)}${LN({b:!!ex.alt.b})}</div><div class="jl ${e.bor?"dot":""}"></div><div class="jm"></div><div class="jr ${ex.alt.b?"dot":""}"></div></div><div class="eln"></div>${B(word,1)}`}
+ if(r&&r.ne){const st=mk(null,e.chain);st.push({...word,b:!!e.bor,d:!!ex.dl});h=st.map((s,i)=>(i?LN(s):"")+B(s,i===st.length-1)).join("")+`<div class="ene">No etymology given${e.chain.length?" for "+esc(e.chain[0][1]):""}</div>`}
+ else if(ex.alts){const cols=[mk(r&&[r.lang,r.form],e.chain),...ex.alts.map(a=>mk(a.root,a.chain))],bs=[!!e.bor,...ex.alts.map(a=>!!a.b)],n=cols.length,tag=ex.tag||"disputed";
+  h=`<div class="ealt n${n}" style="grid-template-columns:repeat(${n},minmax(0,1fr))">`+cols.map((st,i)=>`<div class="ecol${i?" tg":""}" data-tag="${i?esc(tag):""}">${stack(st)}<div class="eln ${bs[i]?"dot":""}${i===0&&ex.dl?" dl":""}"></div></div>`).join("")+`<div class="ewrd">${B(word,1)}</div></div>`}
  else{const st=mk(r&&[r.lang,r.form],e.chain);st.push({...word,b:!!e.bor,d:!!ex.dl});h=st.map((s,i)=>(i?LN(s):"")+B(s,i===st.length-1)).join("")}
  const srcs=[...new Map([e.src,...(ex.more||[])].filter(Boolean).map(s=>[s[0],s])).values()];
  if(srcs.length)h+=`<div class="esrc">${srcs.map(s=>`<a href="${esc(s[0])}" target="_blank" rel="noopener">${esc(srcLabel(s[0]))}</a>`).join("")}</div>`;
