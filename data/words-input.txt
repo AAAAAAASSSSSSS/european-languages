@@ -423,3 +423,14 @@ vegetables/potato | arom1237 | cărçangi | - |  | 0 | https://vivliuteca.org/wp
 vegetables/potato | arom1237 | curcaci | - |  | 0 | https://vivliuteca.org/wp-content/uploads/2025/06/dictsiunararmanescu_dec2008.pdf | Aromanian dictionary (vivliuteca.org): curcaci (Aromanian), feminine; also curcace | {"ne": 1}
 vegetables/potato | arom1237 | păpăti | - |  | 0 | https://vivliuteca.org/wp-content/uploads/2025/06/dictsiunararmanescu_dec2008.pdf | Aromanian dictionary (vivliuteca.org): păpăti (Aromanian), feminine; also păpate | {"ne": 1}
 vegetables/potato | arom1237 | călcănci | - |  | 0 | https://ebib.inst-puscariu.ro/bibliotecadigitala/cercetarilingvistica/pdf/CL1970_1.pdf | Cercetări lingvistice (1970): călcănci (Aromanian), plural; singular călcănc | {"ne": 1}
+
+# ---- added: more Aromanian (Wiktionary pãtatã synonyms, Cunia dictionary, ALAR atlas) ----
+vegetables/onion | arom1237 | curmidă | Ancient Greek:κρόμμυον (krómmuon) |  | 1 | https://vivliuteca.org/wp-content/uploads/2025/06/dictsiunararmanescu_dec2008.pdf | Aromanian dictionary (Cunia, 2008): curmidă (Aromanian), onion; feminine; plural curmidz; also listed in the Romanian–Aromanian dictionary (dinitrandu.com)
+vegetables/potato | arom1237 | combar | - |  | 0 | https://en.wiktionary.org/wiki/combar | Wiktionary: combar (Aromanian), neuter; plural combari, combare | {"ne": 1}
+vegetables/potato | arom1237 | pãpate | - |  | 0 | https://en.wiktionary.org/wiki/p%C3%A3tat%C3%A3 | Wiktionary: pãtatã (Aromanian), synonym pãpate (variant of pãpati); listed on the pãtatã page | {"ne": 1, "grp": "păpăti"}
+vegetables/potato | arom1237 | cartofe | German:Kartoffel | Romanian:cartof! | 1 | https://en.wiktionary.org/wiki/p%C3%A3tat%C3%A3 | Wiktionary: pãtatã (Aromanian), synonym cartofe listed on the pãtatã page
+vegetables/potato | arom1237 | cumpiri | Austrian German:Grundbirne |  | 1 | https://en.wiktionary.org/wiki/p%C3%A3tat%C3%A3 | Wiktionary: pãtatã (Aromanian), synonym cumpiri listed on the pãtatã page
+vegetables/potato | arom1237 | bãrboalji | - |  | 0 | https://en.wiktionary.org/wiki/p%C3%A3tat%C3%A3 | Wiktionary: pãtatã (Aromanian), synonym bãrboalji listed on the pãtatã page | {"ne": 1, "grp": "bãrboalji"}
+vegetables/potato | arom1237 | bãrboalje | - |  | 0 | https://en.wiktionary.org/wiki/p%C3%A3tat%C3%A3 | Wiktionary: pãtatã (Aromanian), synonym bãrboalje listed on the pãtatã page | {"ne": 1, "grp": "bãrboalji"}
+vegetables/potato | arom1237 | cãrcange | - |  | 0 | https://en.wiktionary.org/wiki/p%C3%A3tat%C3%A3 | Wiktionary: pãtatã (Aromanian), synonym cãrcange (variant of cãrcangi) listed on the pãtatã page | {"ne": 1, "grp": "cărçangi"}
+vegetables/potato | arom-pin | patáti | Taíno:batata |  | 1 | https://www.academia.edu/94819101/Nicolae_Saramandu_Manuela_Nevaci_Atlasul_lingvistic_al_dialectului_arom%C3%A2n_ALAR_Vol_II_2020_ | Saramandu & Nevaci, ALAR vol. II (2020): patáti (Pindean Aromanian), 'potatoes', as said in Turia

@@ -85,8 +85,8 @@ function poly(po,o,cols){if(cols&&cols.length>1){const id=stripe(cols),p=L.polyg
  return L.polygon(po,o).addTo(layer)}
 // ---- words: which node carries which word (a node may carry several) ----
 const entFor=n=>{while(n){const e=W.ents.get(n.id);if(e)return e;n=N[n.p]}return null};   // own words, else the nearest ancestor's
-const forms=es=>[...new Set(es.map(e=>e.form))].join(", "), colsOf=es=>{const ks=[...new Set(es.map(e=>e.key))];   // one stripe per cluster present; one cluster with several words = two shades of it
- if(ks.length===1){const c=es[0].color;return es.length>1?[c,shade(c,1)]:[c]}return ks.map(k=>es.find(e=>e.key===k).color)};
+const forms=es=>[...new Set(es.map(e=>e.form))].join(", "), colsOf=es=>{const ks=[...new Set(es.map(e=>e.key))];   // one stripe per cluster present; one cluster with several words = that cluster's plain colour
+ if(ks.length===1)return[es[0].color];return ks.map(k=>es.find(e=>e.key===k).color)};
 // area of a node minus the places further down that have a word of their own
 function tshape(n){if(W.tc.has(n.id))return W.tc.get(n.id);const base=shape(n);let r=base;
  if(base){const cut=[];W.ents.forEach((e,id)=>{if(id!==n.id&&anc(N[id]).includes(n)){const s=shape(N[id]);s&&cut.push(s.map(toGJ))}});
@@ -357,33 +357,36 @@ function langCombo(host,cur,pick){host.innerHTML='<div class="combo cc"><input t
  el.oninput=fill;el.onfocus=el.onclick=fill;el.onkeydown=e=>{if(e.key==="Enter"){e.preventDefault();const f=ul.querySelector("li[data-id]");if(f)choose(f)}};ul.onclick=e=>{const li=e.target.closest("li[data-id]");if(li)choose(li)};
  if(cur)el.value=N[cur].name}
 // ---- common words: one column per word of the chosen language, below it the other languages with the same root ----
-function commonHTML(id){const cols=[];
- WKW.forEach(({w,m})=>{const eid=m.has(id)?id:anc(N[id]).map(a=>a.id).find(x=>m.has(x));if(!eid)return;const cl=m.get(eid),forms=[...new Set(w.entries.filter(e=>e[0]===eid).map(e=>e[1]))];
-  const others=[...m.entries()].filter(([o,set])=>o!==id&&[...set].some(k=>cl.has(k))).map(([o])=>N[o].name).sort((x,y)=>x.localeCompare(y));cols.push({w,forms,via:eid!==id?N[eid].name:"",others})});
+function commonHTML(id){const cols=[],rootTxt=(w,k)=>{const r=w.clusters&&w.clusters[k];return r&&!r.ne&&r.lang&&r.lang!=="?"?r.lang+" "+r.form:""};
+ WKW.forEach(({w,m})=>{const eid=m.has(id)?id:anc(N[id]).map(a=>a.id).find(x=>m.has(x));if(!eid)return;const via=eid!==id?N[eid].name:"",grp=GRP.includes(eid)?GRP:[eid];
+  const part=[...m.get(eid)].map(k=>({k,forms:[...new Set(w.entries.filter(e=>e[2]===k&&grp.includes(e[0])).map(e=>e[1]))],   // one column per root this language has for the word
+   others:[...m.entries()].filter(([o,set])=>o!==id&&set.has(k)&&(SHOWD||!F(N[o],"D"))).map(([o])=>N[o].name).sort((x,y)=>x.localeCompare(y))}));
+  part.sort((x,y)=>y.others.length-x.others.length||x.k.localeCompare(y.k));
+  part.forEach(p=>cols.push({w,forms:p.forms,via,others:p.others,root:part.length>1?rootTxt(w,p.k):"",split:part.length>1}))});
  if(!cols.length)return'<p class="mu">This language has no words recorded yet.</p>';
- cols.sort((x,y)=>(!!x.via-!!y.via)||x.w.name.localeCompare(y.w.name));   // its own words first, A to Z, then the ones taken from its language, A to Z
+ cols.sort((x,y)=>(!!x.via-!!y.via)||x.w.name.localeCompare(y.w.name));   // its own words first, A to Z, then the ones taken from its language, A to Z (the roots of one word stay together, most shared first)
  const firstVia=cols.findIndex(c=>c.via),sep=i=>i===firstVia&&i>0?' class="sep"':"";
- const R=Math.max(1,...cols.map(c=>c.others.length)),head=cols.map((c,i)=>`<th${sep(i)}><b>${esc(c.w.name)}</b><br><small>${c.forms.map(esc).join(", ")}${c.via?` · from ${esc(c.via)}`:""}</small></th>`).join("");
+ const R=Math.max(1,...cols.map(c=>c.others.length)),head=cols.map((c,i)=>`<th${sep(i)}><b>${esc(c.w.name)}</b><br><small>${c.forms.map(esc).join(", ")}${c.via?` · from ${esc(c.via)}`:""}</small>${c.split&&c.root?`<br><small class="mu">${esc(c.root)}</small>`:""}</th>`).join("");
  let rows="";for(let r=0;r<R;r++)rows+="<tr>"+cols.map((c,i)=>`<td${sep(i)}>${c.others[r]?esc(c.others[r]):(r===0&&!c.others.length?"-":"")}</td>`).join("")+"</tr>";
- return`<div class="tw"><table class="ct"><thead><tr>${head}</tr></thead><tbody>${rows}</tbody></table></div><p class="mu">Each column is a word of ${esc(N[id].name)}; below it are the other languages and dialects whose word has the same root. “-” means no other language has it. A dialect without its own form uses its language’s word (“from …”).</p>`}
+ return`<div class="tw"><table class="ct"><thead><tr>${head}</tr></thead><tbody>${rows}</tbody></table></div><p class="mu">Each column is a word of ${esc(N[id].name)}; where the language has several words for the same thing with different roots, each root gets its own column (its root is shown under the word). Below a column are the other languages${SHOWD?" and dialects":""} that have a word with that same root. “-” means no other language has it. A dialect without its own form uses its language’s word (“from …”).</p>`}
 let SHOWD=false;const wheelIds=()=>SHOWD?LNG:LNG.filter(id=>!F(N[id],"D"));
 function renderC(){document.querySelectorAll("#cm button").forEach(b=>b.classList.toggle("on",b.dataset.m===CM));const c=$("#cbody");
  if(LNG.length<2){c.innerHTML='<p class="mu">There are not yet two languages with words, so there is nothing to compare.</p>';$("#chint").textContent="";return}
- if(CM==="i"){$("#chint").textContent="distance = shared roots / words both languages have; a dialect without its own form uses its language’s word";
+ if(CM==="i"){$("#chint").textContent="distance = shared roots / words both languages have; a dialect without its own form uses its language’s word"+(SHOWD?"; dialects are listed":"; dialects are not listed (you can still search them)");
   const cur=LNG.includes(S)?S:LNG.includes(c.dataset.id)?c.dataset.id:"";   // nothing is chosen until the visitor picks (or has selected) a language
   c.innerHTML='<div id="cch"></div><div id="cr"></div>';
   const run=a=>{c.dataset.id=a;const g={},none=[];
-   LNG.filter(b=>b!==a).forEach(b=>{const r=sim(a,b);if(r.v===null)none.push(N[b].name);else(g[fmt(r.v)]=g[fmt(r.v)]||[]).push(N[b].name)});
+   LNG.filter(b=>b!==a&&(SHOWD||!F(N[b],"D"))).forEach(b=>{const r=sim(a,b);if(r.v===null)none.push(N[b].name);else(g[fmt(r.v)]=g[fmt(r.v)]||[]).push(N[b].name)});
    $("#cr").innerHTML=Object.keys(g).sort((x,y)=>y-x).map(v=>`<p>${g[v].sort((x,y)=>x.localeCompare(y)).map(esc).join(", ")}: <b>${v}</b></p>`).join("")+(none.length?`<p class="mu">No shared words: ${none.sort((x,y)=>x.localeCompare(y)).map(esc).join(", ")}</p>`:"")};
   langCombo($("#cch"),cur,run);if(cur)run(cur);else $("#cr").innerHTML='<p class="mu">Choose a language above to see how close the others are.</p>'}
- else if(CM==="c"){$("#chint").textContent="the words of one language, and which other languages share each word’s root";
+ else if(CM==="c"){$("#chint").textContent="the words of one language, and which other languages share each word’s root"+(SHOWD?"; dialects are listed":"; dialects are not listed (you can still search them)");
   const cur=LNG.includes(S)?S:LNG.includes(c.dataset.cid)?c.dataset.cid:"";
   c.innerHTML='<div id="cch"></div><div id="cr"></div>';
   langCombo($("#cch"),cur,id=>{c.dataset.cid=id;$("#cr").innerHTML=commonHTML(id)});
   if(cur)$("#cr").innerHTML=commonHTML(cur);else $("#cr").innerHTML='<p class="mu">Choose a language above to see which words it shares with others.</p>'}
  else if(CM==="h"){$("#chint").textContent="pick a language: the map is coloured by distance to it, deep blue = 0, bright red = 1";
   c.innerHTML='<div id="cch"></div>';langCombo($("#cch"),HM?HM.from:LNG.includes(S)?S:"",id=>{closeP("#cpanel");setHeat(id)})}
- else{$("#chint").textContent="languages joined by average distance (UPGMA); a language meets its closest relatives first"+(SHOWD?"; dialects are drawn":"; dialects are hidden");if(wheelIds().length<2){c.innerHTML='<p class="mu">There are not enough languages without dialects to draw a wheel. Use “Show dialects”.</p>'}else{c.innerHTML=`<div id="cwheel">${wheel()}</div>`;zoomWheel($("#cwheel svg"))}}c.classList.toggle("wh",CM==="a"&&wheelIds().length>=2);$("#cexp").hidden=CM!=="a";$("#cdlg").hidden=CM!=="a";$("#cdlg").textContent=SHOWD?"Hide dialects":"Show dialects";showExpl(false)}
+ else{$("#chint").textContent="languages joined by average distance (UPGMA); a language meets its closest relatives first"+(SHOWD?"; dialects are drawn":"; dialects are hidden");if(wheelIds().length<2){c.innerHTML='<p class="mu">There are not enough languages without dialects to draw a wheel. Use “Show dialects”.</p>'}else{c.innerHTML=`<div id="cwheel">${wheel()}</div>`;zoomWheel($("#cwheel svg"))}}c.classList.toggle("wh",CM==="a"&&wheelIds().length>=2);$("#cexp").hidden=CM!=="a";$("#cdlg").hidden=CM==="h";$("#cdlg").textContent=SHOWD?"Hide dialects":"Show dialects";showExpl(false)}
 function upgma(ids){const n=ids.length,d=[];for(let i=0;i<n;i++){d.push([]);for(let j=0;j<n;j++){const r=i===j?{v:1}:sim(ids[i],ids[j]);d[i][j]=r.v===null?1:1-r.v}}
  const T=ids.map((id,i)=>({id,sz:1,h:0,kids:[],mem:[id]})),steps=[];let act=ids.map((_,i)=>i);
  while(act.length>1){let bi=0,bj=1,bd=Infinity;for(let x=0;x<act.length;x++)for(let y=x+1;y<act.length;y++){const v=d[act[x]][act[y]];if(v<bd){bd=v;bi=x;bj=y}}
