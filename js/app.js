@@ -307,14 +307,14 @@ function renderPage(){const c=$("#wcl");$("#wet").innerHTML="";
  if(WSEL!=null)renderEty(WSEL)}
 function srcLabel(u){try{const x=new URL(u),h=x.hostname.replace(/^www\./,""),t=decodeURIComponent(x.pathname.split("/").pop()||"");return /wiktionary/.test(h)?"Wiktionary: "+t.replace(/_/g," ")+(x.hash?" ("+decodeURIComponent(x.hash.slice(1)).replace(/_/g," ")+")":""):h}catch(_){return u}}
 function renderEty(u){const e=W.all[u],r=W.w.clusters[e.key],ex=e.ex||{},B=(s,last)=>`<div class="eb ${last?"last":""}"><small>${esc(s.l)}</small><b>${esc(s.f)}</b></div>`,
-  LN=s=>`<div class="eln ${s.b?"dot":""}"></div>`+(s.d?'<div class="dtag"><span class="dsp s">disputed</span></div>':""),
+  LN=s=>`<div class="eln ${s.b?"dot":""}"></div>`,DT='<div class="dtag"><span class="dsp s">disputed</span></div>',
   stack=st=>st.map((s,i)=>(i?LN(s):"")+B(s)).join(""),
   mk=(root,chain)=>{const st=[];if(root)st.push({l:root[0],f:root[1]});(chain||[]).forEach(([l,f,b,d])=>st.push({l,f,b:!!b,d:!!d}));return st},
   word={l:N[e.id].name,f:e.form};let h;
- if(r&&r.ne){const st=mk(null,e.chain);st.push({...word,b:!!e.bor,d:!!ex.dl});h=st.map((s,i)=>(i?LN(s):"")+B(s,i===st.length-1)).join("")+`<div class="ene">No etymology given${e.chain.length?" for "+esc(e.chain[0][1]):""}</div>`}
+ if(r&&r.ne){const st=mk(null,e.chain);st.push({...word,b:!!e.bor,d:!!ex.dl});h=st.map((s,i)=>(i?LN(s)+(i===st.length-1&&st.some(x=>x.d)?DT:""):"")+B(s,i===st.length-1)).join("")+`<div class="ene">No etymology given${e.chain.length?" for "+esc(e.chain[0][1]):""}</div>`}
  else if(ex.alts){const cols=[mk(r&&[r.lang,r.form],e.chain),...ex.alts.map(a=>mk(a.root,a.chain))],bs=[!!e.bor,...ex.alts.map(a=>!!a.b)],n=cols.length,tag=ex.tag||"disputed";
-  h=`<div class="ealt n${n}" style="grid-template-columns:repeat(${n},minmax(0,1fr))">`+cols.map((st,i)=>`<div class="ecol${i?" tg":""}" data-tag="${i&&tag!=="disputed"?esc(tag):""}">${stack(st)}<div class="eln ${bs[i]?"dot":""}${i===0&&ex.dl?" dl":""}"></div></div>`).join("")+`<div class="ewrd">${B(word,1)}${tag==="disputed"?'<div class="dtag"><span class="dsp s">disputed</span></div>':""}</div></div>`}
- else{const st=mk(r&&[r.lang,r.form],e.chain);st.push({...word,b:!!e.bor,d:!!ex.dl});h=st.map((s,i)=>(i?LN(s):"")+B(s,i===st.length-1)).join("")}
+  h=`<div class="ealt n${n}" style="grid-template-columns:repeat(${n},minmax(0,1fr))">`+cols.map((st,i)=>`<div class="ecol${i?" tg":""}" data-tag="${i&&tag!=="disputed"?esc(tag):""}">${stack(st)}<div class="eln ${bs[i]?"dot":""}${i===0&&ex.dl?" dl":""}"></div></div>`).join("")+`<div class="ewrd">${tag==="disputed"||ex.dl?DT:""}${B(word,1)}</div></div>`}
+ else{const st=mk(r&&[r.lang,r.form],e.chain);st.push({...word,b:!!e.bor,d:!!ex.dl});h=st.map((s,i)=>(i?LN(s)+(i===st.length-1&&st.some(x=>x.d)?DT:""):"")+B(s,i===st.length-1)).join("")}
  const srcs=[...new Map([e.src,...(ex.more||[])].filter(Boolean).map(s=>[s[0],s])).values()];
  if(srcs.length)h+=`<div class="esrc">${srcs.map(s=>`<a href="${esc(s[0])}" target="_blank" rel="noopener">${esc(srcLabel(s[0]))}</a>`).join("")}</div>`;
  $("#wet").innerHTML=h}
