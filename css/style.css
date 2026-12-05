@@ -197,3 +197,5 @@ body[data-panel="spanel"] #box{z-index:1100}
 .ewrd .dtag{margin-top:5px}
 .ecol.tg[data-tag=""]::before{display:none}
 .ewrd .dtag{margin:4px 0 4px}
+#wet>.dtag{margin:8px 0 0}
+.esrc{margin-top:6px!important}
