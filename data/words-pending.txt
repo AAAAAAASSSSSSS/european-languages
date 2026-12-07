@@ -1,0 +1,34 @@
+# PENDING: rows from words.txt that were NOT added to the map, with the reason, plus a ready-to-use line for each.
+# The importer ignores every line that starts with "#". To add one, copy the line into data/words-input.txt, remove the leading "# ",
+# fix the node id if it says ???, then run: python3 tools/bundle.py
+#
+# ---- A. No matching dialect node exists yet (a node with a polygon has to be added first, see server/README.txt) ----
+# Kashubian "Old Kashubian (OKash.)" bulva: Old Kashubian is a historical stage, not a dialect area; there is no node for it.
+# vegetables/potato | ??? | bulva | Polish:bulwa |  | 1 | https://www.academia.edu/115127265/Historical_Phonology_of_the_Polabo-Kashubian_Language_Continuum_within_the_Borders_of_the_Former_Province_of_Pomerania_2024_ | Academia.edu paper (Polabo-Kashubian historical phonology): bulva (Old Kashubian), historical form; origin not stated in the source | {"ne":1}
+#
+# Scottish Gaelic honey "mel": the source says mel is used in Applecross, East Inverness, West Ross and Sutherland (its quote also lists Perth,
+# which is not in your table). The tree only has West Sutherland Gaelic (gael-ws), East Sutherlandshire (east2323, extinct) and Perthshire Gaelic (gael-per);
+# Applecross, East Inverness and West Ross have no node. mel is a variant of mil (Old Irish mil).
+# food/honey | ??? | mel | Proto-Indo-European:*mélit | Proto-Celtic:*meli > Old Irish:mil | 0 | https://s3-eu-west-1.amazonaws.com/lg-litirbheag/litirbheag0628.pdf | Litir Bheag: mel (Applecross Gaelic), a regional form of mil | 
+# food/honey | ??? | mel | Proto-Indo-European:*mélit | Proto-Celtic:*meli > Old Irish:mil | 0 | https://en.wikisource.org/wiki/Scottish_Gaelic_Dialects | Wikisource, Scottish Gaelic Dialects: mel (East Inverness), a regional form of mil | 
+# food/honey | ??? | mel | Proto-Indo-European:*mélit | Proto-Celtic:*meli > Old Irish:mil | 0 | https://en.wikisource.org/wiki/Scottish_Gaelic_Dialects | Wikisource, Scottish Gaelic Dialects: mel (West Ross), a regional form of mil | 
+# food/honey | gael-ws | mel | Proto-Indo-European:*mélit | Proto-Celtic:*meli > Old Irish:mil | 0 | https://en.wikisource.org/wiki/Scottish_Gaelic_Dialects | Wikisource, Scottish Gaelic Dialects: mel (Sutherland), a regional form of mil; only West Sutherland has a node, so check before using | 
+# food/honey | gael-per | mel | Proto-Indo-European:*mélit | Proto-Celtic:*meli > Old Irish:mil | 0 | https://en.wikisource.org/wiki/Scottish_Gaelic_Dialects | Wikisource, Scottish Gaelic Dialects: mel (Perth), a regional form of mil; Perth is named in the same source quote but was not in your table |
+#
+# ---- B. Not a different word form (pronunciation only) ----
+# Scottish Gaelic potato "Lewis" and "Argyll": the form is buntàta, identical to the standard form; the source note is only an IPA pronunciation.
+# (Same standard you applied yourself in the Irish honey "NONE FOUND" row: pronunciation labels are not alternative word forms.)
+# Nodes exist (gael-lew, gael-arg), so these can be added in one minute if you want the dialect shown anyway.
+# vegetables/potato | gael-lew | buntàta | Taíno:batata | Spanish:patata! > English:potato! | 1 | https://en.wiktionary.org/wiki/bunt%C3%A0ta | Wiktionary: buntàta (Lewis Gaelic), pronunciation note only; same spelling as the standard form |
+# vegetables/potato | gael-arg | buntàta | Taíno:batata | Spanish:patata! > English:potato! | 1 | https://en.wiktionary.org/wiki/bunt%C3%A0ta | Wiktionary: buntàta (Argyll Gaelic), pronunciation note only; same spelling as the standard form |
+#
+# ---- C. Inflected or mutated forms, not the dictionary word ----
+# Scottish Gaelic "to love", Arran: gràgai' = will love, gràgachag = loving, ghràgachag = was loved (parts of the verb gràdhaich pronounced with à as è).
+# They are future / participle / passive forms, not the word for "to love". Node gael-arr (Arran Gaelic) exists.
+# life/to-love | gael-arr | gràgai’ | Old Irish:grád | Middle Irish:grádaigidir | 0 | https://en.wikisource.org/wiki/Scottish_Gaelic_Dialects | Wikisource, Scottish Gaelic Dialects: gràgai’ (Arran Gaelic), the future "will love" of gràdhaich as pronounced on Arran |
+# Manx English (Anglo-Manx) "love" ghraih: the lenited (mutated) form of graih, the same word as the graih entry that was added.
+# life/love | manx1244 | ghraih | Old Irish:grád | Manx:graih | 1 | https://asmanxasthehills.com/anglo-manx-dialect2/ | As Manx as the Hills: ghraih (Manx English), the mutated form of graih |
+#
+# ---- D. Already in the project (8 standard rows), left out to avoid duplicates ----
+# Welsh honey mêl, Welsh love cariad, Scottish Gaelic honey mil, Scottish Gaelic love gràdh, Irish honey mil, Irish love grá, Manx honey mill, Manx love graih
+# Note: existing Welsh cariad sits in the Proto-Indo-European *keh₂- cluster; your row gives root Middle Welsh caryat only, which would have split it off.
