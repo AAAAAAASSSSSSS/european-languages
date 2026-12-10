@@ -32,3 +32,16 @@
 # ---- D. Already in the project (8 standard rows), left out to avoid duplicates ----
 # Welsh honey mêl, Welsh love cariad, Scottish Gaelic honey mil, Scottish Gaelic love gràdh, Irish honey mil, Irish love grá, Manx honey mill, Manx love graih
 # Note: existing Welsh cariad sits in the Proto-Indo-European *keh₂- cluster; your row gives root Middle Welsh caryat only, which would have split it off.
+#
+# ================= batch 2 (words_1.txt): rows NOT added =================
+# ---- Pronunciation only, same spelling as the standard entry ----
+# Tsakonian wolf, Southern: λιούκο (ʎuko). The source quote is about a sound change (initial consonant lost in Southern, kept in Northern), not a different word. Node sout2607 exists.
+# animals/wolf | sout2607 | λιούκο (ʎuko) | Proto-Indo-European:*wĺ̥kʷos | Ancient Greek:λύκος (lýkos) | 0 | https://digilib.phil.muni.cz/sites/default/files/pdf/134638.pdf | Tsakonian study PDF: λιούκο (Southern Tsakonian), pronunciation difference only |
+# Tsakonian water, Southern: ύο (/ˈio/). Same spelling as the standard ύο; the source gives both Northern and Southern as ʹio.
+# drinks/water | sout2607 | ύο (ýo) | Proto-Indo-European:*wódr̥ | Ancient Greek:ὕδωρ (húdōr) | 0 | https://starlingdb.org/new100/grk.pdf | Starling Tsakonian wordlist: ύο (Southern Tsakonian), pronunciation only |
+# Western Mari honey "Hill Mari" мӱ: Hill Mari is another name for Western Mari, so this is the same word and language as the added мӱ.
+# Western Mari potato, right-bank Hill Mari тури: same word as the added тури. The quote also names роколма ('earth apple'), the word it replaces; роколма was not in your table.
+# ---- Not a Tsakonian form ----
+# Tsakonian to love αγαπώ (agapό): the source itself says this is the Modern Greek citation form and not established as Tsakonian. Only the attested Tsakonian participle ayapo was added.
+# ---- Contradiction in the source ----
+# Tsakonian wine: your dialect table says no Northern/Southern form was found, but the κρασί row's note gives Northern /kraˈʃi/ and Southern /kraˈsi/. No written form is given, so nothing was added.
