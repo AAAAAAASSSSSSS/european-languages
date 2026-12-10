@@ -127,7 +127,7 @@ function render(T){const byId=new Map(T.map(t=>[t.n.id,t]));
  parts.forEach(p=>{const{t,po,d}=p,n=t.n,es=t.es,cols=es?colsOf(es):[col(n)],sel=isSel(n),dp=d,c=cols[0];
   const o=es?{weight:sel?3.6:1.6,fillOpacity:sel?.6:dp?.22:.4}:{weight:sel?3.2:1.8,fillOpacity:dp?.05:sel?.3:.13};
   tip(poly(po,{color:c,fillColor:c,opacity:.95,dashArray:dp?"5 5":null,...o},es?cols:null),n.name+(nat(n)?" "+nat(n):"")+(es?": "+forms(es):""));
-  HIT.push({ids:[n.id],po});if(!done.has(n.id)){done.add(n.id);best.get(n.id).forEach(bp=>items.push(es?{po:bp,txt:forms(es),sub:n.name,sel}:{po:bp,txt:n.name,sub:nat(n),sel}))}});
+  HIT.push({ids:[n.id],po});if(!done.has(n.id)){done.add(n.id);best.get(n.id).forEach(bp=>items.push(es?{po:bp,txt:forms(es),sub:n.name,sel,id:n.id}:{po:bp,txt:n.name,sub:nat(n),sel,id:n.id}))}});
  zs.forEach(m=>{const ids=m.ids.slice().sort(byName),nm=ids.map(id=>N[id].name).join(" + "),sel=ids.includes(S),dash=ids.some(id=>disp(N[id])),es=W?ids.flatMap(id=>byId.get(id).es):null,
    cols=es?colsOf(es):[mixCol(ids)],c=cols[0],o=es?{weight:sel?3.6:1.6,fillOpacity:sel?.6:dash?.22:.4}:{weight:sel?3.2:1.8,fillOpacity:dash?.05:sel?.3:.13};
   const bigZ=m.area.slice().sort((x,y)=>labelOf(y).area-labelOf(x).area)[0];
@@ -160,7 +160,8 @@ function openMix(ids){HINT1=true;S=null;if(!HM)draw();tree();showBox(`<div class
 function drawLabels(){labels.clearLayers();const ppd=256*Math.pow(2,map.getZoom())/360;let selShown=0;
  items.slice().reverse().forEach(it=>{const l=labelOf(it.po),px=l.w*ppd*Math.cos(l.lat*Math.PI/180);let fs=Math.min(34,px/(it.txt.length*.56));
   if(it.sel&&selShown<12){selShown++;fs=Math.max(fs,10)}else if(fs<9)return;
-  L.marker([l.lat,l.lng],{interactive:false,icon:L.divIcon({className:"",iconSize:[0,0],html:`<div class="lbl ${it.cls||""}" style="font-size:${fs}px">${esc(it.txt)}${fs>=13&&it.sub?`<small>${esc(it.sub)}</small>`:""}</div>`})}).addTo(labels)})}
+  let lat=l.lat;if(it.id==="mode1248"&&l.lat>34&&l.lat<36&&l.lng>32&&l.lng<35)lat-=fs*1.6*Math.cos(l.lat*Math.PI/180)/ppd;   // Modern Greek also covers Cyprus: its label sits a little lower, so the Cypriot Greek label stays readable
+  L.marker([lat,l.lng],{interactive:false,icon:L.divIcon({className:"",iconSize:[0,0],html:`<div class="lbl ${it.cls||""}" style="font-size:${fs}px">${esc(it.txt)}${fs>=13&&it.sub?`<small>${esc(it.sub)}</small>`:""}</div>`})}).addTo(labels)})}
 map.on("zoomend",drawLabels);
 function fitTo(mps){const pts=mps.flatMap(mp=>mp.flatMap(po=>po[0]));if(pts.length)map.fitBounds(L.latLngBounds(pts),{maxZoom:9,padding:[60,60]})}
 function fly(n){const s=shape(n);if(s)fitTo([s])}
@@ -376,9 +377,12 @@ const pieLab=id=>{const n=N[id];if(!F(n,"D"))return n.name;const l=anc(n).find(a
 let PIE=null;
 function pieData(id){const g=new Map();let tot=0;   // one unit = one English word with one root; a dialect without its own form for a word uses its language's word (as everywhere else)
  WKW.forEach(({w,m})=>{const eid=m.has(id)?id:anc(N[id]).map(a=>a.id).find(x=>m.has(x));if(!eid)return;const via=eid!==id?N[eid].name:"",grp=GRP.includes(eid)?GRP:[eid];
-  m.get(eid).forEach(k=>{const r=(w.clusters&&w.clusters[k])||{},unk=!r.lang||!!r.ne||r.lang==="?",lang=unk?UNK:r.lang;
-   const forms=[...new Set(w.entries.filter(e=>e[2]===k&&grp.includes(e[0])).map(e=>e[1]))];
-   if(!g.has(lang))g.set(lang,{lang,unk,rows:[]});g.get(lang).rows.push({en:w.name,forms,root:unk?"":(r.form||""),via});tot++})});
+  m.get(eid).forEach(k=>{const r=(w.clusters&&w.clusters[k])||{},unk=!r.lang||!!r.ne||r.lang==="?";
+   const ents=w.entries.filter(e=>e[2]===k&&grp.includes(e[0])),forms=[...new Set(ents.map(e=>e[1]))];
+   // an either/or origin (alternative roots) is one slice named "A or B", not just the first option
+   const alts=unk?[]:((ents.find(e=>e[6]&&e[6].alts&&e[6].alts.length)||{})[6]||{}).alts||[],ar=alts.map(x=>x.root).filter(x=>!(x[0]===r.lang&&x[1]===r.form));
+   const lang=unk?UNK:[...new Set([r.lang,...ar.map(x=>x[0])])].join(" or "),rootT=unk?"":[r.form||"",...ar.map(x=>x[1])].join(" or ");
+   if(!g.has(lang))g.set(lang,{lang,unk,rows:[]});g.get(lang).rows.push({en:w.name,forms,root:rootT,via});tot++})});
  const sl=[...g.values()];sl.forEach(s=>{s.n=s.rows.length;s.p=s.n/tot*100;s.rows.sort((a,b)=>a.en.localeCompare(b.en)||a.root.localeCompare(b.root))});
  sl.sort((a,b)=>b.n-a.n||a.lang.localeCompare(b.lang));   // biggest first; equal: alphabetical
  sl.forEach((s,i)=>s.color=PAL(i));return{slices:sl,tot}}
@@ -391,7 +395,7 @@ function pieTable(s,id){return`<div class="pth" style="border-top-color:${s.colo
 function showPie(id){const host=$("#cr"),d=pieData(id);PIE=null;
  if(!d.tot){host.innerHTML='<p class="mu">This language has no words recorded yet.</p>';return}
  PIE={id,sl:d.slices,sel:-1};
- host.innerHTML=`<div id="pie"><div id="pt" hidden></div><div id="pc"><div class="pwrap">${pieSVG(d.slices)}<div id="ptip" hidden></div></div><p class="mu pnote">${d.tot} words of ${esc(pieLab(id))}. Each English word counts once for every root it goes back to; words with no known etymology are grouped together. A dialect without its own form for a word uses the word of its language. Click a slice or a row to see its words.</p></div>
+ host.innerHTML=`<div id="pie"><div id="pt" hidden></div><div id="pc"><div class="pwrap">${pieSVG(d.slices)}<div id="ptip" hidden></div></div><p class="mu pnote">${d.tot} words of ${esc(pieLab(id))}. Each English word counts once for every root it goes back to; words whose origin is either/or are shown as one slice named "A or B"; words with no known etymology are grouped together. A dialect without its own form for a word uses the word of its language. Click a slice or a row to see its words.</p></div>
   <div id="pl">${d.slices.map((s,i)=>`<button class="pli" data-i="${i}"><i style="background:${s.color}"></i><span class="pn">${esc(s.lang)}</span><span class="pp">${fmtP(s.p)}</span><small class="mu">${s.n} ${s.n===1?"word":"words"}</small></button>`).join("")}</div></div>`;
  const pie=$("#pie"),svg=pie.querySelector("svg"),tip=$("#ptip"),paths=[...svg.querySelectorAll("path")],items=[...pie.querySelectorAll(".pli")];let hideT=0;
  const hov=i=>{paths.forEach((p,k)=>p.classList.toggle("hov",k===i));items.forEach((b,k)=>b.classList.toggle("hov",k===i))};
@@ -416,11 +420,11 @@ function renderC(){document.querySelectorAll("#cm button").forEach(b=>b.classLis
   const run=a=>{c.dataset.id=a;const g={},none=[];
    LNG.filter(b=>b!==a&&(SHOWD||!F(N[b],"D"))).forEach(b=>{const r=sim(a,b);if(r.v===null)none.push(N[b].name);else(g[fmt(r.v)]=g[fmt(r.v)]||[]).push(N[b].name)});
    $("#cr").innerHTML=Object.keys(g).sort((x,y)=>y-x).map(v=>`<p>${g[v].sort((x,y)=>x.localeCompare(y)).map(esc).join(", ")}: <b>${v}</b></p>`).join("")+(none.length?`<p class="mu">No shared words: ${none.sort((x,y)=>x.localeCompare(y)).map(esc).join(", ")}</p>`:"")};
-  langCombo($("#cch"),cur,run);if(cur)run(cur);else $("#cr").innerHTML='<p class="mu">Choose a language above to see how close the others are.</p>'}
+  langCombo($("#cch"),cur,run,pieLab);if(cur)run(cur);else $("#cr").innerHTML='<p class="mu">Choose a language above to see how close the others are.</p>'}
  else if(CM==="c"){$("#chint").textContent="the words of one language, and which other languages share each word’s root"+(SHOWD?"; dialects are listed":"; dialects are not listed (you can still search them)");
   const cur=LNG.includes(S)?S:LNG.includes(c.dataset.cid)?c.dataset.cid:"";
   c.innerHTML='<div id="cch"></div><div id="cr"></div>';
-  langCombo($("#cch"),cur,id=>{c.dataset.cid=id;$("#cr").innerHTML=commonHTML(id)});
+  langCombo($("#cch"),cur,id=>{c.dataset.cid=id;$("#cr").innerHTML=commonHTML(id)},pieLab);
   if(cur)$("#cr").innerHTML=commonHTML(cur);else $("#cr").innerHTML='<p class="mu">Choose a language above to see which words it shares with others.</p>'}
  else if(CM==="p"){$("#chint").textContent="the ultimate etymologies of one language or dialect, grouped by the language of the oldest root; click a slice to see its words";
   const cur=LNG.includes(S)?S:LNG.includes(c.dataset.pid)?c.dataset.pid:"";
@@ -428,7 +432,7 @@ function renderC(){document.querySelectorAll("#cm button").forEach(b=>b.classLis
   langCombo($("#cch"),cur,id=>{c.dataset.pid=id;showPie(id)},pieLab);
   if(cur)showPie(cur);else $("#cr").innerHTML='<p class="mu">Choose a language or dialect above to see where its words come from.</p>'}
  else if(CM==="h"){$("#chint").textContent="pick a language: the map is coloured by distance to it, deep blue = 0, bright red = 1";
-  c.innerHTML='<div id="cch"></div>';langCombo($("#cch"),HM?HM.from:LNG.includes(S)?S:"",id=>{closeP("#cpanel");setHeat(id)})}
+  c.innerHTML='<div id="cch"></div>';langCombo($("#cch"),HM?HM.from:LNG.includes(S)?S:"",id=>{closeP("#cpanel");setHeat(id)},pieLab)}
  else{$("#chint").textContent="languages joined by average distance (UPGMA); a language meets its closest relatives first"+(SHOWD?"; dialects are drawn":"; dialects are hidden");if(wheelIds().length<2){c.innerHTML='<p class="mu">There are not enough languages without dialects to draw a wheel. Use “Show dialects”.</p>'}else{c.innerHTML=`<div id="cwheel">${wheel()}</div>`;zoomWheel($("#cwheel svg"))}}c.classList.toggle("wh",CM==="a"&&wheelIds().length>=2);$("#cexp").hidden=CM!=="a";$("#cdlg").hidden=CM==="h"||CM==="p";$("#cdlg").textContent=SHOWD?"Hide dialects":"Show dialects";showExpl(false)}
 function upgma(ids){const n=ids.length,d=[];for(let i=0;i<n;i++){d.push([]);for(let j=0;j<n;j++){const r=i===j?{v:1}:sim(ids[i],ids[j]);d[i][j]=r.v===null?1:1-r.v}}
  const T=ids.map((id,i)=>({id,sz:1,h:0,kids:[],mem:[id]})),steps=[];let act=ids.map((_,i)=>i);
