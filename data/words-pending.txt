@@ -47,16 +47,5 @@
 # Tsakonian wine: your dialect table says no Northern/Southern form was found, but the κρασί row's note gives Northern /kraˈʃi/ and Southern /kraˈsi/. No written form is given, so nothing was added.
 #
 # ================= batch 3 (words.txt: tomato + carrot): rows NOT added =================
-# ---- A. No matching dialect node exists ----
-# Welsh carrot, Ceredigion caretshyn and Carmarthenshire carotsen: the tree has only Northern, Southern and Patagonian Welsh, no node for either county.
-# vegetables/carrot | ??? | caretshyn | Ancient Greek:καρωτόν (karōtón) | Late Latin:carōta! > Middle French:carotte! > English:carrot! | 1 | https://www.kimkat.org/amryw/1_vortaroy/geiriadur_cymraeg_saesneg_BAEDD_g_1021e.htm | Welsh-English dictionary: caretshyn (Ceredigion), plural caretsh |
-# vegetables/carrot | ??? | carotsen | Ancient Greek:καρωτόν (karōtón) | Late Latin:carōta! > Middle French:carotte! > English:carrot! | 1 | https://www.kimkat.org/amryw/1_vortaroy/geiriadur_cymraeg_saesneg_BAEDD_g_1021e.htm | Welsh-English dictionary: carotsen (Carmarthenshire), plural carots |
-# ---- B. Source says the attribution or meaning is not established ----
-# Western Mari carrot кешыр (kešər): the source says the Mari-English dictionary confirms "carrot" but the Western Mari attribution could not be verified (an earlier row in the same file says NOT FOUND).
-# vegetables/carrot | west2392 | кешыр (kešər) | Tatar:кишер (kişer) | | 1 | https://mari-language.univie.ac.at/dict.php?dir=0&int=0&lang=0&linked=%D0%BA%D0%B5%D1%88%D1%8B%D1%80&ord=0&ort=2&search=jumo&spal=0&spar=0&sub=0 | Univ. of Vienna Mari-English dictionary: кешыр, Western Mari attribution not established |
-# Cypriot Greek βαυτζ̆ίν (vavtžín): the source says it is specifically the wild carrot (Daucus carota), not the cultivated carrot, and lists cultivated carrot as NOT FOUND.
-# vegetables/carrot | cypr1249 | βαυτζ̆ίν (vavtžín) | Ancient Greek:δαύκος (daûkos) | | 0 | https://www.cyprusfoodmuseum.com/en/sylloges/trofima/vavtzin | Cyprus Food Museum: βαυτζ̆ίν, wild carrot only | {"ne":1}
-# ---- C. Inflected form, not the dictionary word ----
-# Northern Silesian carrot markwiōma: instrumental plural of markew (already added). Node for Northern Silesian does not exist.
-# ---- D. Duplicates inside words.txt ----
-# Aromanian tomato dumatã (listed twice, one row without source details) was added once; Campidanese and Logudorese rows that only repeat a spelling already added were not repeated.
+# Northern Silesian carrot: only the instrumental plural markwiōma is in the source, and the tree has no Northern Silesian node. The dictionary form markew is already added at Silesian.
+# Aromanian carrot haviici (Turkish havuç) and cuchino-yúli were added as separate clusters; only caróta is clustered with the Greek carota family.
