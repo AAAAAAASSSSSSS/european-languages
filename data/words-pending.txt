@@ -63,10 +63,12 @@
 # food/meat | gael-sky | feòladh | Old Irish:féoil |  | 0 | https://en.wiktionary.org/wiki/fe%C3%B2il | Wiktionary: feòladh (Skye), alternative genitive singular of feòil |
 # Northern Silesian meat miynsōma and cheese kyjzōma: instrumental plurals of miynso and kyjza; sl-n is a grouping node, not a dialect node.
 # ---- Not usable as given ----
-# Polish cheese syr (Kraków dialect): the row is cut off mid-quote and the quote is about ę pronounced as i, which says nothing about cheese. Node pl-lp-kra exists; needs a proper source.
+# Kraków cheese syr: added at your request, but the cited quote is cut off and does not mention cheese; a proper source is still needed.
 # Eastern Mari "dialect" rows from Glosbe: "Eastern Mari" is only Glosbe's name for the language, not a dialect, and the meat list (йӧр, кага, пизе, пызе, цици, шылан, шыллык, яр) looks wrong. As far as I know йӧр is rain, кага is child, цици is breast and пизе/пызе is nest. Only шыл was kept (from the dictionary row). Eastern cheese сыр is the same as the standard row.
 # Aromanian meat cară: documented, but the source says it is shared with Grabovean and not tied to Fãrsherot, Grãmostean or Pindean. Aromanian cheese has no dialect form.
 # Apulian-Calabrian Greek cheese: file says tirì is not verified and nothing else was found, so no row.
 # Cypriot Arabic cheese: nothing generic found; xallúm is halloumi only.
 # ---- Missing from the file ----
 # Tundra Nenets meat and Romano-Greek meat were not in the file (only cheese was given for both).
+# Rules from the user: extinct languages/dialects never get words (Propontis Tsakonian rows removed); Sassarese and Gallurese are Corsican and get no words for now (Sassarese row removed).
+# Scottish Gaelic feòladh / Northern Silesian rows: the standard words feòil, miynso and kyjza already exist at language level, so nothing was added.
