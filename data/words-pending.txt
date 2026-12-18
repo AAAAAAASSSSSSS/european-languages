@@ -49,3 +49,24 @@
 # ================= batch 3 (words.txt: tomato + carrot): rows NOT added =================
 # Northern Silesian carrot: only the instrumental plural markwiōma is in the source, and the tree has no Northern Silesian node. The dictionary form markew is already added at Silesian.
 # Aromanian carrot haviici (Turkish havuç) and cuchino-yúli were added as separate clusters; only caróta is clustered with the Greek carota family.
+#
+# ================= batch 4 (words.txt: meat + cheese): rows NOT added =================
+# ---- Pronunciation only, same word as the standard entry ----
+# Besermyan meat sil': the source quote is about a vowel change (i instead of the expected ɨ), and literary Udmurt сӥль is already romanised siľ, so this is the same word. Node bese1243 exists.
+# food/meat | bese1243 | sil' | - |  | 0 | https://cheloveknauka.com/osobennosti-yazyka-balezinskih-i-yukamenskih-besermyan | Besermyan dialect study: sil' (Besermyan), vowel difference only | {"ne":1}
+# Upper Chuvash meat аш (aš): Upper = Viryal, but аш is the standard Chuvash form already added, and Wiktionary gives ӳт (added) as the Viryal word. The two sources disagree.
+# Campidanese carri and Cagliaritano casu: identical to the Campidanese standard rows already added (Cagliaritano has no node of its own).
+# Western Mari meat "Hill" оля: Hill Mari is another name for Western Mari, so this is the same row as the added оля. (The tree still has a Kozymodemyan/Hill Mari node, kozy1238, if you want it shown there.)
+# ---- Inflected forms, not the dictionary word ----
+# Scottish Gaelic meat feòladh (Southern Hebridean, Skye): the source calls it an alternative genitive singular of feòil. Nodes gael-sh and gael-sky exist.
+# food/meat | gael-sh | feòladh | Old Irish:féoil |  | 0 | https://en.wiktionary.org/wiki/fe%C3%B2il | Wiktionary: feòladh (Southern Hebridean), alternative genitive singular of feòil |
+# food/meat | gael-sky | feòladh | Old Irish:féoil |  | 0 | https://en.wiktionary.org/wiki/fe%C3%B2il | Wiktionary: feòladh (Skye), alternative genitive singular of feòil |
+# Northern Silesian meat miynsōma and cheese kyjzōma: instrumental plurals of miynso and kyjza; sl-n is a grouping node, not a dialect node.
+# ---- Not usable as given ----
+# Polish cheese syr (Kraków dialect): the row is cut off mid-quote and the quote is about ę pronounced as i, which says nothing about cheese. Node pl-lp-kra exists; needs a proper source.
+# Eastern Mari "dialect" rows from Glosbe: "Eastern Mari" is only Glosbe's name for the language, not a dialect, and the meat list (йӧр, кага, пизе, пызе, цици, шылан, шыллык, яр) looks wrong. As far as I know йӧр is rain, кага is child, цици is breast and пизе/пызе is nest. Only шыл was kept (from the dictionary row). Eastern cheese сыр is the same as the standard row.
+# Aromanian meat cară: documented, but the source says it is shared with Grabovean and not tied to Fãrsherot, Grãmostean or Pindean. Aromanian cheese has no dialect form.
+# Apulian-Calabrian Greek cheese: file says tirì is not verified and nothing else was found, so no row.
+# Cypriot Arabic cheese: nothing generic found; xallúm is halloumi only.
+# ---- Missing from the file ----
+# Tundra Nenets meat and Romano-Greek meat were not in the file (only cheese was given for both).
