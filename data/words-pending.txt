@@ -72,3 +72,49 @@
 # Tundra Nenets meat and Romano-Greek meat were not in the file (only cheese was given for both).
 # Rules from the user: extinct languages/dialects never get words (Propontis Tsakonian rows removed); Sassarese and Gallurese are Corsican and get no words for now (Sassarese row removed).
 # Scottish Gaelic feòladh / Northern Silesian rows: the standard words feòil, miynso and kyjza already exist at language level, so nothing was added.
+
+# ================= batch 5 (words.txt: beautiful + heart): rows NOT added =================
+# ---- A. No matching node ----
+# Scottish Gaelic beautiful, Tiree: bòdhach. Tiree has no node of its own. The tea rows you already have put Tiree-labelled forms on Southern Hebridean (gael-sh), so this line does the same; check before using.
+# qualities/beautiful | gael-sh | bòdhach | Scottish Gaelic:buaidh | Scottish Gaelic:buaidheach | 0 | https://en.wiktionary.org/wiki/b%C3%B2idheach | Wiktionary, entry bòidheach: the Tiree pronunciation corresponds to the form bòdhach |
+# Silesian beautiful, Western Silesian and Głogówek: ślicznŏ. The tree has no Western Silesian or Głogówek node (only the groups sl-n, sl-c, sl-s and Opole sl-n-opo).
+#
+# ---- B. Pronunciation only, or the same as the standard entry ----
+# Scottish Gaelic beautiful, Lewis: àlainn. The source is only an IPA line ([ˈɑːl̪ˠə̯ɪɲ]) on the àlainn page; it does not say Lewis speakers use àlainn for “beautiful” instead of bòidheach. Node gael-lew exists.
+# qualities/beautiful | gael-lew | àlainn | Old Irish:álaind |  | 0 | https://en.wiktionary.org/wiki/%C3%A0lainn | Wiktionary: àlainn (Lewis), pronunciation line only |
+# Silesian beautiful, Western Silesian and Głogówek: ślicznŏ is the feminine form of śliczny, and the two rows differ only in IPA (/ˈɕlit͡ʂ.nɔw/ against /ˈɕlit͡ʂ.nɛw/).
+# Irish heart, Munster and Connacht: croí is the standard form, the quote is IPA only. Irish heart, Ulster: croidhe is an older spelling of croí (the Ulster line says “see croidhe”), so pronunciation or spelling, not another word. Node done1238 exists.
+# body/heart | done1238 | croidhe | Proto-Indo-European:*ḱḗr | Proto-Celtic:*kridyom > Old Irish:cride | 0 | https://en.wiktionary.org/wiki/cro%C3%AD | Wiktionary: croí (Ulster), pointing to the spelling croidhe |
+# Polish heart, Southern Borderlands: serce is the standard form (the entry is obsolete, or in the vocative at Kamianets-Podilskyi).
+# Polish beautiful: the same Wiktionary line that gives piekny for Podlachian also names Przemyśl, Drohiczyn, Brzeziny and Przeworsk. Only Podlachian was in your table. Przemyśl has a node (pl-lp-prz), so this is a one-minute addition:
+# qualities/beautiful | pl-lp-prz | piekny | Proto-Indo-European:*peh₂ḱ- | Proto-Slavic:*pěknъ > Old Polish:piękny | 0 | https://en.wiktionary.org/wiki/pi%C4%99kny | Wiktionary, entry piękny: piekny (Przemyśl, also Podlachia and Drohiczyn) |
+#
+# ---- C. Not added: doubtful or not matching the meaning ----
+# Western Mari heart йӓнг (jäng): I could not confirm it. Western Mari turns Eastern ӱ into ӹ regularly (шӹм “seven”, лӹм “name”), so the cognate of Eastern шӱм would be шӹм (šÿm); йӓнг looks like a different word. The source is a Wiktionary translations table with no entry behind it. Western Mari beautiful was NOT FOUND in the file.
+# Tsakonian beautiful kalé: the source glosses kalé as “good”; only its Ancient Greek ancestor καλός means beautiful. Meaning mismatch, so no row.
+# Erzya heart зэме: the only source is lexnary.com (an aggregator) which also glosses it as pitch and point of a question. Erzya heart седей was added from Wiktionary.
+# Welsh heart craidd: means core or centre, not the organ (your own note says the same). Welsh beautiful llywy: archaic, no etymology, entry not opened. Irish beautiful greanta: only mentioned under álainn, no entry of its own. Manx beautiful bwoyagh: only on the English “beautiful” page, no entry of its own.
+# Chuvash beautiful, 19 synonyms: all come from the synonym list on the маттур page, none has its own verified entry, and the romanisations in the file contained stray combining marks (p̬, x̬, t̬, h̬, soft hyphens) which I cleaned here. Several look like different meanings (паха = valuable, хӑтлӑ = cosy), so check before adding. маттур and хӳхӗм were added.
+# qualities/beautiful | chuv1255 | илемлӗ (ilemlĕ) | - |  | 0 | https://en.wiktionary.org/wiki/%D0%BC%D0%B0%D1%82%D1%82%D1%83%D1%80 | Wiktionary, entry маттур: илемлӗ (ilemlĕ) (Chuvash), listed as a synonym; own entry not checked | {"ne":1}
+# qualities/beautiful | chuv1255 | айпарӑш (ajparăš) | - |  | 0 | https://en.wiktionary.org/wiki/%D0%BC%D0%B0%D1%82%D1%82%D1%83%D1%80 | Wiktionary, entry маттур: айпарӑш (ajparăš) (Chuvash), listed as a synonym; own entry not checked | {"ne":1}
+# qualities/beautiful | chuv1255 | капӑр (kapăr) | - |  | 0 | https://en.wiktionary.org/wiki/%D0%BC%D0%B0%D1%82%D1%82%D1%83%D1%80 | Wiktionary, entry маттур: капӑр (kapăr) (Chuvash), listed as a synonym; own entry not checked | {"ne":1}
+# qualities/beautiful | chuv1255 | кернӗклӗ (kernĕklĕ) | - |  | 0 | https://en.wiktionary.org/wiki/%D0%BC%D0%B0%D1%82%D1%82%D1%83%D1%80 | Wiktionary, entry маттур: кернӗклӗ (kernĕklĕ) (Chuvash), listed as a synonym; own entry not checked | {"ne":1}
+# qualities/beautiful | chuv1255 | майлӑ (majlă) | - |  | 0 | https://en.wiktionary.org/wiki/%D0%BC%D0%B0%D1%82%D1%82%D1%83%D1%80 | Wiktionary, entry маттур: майлӑ (majlă) (Chuvash), listed as a synonym; own entry not checked | {"ne":1}
+# qualities/beautiful | chuv1255 | мӗнӗтле (mĕnĕtle) | - |  | 0 | https://en.wiktionary.org/wiki/%D0%BC%D0%B0%D1%82%D1%82%D1%83%D1%80 | Wiktionary, entry маттур: мӗнӗтле (mĕnĕtle) (Chuvash), listed as a synonym; own entry not checked | {"ne":1}
+# qualities/beautiful | chuv1255 | нӗрлӗ (nĕrlĕ) | - |  | 0 | https://en.wiktionary.org/wiki/%D0%BC%D0%B0%D1%82%D1%82%D1%83%D1%80 | Wiktionary, entry маттур: нӗрлӗ (nĕrlĕ) (Chuvash), listed as a synonym; own entry not checked | {"ne":1}
+# qualities/beautiful | chuv1255 | паха (paxa) | - |  | 0 | https://en.wiktionary.org/wiki/%D0%BC%D0%B0%D1%82%D1%82%D1%83%D1%80 | Wiktionary, entry маттур: паха (paxa) (Chuvash), listed as a synonym; own entry not checked | {"ne":1}
+# qualities/beautiful | chuv1255 | сапӑйлӑ (sapăjlă) | - |  | 0 | https://en.wiktionary.org/wiki/%D0%BC%D0%B0%D1%82%D1%82%D1%83%D1%80 | Wiktionary, entry маттур: сапӑйлӑ (sapăjlă) (Chuvash), listed as a synonym; own entry not checked | {"ne":1}
+# qualities/beautiful | chuv1255 | селӗм (selĕm) | - |  | 0 | https://en.wiktionary.org/wiki/%D0%BC%D0%B0%D1%82%D1%82%D1%83%D1%80 | Wiktionary, entry маттур: селӗм (selĕm) (Chuvash), listed as a synonym; own entry not checked | {"ne":1}
+# qualities/beautiful | chuv1255 | тӑпӑлкка (tăpălkka) | - |  | 0 | https://en.wiktionary.org/wiki/%D0%BC%D0%B0%D1%82%D1%82%D1%83%D1%80 | Wiktionary, entry маттур: тӑпӑлкка (tăpălkka) (Chuvash), listed as a synonym; own entry not checked | {"ne":1}
+# qualities/beautiful | chuv1255 | тетте (tette) | - |  | 0 | https://en.wiktionary.org/wiki/%D0%BC%D0%B0%D1%82%D1%82%D1%83%D1%80 | Wiktionary, entry маттур: тетте (tette) (Chuvash), listed as a synonym; own entry not checked | {"ne":1}
+# qualities/beautiful | chuv1255 | хӑтлӑ (xătlă) | - |  | 0 | https://en.wiktionary.org/wiki/%D0%BC%D0%B0%D1%82%D1%82%D1%83%D1%80 | Wiktionary, entry маттур: хӑтлӑ (xătlă) (Chuvash), listed as a synonym; own entry not checked | {"ne":1}
+# qualities/beautiful | chuv1255 | чӑптӑм (čăptăm) | - |  | 0 | https://en.wiktionary.org/wiki/%D0%BC%D0%B0%D1%82%D1%82%D1%83%D1%80 | Wiktionary, entry маттур: чӑптӑм (čăptăm) (Chuvash), listed as a synonym; own entry not checked | {"ne":1}
+# qualities/beautiful | chuv1255 | чечем (čečem) | - |  | 0 | https://en.wiktionary.org/wiki/%D0%BC%D0%B0%D1%82%D1%82%D1%83%D1%80 | Wiktionary, entry маттур: чечем (čečem) (Chuvash), listed as a synonym; own entry not checked | {"ne":1}
+# qualities/beautiful | chuv1255 | чипер (čiper) | - |  | 0 | https://en.wiktionary.org/wiki/%D0%BC%D0%B0%D1%82%D1%82%D1%83%D1%80 | Wiktionary, entry маттур: чипер (čiper) (Chuvash), listed as a synonym; own entry not checked | {"ne":1}
+# qualities/beautiful | chuv1255 | шӑлтӑр (šăltăr) | - |  | 0 | https://en.wiktionary.org/wiki/%D0%BC%D0%B0%D1%82%D1%82%D1%83%D1%80 | Wiktionary, entry маттур: шӑлтӑр (šăltăr) (Chuvash), listed as a synonym; own entry not checked | {"ne":1}
+# qualities/beautiful | chuv1255 | шеп (šep) | - |  | 0 | https://en.wiktionary.org/wiki/%D0%BC%D0%B0%D1%82%D1%82%D1%83%D1%80 | Wiktionary, entry маттур: шеп (šep) (Chuvash), listed as a synonym; own entry not checked | {"ne":1}
+# qualities/beautiful | chuv1255 | эреветлӗ (ɛrevetlĕ) | - |  | 0 | https://en.wiktionary.org/wiki/%D0%BC%D0%B0%D1%82%D1%82%D1%83%D1%80 | Wiktionary, entry маттур: эреветлӗ (ɛrevetlĕ) (Chuvash), listed as a synonym; own entry not checked | {"ne":1}
+#
+# ---- D. Already covered ----
+# Megleno-Romanian heart inimă: it is only an alternative form on the ińamă entry, so ińamă was added. Hill Mari = Western Mari, so nothing extra there.
+# Notes: the Griko heart row καρδιά (kardia) was added on the Griko node (apul1237) and Karanastasis καρdία on the language node (apul1236); Griko beautiful òrrio went on Griko too, because the source says Griko only.
