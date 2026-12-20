@@ -1,6 +1,6 @@
 (()=>{
 const $=s=>document.querySelector(s), H=document.documentElement, esc=s=>String(s).normalize("NFC").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
-const ED=(()=>{const E=[window.EDITS,window.EDITS2,window.EDITS3].map(x=>x||{}),o={};["remove","add","xlinks"].forEach(k=>o[k]=E.flatMap(e=>e[k]||[]));["rename","parent","flags","note","native","info"].forEach(k=>o[k]=Object.assign({},...E.map(e=>e[k]||{})));return o})(),INFO=ED.info||{};
+const ED=(()=>{const E=[window.EDITS,window.EDITS2,window.EDITS3,window.EDITS4].map(x=>x||{}),o={};["remove","add","xlinks"].forEach(k=>o[k]=E.flatMap(e=>e[k]||[]));["rename","parent","flags","note","native","info"].forEach(k=>o[k]=Object.assign({},...E.map(e=>e[k]||{})));return o})(),INFO=ED.info||{};
 const ROWS=TREE.filter(t=>!(ED.remove||[]).includes(t[0])).map(t=>t.slice()).concat((ED.add||[]).map(t=>t.slice()));
 const RB={};ROWS.forEach(t=>RB[t[0]]=t);
 Object.entries(ED.rename||{}).forEach(([id,v])=>RB[id]&&(RB[id][1]=v));Object.entries(ED.parent||{}).forEach(([id,v])=>RB[id]&&(RB[id][2]=v));Object.entries(ED.note||{}).forEach(([id,v])=>RB[id]&&(RB[id][4]=v));Object.entries(ED.flags||{}).forEach(([id,v])=>RB[id]&&(RB[id][3]=v));
