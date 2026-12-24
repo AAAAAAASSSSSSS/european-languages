@@ -361,7 +361,7 @@ function langCombo(host,cur,pick,lab){const nm=lab||(id=>N[id].name);host.innerH
 function commonHTML(id){const cols=[],rootTxt=(w,k)=>{const r=w.clusters&&w.clusters[k];return r&&!r.ne&&r.lang&&r.lang!=="?"?r.lang+" "+r.form:""};
  WKW.forEach(({w,m})=>{const eid=m.has(id)?id:anc(N[id]).map(a=>a.id).find(x=>m.has(x));if(!eid)return;const via=eid!==id?N[eid].name:"",grp=GRP.includes(eid)?GRP:[eid];
   const part=[...m.get(eid)].map(k=>({k,forms:[...new Set(w.entries.filter(e=>e[2]===k&&grp.includes(e[0])).map(e=>e[1]))],   // one column per root this language has for the word
-   others:[...m.entries()].filter(([o,set])=>o!==id&&set.has(k)&&(SHOWD||!F(N[o],"D"))).map(([o])=>N[o].name).sort((x,y)=>x.localeCompare(y))}));
+   others:[...m.entries()].filter(([o,set])=>o!==id&&set.has(k)&&(SHOWD||!isDia(N[o]))).map(([o])=>N[o].name).sort((x,y)=>x.localeCompare(y))}));
   part.sort((x,y)=>y.others.length-x.others.length||x.k.localeCompare(y.k));
   part.forEach(p=>cols.push({w,forms:p.forms,via,others:p.others,root:part.length>1?rootTxt(w,p.k):"",split:part.length>1}))});
  if(!cols.length)return'<p class="mu">This language has no words recorded yet.</p>';
@@ -373,7 +373,7 @@ function commonHTML(id){const cols=[],rootTxt=(w,k)=>{const r=w.clusters&&w.clus
 
 // ---- pie chart: the ultimate etymologies (oldest roots, grouped by language) of one language or dialect ----
 const UNK="Unknown etymology",fmtP=p=>Math.round(p*10)/10+"%";
-const pieLab=id=>{const n=N[id];if(!F(n,"D"))return n.name;const l=anc(n).find(a=>F(a,"L"));return l?`${n.name} (${l.name})`:n.name};   // a dialect is shown with its language in brackets
+const pieLab=id=>{const n=N[id];if(!isDia(n))return n.name;const l=anc(n).find(a=>F(a,"L"));return l?`${n.name} (${l.name})`:n.name};   // a dialect is shown with its language in brackets
 let PIE=null;
 function pieData(id){const g=new Map();let tot=0;   // one unit = one English word with one root; a dialect without its own form for a word uses its language's word (as everywhere else)
  WKW.forEach(({w,m})=>{const eid=m.has(id)?id:anc(N[id]).map(a=>a.id).find(x=>m.has(x));if(!eid)return;const via=eid!==id?N[eid].name:"",grp=GRP.includes(eid)?GRP:[eid];
@@ -411,7 +411,7 @@ function showPie(id){const host=$("#cr"),d=pieData(id);PIE=null;
  $("#pl").addEventListener("click",e=>{const b=e.target.closest(".pli");if(b)sel(+b.dataset.i)});
  $("#pl").addEventListener("pointerover",e=>{const b=e.target.closest(".pli");if(b&&e.pointerType!=="touch")hov(+b.dataset.i)});$("#pl").addEventListener("pointerleave",()=>hov(-1));
  $("#pt").addEventListener("click",e=>{if(e.target.closest(".pcl"))sel(PIE.sel)})}
-let SHOWD=false;const wheelIds=()=>SHOWD?LNG:LNG.filter(id=>!F(N[id],"D"));
+let SHOWD=false;const isDia=n=>F(n,"D")||anc(n).some(x=>F(x,"L"));const wheelIds=()=>SHOWD?LNG:LNG.filter(id=>!isDia(N[id]));
 function renderC(){document.querySelectorAll("#cm button").forEach(b=>b.classList.toggle("on",b.dataset.m===CM));const c=$("#cbody");
  if(LNG.length<2){c.innerHTML='<p class="mu">There are not yet two languages with words, so there is nothing to compare.</p>';$("#chint").textContent="";return}
  if(CM==="i"){$("#chint").textContent="distance = shared roots / words both languages have; a dialect without its own form uses its language’s word"+(SHOWD?"; dialects are listed":"; dialects are not listed (you can still search them)");
