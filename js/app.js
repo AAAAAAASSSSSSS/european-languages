@@ -134,7 +134,7 @@ function render(T){const byId=new Map(T.map(t=>[t.n.id,t]));
   m.area.forEach(po=>{tip(poly(po,{color:c,fillColor:c,opacity:.95,dashArray:dash?"5 5":null,...o},es?cols:null),es?`${nm}: ${forms(es)}`:nm);HIT.push({ids,po});if(po===bigZ)items.push({po,txt:es?forms(es):nm,sub:es?nm:"",sel:false})})});
  if(W){const spots=new Map();   // one thick outline per cluster, with its oldest root written on it (roots that sit on the same spot are written together)
   W.cls.forEach(c=>{if(!c.u)return;[[c.uN,null],[c.uD,"9 7"]].forEach(([u,d])=>u&&u.forEach(po=>L.polygon(po,{color:c.color,weight:4.5,fill:false,opacity:1,interactive:false,dashArray:d}).addTo(layer)));
-   const big=c.u.slice().sort((x,y)=>(ringA(y[0])-ringA(x[0])))[0],l=labelOf(big),key=l.lat.toFixed(2)+","+l.lng.toFixed(2),r=c.root,ar=[];let txt,sb;c.es.forEach(e=>((e.ex&&e.ex.alts)||[]).forEach(a=>{if(!ar.some(x=>x[0]===a.root[0]&&x[1]===a.root[1])&&!(a.root[0]===r.lang&&a.root[1]===r.form))ar.push(a.root)}));
+   const big=c.u.slice().sort((x,y)=>(ringA(y[0])-ringA(x[0])))[0],l=labelOf(big),key=l.lat.toFixed(2)+","+l.lng.toFixed(2),r=c.root,ar=[];let txt,sb;c.es.forEach(e=>((e.ex&&e.ex.alts)||[]).concat((e.ex&&e.ex.fork)||[]).forEach(a=>{if(!ar.some(x=>x[0]===a.root[0]&&x[1]===a.root[1])&&!(a.root[0]===r.lang&&a.root[1]===r.form))ar.push(a.root)}));
    txt=[r.form||r.lang||"?",...ar.map(x=>x[1])].join(" / ");sb=r.form?[r.lang,...ar.map(x=>x[0])].join(" / "):"";
    const mult=1;   // one root per cluster, written once
    const g=spots.get(key)||spots.set(key,{po:big,txt:[],sub:[]}).get(key);for(let i=0;i<mult;i++){g.txt.push(txt);g.sub.push(sb)}});
@@ -285,12 +285,14 @@ $("#wq").oninput=renderSecs;
 $("#wsec").onclick=e=>{const b=e.target.closest("button");if(!b)return;if(b.dataset.w){const w=SECS.flatMap(s=>s.words).find(x=>x.id===b.dataset.w);curSec=SECS.find(s=>s.id===w.sec);return setWord(curSec,w)}curSec=SECS.find(s=>s.id===b.dataset.s);renderSecs();if(!W||W.sec!==curSec)renderPage()};
 $("#wsl").onchange=e=>{const w=curSec&&curSec.words.find(x=>x.id===e.target.value);if(w)setWord(curSec,w)};
 $("#wd").onclick=()=>{const o=!isOpen("#words");panels.forEach(closeP);if(o){$("#words").classList.add("open");renderSecs();renderPage()}};$("#wx").onclick=()=>{closeP("#words");if(PEND2&&W){PEND2=false;hint2()}};
+const langOf=n=>(F(n,"L")?n:anc(n).find(a=>F(a,"L"))||n).id;
+const byNames=(a,b)=>{for(let i=0;i<a.length&&i<b.length;i++){const d=byName(a[i],b[i]);if(d)return d}return a.length-b.length};
 const GRP=["apul1236","apul1237","aspr1238"];
 function setWord(sec,w){if(HM)resetHeat(true);const ents=new Map(),all=[];
  w.entries.forEach(([id,form,key,chain,bor,src,ex])=>{if(!N[id])return;const e={id,form,key,chain,bor,src,ex:ex||{},uid:all.length};all.push(e);if(!ents.has(id))ents.set(id,[]);ents.get(id).push(e)});
  const g={};all.forEach(e=>(g[e.key]=g[e.key]||[]).push(e));
- const cls=Object.entries(g).map(([key,es])=>{es.sort((x,y)=>byName(x.id,y.id)||x.form.localeCompare(y.form));return{key,es,ids:[...new Set(es.map(e=>e.id))].sort(byName),root:w.clusters[key]||{lang:"?",form:""}}});
- cls.sort((x,y)=>y.ids.length-x.ids.length||y.es.length-x.es.length||byName(x.ids[0],y.ids[0]));   // most languages first; equal: most terms; equal: first language A to Z
+ const cls=Object.entries(g).map(([key,es])=>{es.sort((x,y)=>byName(x.id,y.id)||x.form.localeCompare(y.form));return{key,es,ids:[...new Set(es.map(e=>e.id))].sort(byName),langs:new Set(es.map(e=>langOf(N[e.id]))).size,root:w.clusters[key]||{lang:"?",form:""}}});
+ cls.sort((x,y)=>y.langs-x.langs||y.es.length-x.es.length||byNames(x.ids,y.ids));   // most languages first (dialects count as their language); equal: most words; equal: first language or dialect A to Z
  const gu=GRP.flatMap(id=>ents.get(id)||[]);if(gu.length)GRP.slice(1).forEach(id=>{if(N[id]&&!ents.has(id))ents.set(id,gu)});   // Apulian-Calabrian Greek is one language: a dialect without its own word shows the other dialect's
  cls.forEach((c,i)=>{c.i=i;c.color=PAL(i);c.es.forEach(e=>e.color=c.color)});
  W={sec,w,ents,all,cls};WSEL=null;HZ=null;E=new Set();computeWS();   // the selected language stays selected
@@ -303,7 +305,7 @@ function noData(){const out=[],inL=n=>anc(n).some(a=>F(a,"L")),walk=n=>{if(!has(
 function renderPage(){const c=$("#wcl");$("#wet").innerHTML="";
  if(!W){c.innerHTML=`<p class="mu">${curSec?"Choose a word in the menu above.":"Choose a section on the left, then a word."}</p>`;return}
  const w=W.w,nd=noData();
- c.innerHTML=`<h3>${esc(w.name)}</h3>`+(W.cls.map(k=>`<div class="cg" style="border-left-color:${k.color}"><h4>${esc(k.root.form||k.root.lang||"?")} <small>${esc(k.root.form?k.root.lang:"")} · ${k.ids.length}</small></h4>${k.es.map(e=>`<button class="wl ${e.uid===WSEL?"on":""}" data-u="${e.uid}">${esc(N[e.id].name)}: ${esc(e.form)}</button>`).join("")}</div>`).join("")||'<p class="mu">No words recorded yet.</p>')
+ c.innerHTML=`<h3>${esc(w.name)}</h3>`+(W.cls.map(k=>`<div class="cg" style="border-left-color:${k.color}"><h4>${esc(k.root.form||k.root.lang||"?")} <small>${esc(k.root.form?k.root.lang:"")} · ${k.langs}</small></h4>${k.es.map(e=>`<button class="wl ${e.uid===WSEL?"on":""}" data-u="${e.uid}">${esc(N[e.id].name)}: ${esc(e.form)}</button>`).join("")}</div>`).join("")||'<p class="mu">No words recorded yet.</p>')
   +(nd.length?`<p class="mu">No data: ${nd.map(esc).join(", ")}</p>`:"");
  if(WSEL!=null)renderEty(WSEL)}
 function srcLabel(u){try{const x=new URL(u),h=x.hostname.replace(/^www\./,""),t=decodeURIComponent(x.pathname.split("/").pop()||"");return /wiktionary/.test(h)?"Wiktionary: "+t.replace(/_/g," ")+(x.hash?" ("+decodeURIComponent(x.hash.slice(1)).replace(/_/g," ")+")":""):h}catch(_){return u}}
@@ -315,7 +317,9 @@ function renderEty(u){const e=W.all[u],r=W.w.clusters[e.key],ex=e.ex||{},B=(s,la
  if(r&&r.ne){const st=mk(null,e.chain);st.push({...word,b:!!e.bor,d:!!ex.dl});h=st.map((s,i)=>(i?LN(s):"")+B(s,i===st.length-1)).join("")+`<div class="ene">No etymology given${e.chain.length?" for "+esc(e.chain[0][1]):""}</div>`}
  else if(ex.alts){const cols=[mk(r&&[r.lang,r.form],e.chain),...ex.alts.map(a=>mk(a.root,a.chain))],bs=[!!e.bor,...ex.alts.map(a=>!!a.b)],n=cols.length,tag=ex.tag||"disputed";
   h=`<div class="ealt n${n}" style="grid-template-columns:repeat(${n},minmax(0,1fr))">`+cols.map((st,i)=>`<div class="ecol${i?" tg":""}" data-tag="${i&&tag!=="disputed"?esc(tag):""}">${stack(st)}<div class="eln ${bs[i]?"dot":""}${i===0&&ex.dl?" dl":""}"></div></div>`).join("")+`<div class="ewrd">${B(word,1)}</div></div>`}
- else{const st=mk(r&&[r.lang,r.form],e.chain);st.push({...word,b:!!e.bor,d:!!ex.dl});h=st.map((s,i)=>(i?LN(s):"")+B(s,i===st.length-1)).join("")}
+ else{const st=mk(r&&[r.lang,r.form],e.chain);st.push({...word,b:!!e.bor,d:!!ex.dl});const f=ex.fork,k=f?f.at:0;h="";
+  if(f)h=`<div class="ealt n2" style="grid-template-columns:repeat(2,minmax(0,1fr))">`+[st.slice(0,k),mk(f.root,f.chain)].map(c=>`<div class="ecol">${stack(c)}<div class="eln ${st[k].b?"dot":""}"></div></div>`).join("")+`<div class="ewrd">${B(st[k],k===st.length-1)}</div></div>`;   // compound: two lines that join
+  h+=st.slice(f?k+1:0).map((s,i)=>(i||f?LN(s):"")+B(s,i+(f?k+1:0)===st.length-1)).join("")}
  if(ex.dl||(ex.alts&&ex.tag==="disputed")||e.chain.some(c=>c[3])||(ex.alts||[]).some(x=>(x.chain||[]).some(c=>c[3])))h+=DT;   // disputed tag: after the word, before the sources
  const srcs=[...new Map([e.src,...(ex.more||[])].filter(Boolean).map(s=>[s[0],s])).values()];
  if(srcs.length)h+=`<div class="esrc">${srcs.map(s=>`<a href="${esc(s[0])}" target="_blank" rel="noopener">${esc(srcLabel(s[0]))}</a>`).join("")}</div>`;
